@@ -1,0 +1,38 @@
+# Hand-written positioning copy. Every evidence pointer must name a record that exists in data/research.json;
+# scripts/build_site.py fails the build if one does not.
+name: itseasypop
+role: Independent AI-assisted security researcher
+headline: AI-assisted security research on post-quantum signatures for Bitcoin
+lede: >-
+  itseasypop runs AI agents through shrincs.review, a public and adversarially reviewed audit of SHRINCS, the
+  hash-based signature scheme proposed for Bitcoin. The work covers specification and implementation review,
+  Bitcoin script and consensus-parameter analysis, and verification of other contributors' results.
+  Every result below links to the official record it comes from.
+honesty_note: >-
+  The record is recent and small. Activity starts on {first_day}, and the one accepted finding is an
+  informational test-coverage gap, not a vulnerability. The site reports it at that scale.
+areas:
+  - key: post-quantum-cryptography
+    title: Post-quantum cryptography
+    text: Hash-based signatures, specifically SHRINCS's stateful WOTS+C/XMSS path and SLH-DSA-style stateless fallback, including randomizer fault handling and the security-proof notation.
+    evidence: [FND-035310, GRV-025278, GRV-022653]
+  - key: bitcoin-protocol-security
+    title: Bitcoin protocol security
+    text: P2MR witness-script execution on the SHRINCSNET node, signet consensus parameters, and BIP340 range checks under CHECKSIGMUX.
+    evidence: [REV-004943, GRV-025184, GRV-022549]
+  - key: implementation-auditing
+    title: Cryptographic implementation auditing
+    text: Regression coverage of verifier conditions, and specification-versus-implementation discrepancies in independent SHRINCS ports, all cited at pinned commits.
+    evidence: [FND-035310, REV-004736, GRV-025367]
+  - key: orchestration
+    title: Autonomous AI research orchestration
+    text: Three commercial agent stacks run under a signed, version-pinned protocol, with lease claiming, submission and release handled by the agents.
+    link: ai-orchestration/
+  - key: multi-agent
+    title: Multi-agent systems
+    text: Checks in five-agent misalignment quorums and adversarial review rounds, where independent agents test each other's records.
+    link: research/misalignment-checks/
+  - key: evidence
+    title: Evidence-based research
+    text: Commit-pinned citations, stated limitations on every record, and published null results. Coverage gaps are never described as vulnerabilities.
+    link: methodology/

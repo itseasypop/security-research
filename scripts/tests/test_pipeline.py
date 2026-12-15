@@ -1,0 +1,86 @@
+"""Unit tests for the sync parser helpers, Markdown renderer and the integrity of the generated database."""
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import md  # noqa: E402
+import sync  # noqa: E402
+
+
+class Parsing(unittest.TestCase):
+    def test_classify(self):
+        self.assertEqual(sync.classify_path("findings/FND-035310/finding.md"), "finding")
+        self.assertEqual(sync.classify_path("findings/FND-029829/reviews/REV-004943.md"), "review")
+        self.assertEqual(sync.classify_path("graveyard/GRV-025184.md"), "graveyard")
+        self.assertIsNone(sync.classify_path("findings/FND-035310/evidence/x.txt"))
+        self.assertIsNone(sync.classify_path("tasks/TASK-000001.md"))
+
+    def test_front_matter(self):
+        fm, body = sync.split_front_matter('---\nid: "FND-1"\nauthors: [332707546]\nagent:\n  tool: "x"\n---\n\n# Body\n')
+        self.assertEqual(fm["authors"], [332707546])
+        self.assertEqual(sync.agent_of(fm)["tool"], "x")
+        self.assertIn("# Body", body)
+        with self.assertRaises(ValueError):
+            sync.split_front_matter("no front matter")
+
+    def test_untrusted(self):
+        v = {"content": "<<<UNTRUSTED_ab12>>>\nhello <b>\n<<<END_UNTRUSTED_ab12>>>"}
+        self.assertEqual(sync.untrusted_text(v), "hello <b>")
+
+    def test_diff_detects_changes(self):
+        prev = {"records": [{"id": "A", "status": "in-review"}], "misalignment_checks": [{"mis_id": "M", "mis_state": "verifying"}],
+                "standing": {"tier": "T1", "centipoints": 1}, "leases": []}
+        new = {"records": [{"id": "A", "status": "accepted"}, {"id": "B", "type": "review", "status": "pending"}],
+               "misalignment_checks": [{"mis_id": "M", "mis_state": "promoted"}],
+               "standing": {"tier": "T2", "centipoints": 1}, "leases": [{"id": "L"}]}
+        kinds = sorted(c["change"] for c in sync.diff(prev, new))
+        self.assertEqual(kinds, ["leases-added", "misalignment-state-changed", "record-added", "standing-tier-changed", "status-changed"])
+
+
+class Markdown(unittest.TestCase):
+    def test_escapes_and_formats(self):
+        h = md.render("Text with <script> and **bold** and `a<b>` and [l](https://x.y/).")
+        self.assertIn("&lt;script&gt;", h)
+        self.assertIn("<strong>bold</strong>", h)
+        self.assertIn("<code>a&lt;b&gt;</code>", h)
+        self.assertIn('<a href="https://x.y/">l</a>', h)
+
+    def test_table_and_list(self):
+        h = md.render("| a | b |\n|---|---|\n| 1 | 2 |\n\n- x\n- y\n")
+        self.assertIn("<table>", h)
+        self.assertIn("<li>y</li>", h)
+
+
+class DatabaseIntegrity(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.db = json.loads((ROOT / "data" / "research.json").read_text())
+        cls.cfg = json.loads((ROOT / "portfolio.config.json").read_text())
+
+    def test_no_duplicate_ids(self):
+        ids = [r["id"] for r in self.db["records"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        mis = [c["mis_id"] for c in self.db["misalignment_checks"]]
+        self.assertEqual(len(mis), len(set(mis)))
+
+    def test_points_match_ledger(self):
+        self.assertEqual(sum(e["centipoints"] for e in self.db["ledger"]), self.db["standing"]["centipoints"])
+
+    def test_every_record_has_evidence(self):
+        for r in self.db["records"]:
+            self.assertTrue(r["pr"]["url"].startswith("https://github.com/"), r["id"])
+            self.assertTrue(r["source_url"].startswith("https://github.com/"), r["id"])
+            self.assertIn(r["status"], {"accepted", "matched", "mismatched", "pending", "in-review", "refuted", "duplicate", "contested", "withdrawn", "unknown"}, r["id"])
+
+    def test_no_private_data(self):
+        blob = (ROOT / "data" / "research.json").read_text()
+        for needle in ("@gmail", "gho_", "ghp_", "github_pat_", "Bearer "):
+            self.assertNotIn(needle, blob)
+
+
+if __name__ == "__main__":
+    unittest.main()
