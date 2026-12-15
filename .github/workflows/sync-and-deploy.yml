@@ -1,0 +1,88 @@
+name: Sync and deploy
+
+on:
+  schedule:
+    - cron: "23 */6 * * *" # every six hours
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions: {} # each job opts into the minimum it needs
+
+concurrency:
+  group: sync-and-deploy
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync with shrincs.review
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write # commit refreshed data/ and generated docs
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install --require-hashes -r requirements.txt
+      - name: Synchronize research database
+        run: python scripts/sync.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # read-only use: raises the public GitHub API rate limit
+      - name: Regenerate README dashboard and contribution history
+        run: python scripts/build_site.py
+      - name: Integrity tests
+        run: python -m unittest discover -s scripts/tests
+      - name: Commit if anything changed
+        run: |
+          git add data README.md docs/contribution-history.md
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          changes=$(python -c "import json;print(json.load(open('data/sync-state.json'))['changes_in_last_run'])")
+          git commit -m "data: sync with shrincs.review (${changes} changes)"
+          git push
+
+  build:
+    name: Build site
+    needs: sync
+    if: always() && (needs.sync.result == 'success' || needs.sync.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main # include the commit the sync job just pushed
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install --require-hashes -r requirements.txt
+      - run: python scripts/build_site.py
+      - name: Check internal links
+        run: python scripts/check_links.py
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
