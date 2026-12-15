@@ -61,7 +61,7 @@ def check_external(url: str) -> tuple[str, str | None]:
     for attempt in range(3):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA}, method="GET")
-            with urllib.request.urlopen(req, timeout=40) as r:
+            with urllib.request.urlopen(req, timeout=90) as r:
                 r.read(256)
                 return url, None
         except urllib.error.HTTPError as e:
@@ -97,10 +97,17 @@ def main() -> int:
                 errors.append(f"{p.relative_to(SITE)}: missing anchor #{frag} in {href}")
     print(f"{len(pages)} pages, {sum(len(x.links) for x in parsed.values())} links, {len(external)} unique external")
     if "--external" in sys.argv:
+        # The Task API allows 120 reads/minute per address: query it serially and slowly; everything else in parallel.
+        api = sorted(u for u in external if u.startswith("https://shrincs.review/api/"))
+        rest = sorted(external - set(api))
         with cf.ThreadPoolExecutor(max_workers=6) as ex:
-            for url, err in ex.map(check_external, sorted(external)):
-                if err:
-                    errors.append(f"external {url}: {err}")
+            results = list(ex.map(check_external, rest))
+        for u in api:
+            results.append(check_external(u))
+            time.sleep(1.0)
+        for url, err in results:
+            if err:
+                errors.append(f"external {url}: {err}")
     for e in errors:
         print("ERROR", e)
     return 1 if errors else 0
