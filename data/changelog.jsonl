@@ -1,1 +1,3 @@
 {"at": "2026-12-15T16:09:20Z", "change": "initial-import", "records": 8, "misalignment_checks": 65, "leases": 91}
+{"at": "2026-12-15T16:26:45Z", "change": "misalignment-state-changed", "id": "MIS-000461", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-15T16:26:45Z", "change": "misalignment-state-changed", "id": "MIS-000475", "from": "verifying", "to": "promoted"}

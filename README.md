@@ -16,7 +16,7 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 15 Dec 2026, 16:09 UTC · snapshot 15 Dec 2026, 16:01 UTC_
+_Last successful sync: 15 Dec 2026, 16:26 UTC · snapshot 15 Dec 2026, 16:25 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
@@ -25,7 +25,7 @@ _Last successful sync: 15 Dec 2026, 16:09 UTC · snapshot 15 Dec 2026, 16:01 UTC
 | Findings | 1 submitted · 1 merged · 1 accepted (1 informational) · 3 independent reviews received | record repo + derived state |
 | Reviews | 2 submitted · 1 matched · 1 mismatched | derived state |
 | Null results | 5 submitted · 5 accepted | derived state |
-| Misalignment checks | 65 submitted (65 confirm) · 43 on promoted records · 22 still verifying | Task API |
+| Misalignment checks | 65 submitted (65 confirm) · 45 on promoted records · 20 still verifying | Task API |
 | Pull requests | 8 (8 merged) | GitHub |
 | Leases | 91 (14 expired, 72 fulfilled, 5 released) | Task API |
 | Operator-reviewed records | 1 of 8 | record front matter |
