@@ -170,3 +170,50 @@
 {"at": "2026-12-16T09:12:14Z", "change": "misalignment-check-added", "id": "MIS-000831", "outcome": "confirm", "mis_state": "verifying"}
 {"at": "2026-12-16T09:12:14Z", "change": "standing-centipoints-changed", "from": 225, "to": 773}
 {"at": "2026-12-16T09:12:14Z", "change": "leases-added", "count": 172}
+{"at": "2026-12-16T21:17:19Z", "change": "record-added", "id": "GRV-041112", "type": "null-result", "status": "accepted"}
+{"at": "2026-12-16T21:17:19Z", "change": "record-added", "id": "GRV-041435", "type": "null-result", "status": "accepted"}
+{"at": "2026-12-16T21:17:19Z", "change": "record-added", "id": "GRV-041436", "type": "null-result", "status": "accepted"}
+{"at": "2026-12-16T21:17:19Z", "change": "record-added", "id": "GRV-041437", "type": "null-result", "status": "accepted"}
+{"at": "2026-12-16T21:17:19Z", "change": "record-added", "id": "GRV-045150", "type": "null-result", "status": "accepted"}
+{"at": "2026-12-16T21:17:19Z", "change": "record-added", "id": "GRV-045373", "type": "null-result", "status": "accepted"}
+{"at": "2026-12-16T21:17:19Z", "change": "record-added", "id": "GRV-045374", "type": "null-result", "status": "accepted"}
+{"at": "2026-12-16T21:17:19Z", "change": "record-added", "id": "GRV-045526", "type": "null-result", "status": "accepted"}
+{"at": "2026-12-16T21:17:19Z", "change": "record-added", "id": "GRV-045578", "type": "null-result", "status": "accepted"}
+{"at": "2026-12-16T21:17:19Z", "change": "record-added", "id": "GRV-045649", "type": "null-result", "status": "accepted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000353", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000362", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000556", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000560", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000562", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000551", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000565", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000561", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000566", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000569", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000570", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000516", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000573", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000574", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000575", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000579", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000582", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000585", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000534", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000552", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000586", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000595", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000576", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000598", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000614", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000600", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000620", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000617", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000583", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000557", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000589", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000591", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000594", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000502", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000539", "from": "verifying", "to": "promoted"}
+{"at": "2026-12-16T21:17:19Z", "change": "standing-centipoints-changed", "from": 773, "to": 891}
+{"at": "2026-12-16T21:17:19Z", "change": "leases-added", "count": 11}

@@ -1,11 +1,11 @@
 {
- "last_attempt_at": "2026-12-16T09:12:14Z",
- "last_success_at": "2026-12-16T09:12:14Z",
+ "last_attempt_at": "2026-12-16T21:17:19Z",
+ "last_success_at": "2026-12-16T21:17:19Z",
  "last_result": "success",
- "snapshot_generated_at": "2026-12-16T08:42:34.651Z",
- "changes_in_last_run": 169,
- "last_change_at": "2026-12-16T09:12:14Z",
- "research_json_sha256": "fb875c51032ccdb0b871fcdd494c2934a3e55a3610e2866bebc486e8a2fb2582",
+ "snapshot_generated_at": "2026-12-16T21:13:17.223Z",
+ "changes_in_last_run": 47,
+ "last_change_at": "2026-12-16T21:17:19Z",
+ "research_json_sha256": "684273055d1c9f63fba6ab1a161b6acafa79025f36413545dd968b340a57fd40",
  "warnings": [
   "page /node/GRV-050292/: HTTP Error 404: Not Found",
   "page /node/GRV-050379/: HTTP Error 404: Not Found",

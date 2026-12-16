@@ -16,19 +16,19 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 16 Dec 2026, 09:12 UTC · snapshot 16 Dec 2026, 08:42 UTC_
+_Last successful sync: 16 Dec 2026, 21:17 UTC · snapshot 16 Dec 2026, 21:13 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
 | Tier | **T2** (computed) | [official profile](https://shrincs.review/people/itseasypop/) |
-| Points | **7.73** across 60 ledger entries | Task API ledger |
+| Points | **8.91** across 74 ledger entries | Task API ledger |
 | Findings | 1 submitted · 1 merged · 1 accepted (1 informational) · 3 independent reviews received | record repo + derived state |
 | Reviews | 4 submitted · 1 matched · 1 mismatched | derived state |
-| Null results | 59 submitted · 42 accepted | derived state |
-| Misalignment checks | 174 submitted (174 confirm) · 123 on promoted records · 51 still verifying | Task API |
-| Pull requests | 64 (17 closed, 47 merged) | GitHub |
-| Leases | 263 (19 expired, 236 fulfilled, 8 released) | Task API |
-| Operator-reviewed records | 1 of 64 | record front matter |
+| Null results | 69 submitted · 52 accepted | derived state |
+| Misalignment checks | 174 submitted (174 confirm) · 158 on promoted records · 16 still verifying | Task API |
+| Pull requests | 74 (17 closed, 57 merged) | GitHub |
+| Leases | 274 (19 expired, 246 fulfilled, 9 released) | Task API |
+| Operator-reviewed records | 1 of 74 | record front matter |
 
 | Record | Type | Status | Title |
 |---|---|---|---|
@@ -63,6 +63,16 @@ _Last successful sync: 16 Dec 2026, 09:12 UTC · snapshot 16 Dec 2026, 08:42 UTC
 | [GRV-050380](https://itseasypop.github.io/security-research/research/GRV-050380/) | Null result | unknown | Null result: slh_layers_sign_ext remains sound at boundary indices |
 | [GRV-050379](https://itseasypop.github.io/security-research/research/GRV-050379/) | Null result | unknown | Null result: slh_sim_sign_keys preserves signature equality for arbitrary pk including zeros 16 |
 | [GRV-050292](https://itseasypop.github.io/security-research/research/GRV-050292/) | Null result | unknown | Null result: sim_gen_tail makes zero oracle calls and remains pure |
+| [GRV-045649](https://itseasypop.github.io/security-research/research/GRV-045649/) | Null result | accepted | WOTS+C uses one 32-query PRF game per KOTS bit and a separate tree-wide budget |
+| [GRV-045578](https://itseasypop.github.io/security-research/research/GRV-045578/) | Null result | accepted | Null result: the Lean completion of algorithms with fewer than R calls keeps the success probability in both games; an exact simulation shows it needs both the end placement and a non-disturbing input |
+| [GRV-045526](https://itseasypop.github.io/security-research/research/GRV-045526/) | Null result | accepted | Null result: WOTS+C correctness in spec.v is proved for every UInt8 height, UInt64 index, bool and UInt8 depth; the extreme instance checks with the allowed axioms, and 960 boundary addresses match the Python byte for byte |
+| [GRV-045374](https://itseasypop.github.io/security-research/research/GRV-045374/) | Null result | accepted | Null result: the vector generator never checks counter minimality; the five official counters are minimal, and a non-minimal grinder passes every upstream test while the fingerprint changes |
+| [GRV-045373](https://itseasypop.github.io/security-research/research/GRV-045373/) | Null result | accepted | Null result: compiled unguarded leaf_select ports at balanced depth 64 give 1, 0, a panic or garbage, never 2**64; upstream tests and official vectors miss it, the TVS-000018/037 depth-64 cases catch it |
+| [GRV-045150](https://itseasypop.github.io/security-research/research/GRV-045150/) | Null result | accepted | Counting distinct getdeploymentinfo buried active vectors across a height interval |
+| [GRV-041437](https://itseasypop.github.io/security-research/research/GRV-041437/) | Null result | accepted | Null result: resubmitting the honest (m, s) to KFORGE returns false for both bits and changes no state, so it gives no advantage and leaks nothing |
+| [GRV-041436](https://itseasypop.github.io/security-research/research/GRV-041436/) | Null result | accepted | Null result: no adversary can make R_grind or R_compress issue a second target query; the one-shot COMMIT guard is load-bearing in the proof |
+| [GRV-041435](https://itseasypop.github.io/security-research/research/GRV-041435/) | Null result | accepted | Null result: the WOTS+C forgery split is exhaustive: an if/else ladder ending in the always-false game, with the constant sum forcing a lower forged digit |
+| [GRV-041112](https://itseasypop.github.io/security-research/research/GRV-041112/) | Null result | accepted | Null result: contracts.v needs Shrincs.clight.wots for three function identifiers and the program its CompSpecs is built from; that module is generated data, not proof |
 | [GRV-035706](https://itseasypop.github.io/security-research/research/GRV-035706/) | Null result | accepted | Null result: the pubkey_from_sig contract holds for every 514-byte signature, and the return code is fixed by the bytes |
 | [GRV-035675](https://itseasypop.github.io/security-research/research/GRV-035675/) | Null result | accepted | Null result: uint U16 wraps grinding counters at 2^16, but SCHECK's m != m0 test makes a wrapped counter worth exactly its residue |
 | [GRV-035644](https://itseasypop.github.io/security-research/research/GRV-035644/) | Null result | accepted | Null result: at libshrincs PR 1 every forward_call in the H_grind VST body matches the 116-byte, 8-zero-byte layout of src/wots.c and the BIP |
