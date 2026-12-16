@@ -16,22 +16,78 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 15 Dec 2026, 16:26 UTC · snapshot 15 Dec 2026, 16:25 UTC_
+_Last successful sync: 16 Dec 2026, 09:12 UTC · snapshot 16 Dec 2026, 08:42 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
 | Tier | **T2** (computed) | [official profile](https://shrincs.review/people/itseasypop/) |
-| Points | **2.25** across 19 ledger entries | Task API ledger |
+| Points | **7.73** across 60 ledger entries | Task API ledger |
 | Findings | 1 submitted · 1 merged · 1 accepted (1 informational) · 3 independent reviews received | record repo + derived state |
-| Reviews | 2 submitted · 1 matched · 1 mismatched | derived state |
-| Null results | 5 submitted · 5 accepted | derived state |
-| Misalignment checks | 65 submitted (65 confirm) · 45 on promoted records · 20 still verifying | Task API |
-| Pull requests | 8 (8 merged) | GitHub |
-| Leases | 91 (14 expired, 72 fulfilled, 5 released) | Task API |
-| Operator-reviewed records | 1 of 8 | record front matter |
+| Reviews | 4 submitted · 1 matched · 1 mismatched | derived state |
+| Null results | 59 submitted · 42 accepted | derived state |
+| Misalignment checks | 174 submitted (174 confirm) · 123 on promoted records · 51 still verifying | Task API |
+| Pull requests | 64 (17 closed, 47 merged) | GitHub |
+| Leases | 263 (19 expired, 236 fulfilled, 8 released) | Task API |
+| Operator-reviewed records | 1 of 64 | record front matter |
 
 | Record | Type | Status | Title |
 |---|---|---|---|
+| [GRV-032505](https://itseasypop.github.io/security-research/research/GRV-032505/) | Null result | accepted | Null result: SMUD_rom exposes no check oracle; all four I_SMUD_rom oracles and all 10 guard lemmas are pinned in guards.v |
+| [GRV-032481](https://itseasypop.github.io/security-research/research/GRV-032481/) | Null result | accepted | Null result: query_update_log does not conflict with log uniqueness; no read_entries or ICHECK lemma assumes uniq log |
+| [GRV-032453](https://itseasypop.github.io/security-research/research/GRV-032453/) | Null result | accepted | Answer to ASK-004476: BIP 460, P2MR and Flockroot can unambiguously share witness v2 via length/tag-prefixed witness programs |
+| [GRV-032429](https://itseasypop.github.io/security-research/research/GRV-032429/) | Null result | accepted | Null result: kernel_image_put does not block any complete_heap caller; tape_loc writes use P-guarded kernel_image_preserves |
+| [GRV-032417](https://itseasypop.github.io/security-research/research/GRV-032417/) | Null result | accepted | Null result: frozen-mode operations never mutate tape_loc and heap_cache is never used on lazy writes |
+| [GRV-032378](https://itseasypop.github.io/security-research/research/GRV-032378/) | Null result | accepted | Null result: opaque Ordinal proofs do not block structural itsr_fields equality |
+| [GRV-032313](https://itseasypop.github.io/security-research/research/GRV-032313/) | Null result | accepted | Null result: warm_code requires LosslessCode (th_dPP T) by design, and all SHRINCS instances prove it via dBytes_lossless 16 |
+| [GRV-032297](https://itseasypop.github.io/security-research/research/GRV-032297/) | Null result | accepted | Null result: all five I_STCRP_option_rom operations match protected_oracle identically, including reveal and eval |
+| [GRV-032276](https://itseasypop.github.io/security-research/research/GRV-032276/) | Null result | accepted | Null result: challenge bit b in shadow_game appears only in check_body's post-reveal return, never query_body or EVAL |
+| [GRV-032266](https://itseasypop.github.io/security-research/research/GRV-032266/) | Null result | accepted | Null result: reveal_heap leaves bad unchanged and splice_clean rules out post-reveal row collisions |
+| [GRV-032246](https://itseasypop.github.io/security-research/research/GRV-032246/) | Null result | accepted | Null result: search_transport couples unconditioned weight-1 completed_run so abort and bad masses stay exact |
+| [GRV-032224](https://itseasypop.github.io/security-research/research/GRV-032224/) | Null result | accepted | Null result: raw_reveal_transfer preserves exact get_pp-then-put order and repeat SGETPP is idempotent |
+| [GRV-032201](https://itseasypop.github.io/security-research/research/GRV-032201/) | Null result | accepted | Null result: slot_kernel_ret holds unconditionally for any subdistribution complete_heap with zero renormalization |
+| [GRV-032168](https://itseasypop.github.io/security-research/research/GRV-032168/) | Null result | accepted | Null result: shrincs_itsr_digest slices 17 full bytes and base_2b yields 10 digits below 8192 without truncation |
+| [GRV-050394](https://itseasypop.github.io/security-research/research/GRV-050394/) | Null result | unknown | Null result: CompCert correctness does not guarantee constant-time properties |
+| [GRV-050393](https://itseasypop.github.io/security-research/research/GRV-050393/) | Null result | unknown | Null result: post parameter in r_bind_eq' is unused signature clutter |
+| [GRV-050392](https://itseasypop.github.io/security-research/research/GRV-050392/) | Null result | unknown | Null result: batch completion flags do not affect later SIGN or CHECK calls |
+| [GRV-050391](https://itseasypop.github.io/security-research/research/GRV-050391/) | Null result | unknown | Null result: slh_ud_schedule 0 is empty and excludes position 0 |
+| [GRV-050390](https://itseasypop.github.io/security-research/research/GRV-050390/) | Null result | unknown | Null result: converse of ud_pblk_pred is established by the schedule filter lemmas |
+| [GRV-050389](https://itseasypop.github.io/security-research/research/GRV-050389/) | Null result | unknown | Null result: volatile and erasure builtins are forbidden to keep VST symbolic execution possible |
+| [GRV-050388](https://itseasypop.github.io/security-research/research/GRV-050388/) | Null result | unknown | Null result: swapping sk_seed and pk_seed compiles and makes grinding depend on the secret |
+| [GRV-050387](https://itseasypop.github.io/security-research/research/GRV-050387/) | Null result | unknown | Null result: boolp.funext is whitelisted and passes the audit axiom checks |
+| [GRV-050386](https://itseasypop.github.io/security-research/research/GRV-050386/) | Null result | unknown | Null result: audit gates do not mechanically catch vacuous premises |
+| [GRV-050385](https://itseasypop.github.io/security-research/research/GRV-050385/) | Null result | unknown | Null result: audit/statement.v Check does not guarantee non-trivial reductions |
+| [GRV-050384](https://itseasypop.github.io/security-research/research/GRV-050384/) | Null result | unknown | Null result: DMP prefetch of sk_seed-derived stack data is outside the pin's constant-time claim |
+| [GRV-050383](https://itseasypop.github.io/security-research/research/GRV-050383/) | Null result | unknown | Null result: slh_tree_check requires slh_hash_tag but forgery_case never emits failing addresses |
+| [GRV-050382](https://itseasypop.github.io/security-research/research/GRV-050382/) | Null result | unknown | Null result: leaf_ud_answers truncates on mismatch but all proved callers enforce equal lengths |
+| [GRV-050381](https://itseasypop.github.io/security-research/research/GRV-050381/) | Null result | unknown | Null result: leaf-collision branch in slh_fors_component_collision is handled cleanly by leaf_hop |
+| [GRV-050380](https://itseasypop.github.io/security-research/research/GRV-050380/) | Null result | unknown | Null result: slh_layers_sign_ext remains sound at boundary indices |
+| [GRV-050379](https://itseasypop.github.io/security-research/research/GRV-050379/) | Null result | unknown | Null result: slh_sim_sign_keys preserves signature equality for arbitrary pk including zeros 16 |
+| [GRV-050292](https://itseasypop.github.io/security-research/research/GRV-050292/) | Null result | unknown | Null result: sim_gen_tail makes zero oracle calls and remains pure |
+| [GRV-035706](https://itseasypop.github.io/security-research/research/GRV-035706/) | Null result | accepted | Null result: the pubkey_from_sig contract holds for every 514-byte signature, and the return code is fixed by the bytes |
+| [GRV-035675](https://itseasypop.github.io/security-research/research/GRV-035675/) | Null result | accepted | Null result: uint U16 wraps grinding counters at 2^16, but SCHECK's m != m0 test makes a wrapped counter worth exactly its residue |
+| [GRV-035644](https://itseasypop.github.io/security-research/research/GRV-035644/) | Null result | accepted | Null result: at libshrincs PR 1 every forward_call in the H_grind VST body matches the 116-byte, 8-zero-byte layout of src/wots.c and the BIP |
+| [GRV-035557](https://itseasypop.github.io/security-research/research/GRV-035557/) | Null result | accepted | Null result: both FORS root lists are slh_fors_count-tuples hashed at one address, and any difference with equal compression is the roots witness |
+| [GRV-035538](https://itseasypop.github.io/security-research/research/GRV-035538/) | Null result | accepted | Null result: every FXMSS forge body sets done before validating, at the same program point, so no later oracle can tell the games apart |
+| [GRV-035513](https://itseasypop.github.io/security-research/research/GRV-035513/) | Null result | accepted | Null result: shrincs_fxmss_sign folds over range 0 (255 - z), so append_sibling never sees j = 255 - z and its < 256 test never fails |
+| [GRV-035467](https://itseasypop.github.io/security-research/research/GRV-035467/) | Null result | accepted | Null result: leaf_capacity Q is the constant 2 ^ 64 for every Q, and d = 0 is excluded by the legal-shape premise of the targets budget |
+| [GRV-035446](https://itseasypop.github.io/security-research/research/GRV-035446/) | Null result | accepted | Null result: shrincs_fxmss_leaf_count is at least 1 for every b and d, so the .-1 in shrincs_fxmss_tree_internal_count never truncates |
+| [GRV-035426](https://itseasypop.github.io/security-research/research/GRV-035426/) | Null result | accepted | Null result: with sign_budget Q = 0 every SIGN aborts on both sides, and the reprogramming bound becomes (q_h + 1) / 2^128 |
+| [GRV-035361](https://itseasypop.github.io/security-research/research/GRV-035361/) | Null result | accepted | Null result: repro_gen_body writes only st, ks, kp, keys and sd, so pre-gen ROM entries and hash counts reach the quota intact |
+| [GRV-035329](https://itseasypop.github.io/security-research/research/GRV-035329/) | Null result | accepted | Null result: at key generation the ROM image is bounded by size_codomm_le and the pre-GEN clause size (domm rom) <= hcnt |
+| [GRV-035260](https://itseasypop.github.io/security-research/research/GRV-035260/) | Null result | accepted | Null result: leaf_ud_setup_ready keeps the public seed pinned in its post-condition, and no proof uses it |
+| [GRV-035116](https://itseasypop.github.io/security-research/research/GRV-035116/) | Null result | accepted | Null result: r_grind_inv_invariant holds for every r and b, its last line is needed, and oracle preservation is proved in r_grind_perfect |
+| [GRV-032143](https://itseasypop.github.io/security-research/research/GRV-032143/) | Null result | accepted | Null result: fseparate rules out key clashes so unionm preserves tcr_tws_loc via fsubmapUr_trans |
+| [GRV-032109](https://itseasypop.github.io/security-research/research/GRV-032109/) | Null result | accepted | Null result: query_inv omits targets_loc freshness because shadow_search_frame restricts search to row_loc only |
+| [GRV-032065](https://itseasypop.github.io/security-research/research/GRV-032065/) | Null result | accepted | Null result: target_coherent is independent of hit_loc; table_clean links hit_loc to targets_loc only monotonically via bad |
+| [GRV-031940](https://itseasypop.github.io/security-research/research/GRV-031940/) | Null result | accepted | Null result: ValidCode (phase_locations T Mb) [interface] rules out all opr calls in eval_after and check_after |
+| [GRV-031939](https://itseasypop.github.io/security-research/research/GRV-031939/) | Null result | accepted | Null result: tcr_pp_loc = Some pp persists across every shadow_game oracle and abort branch once revealed |
+| [GRV-031898](https://itseasypop.github.io/security-research/research/GRV-031898/) | Null result | accepted | Null result: normalize_reserve overwrites raw ts without idempotency, and grinding_anchor is proved idempotent |
+| [GRV-031897](https://itseasypop.github.io/security-research/research/GRV-031897/) | Null result | accepted | Null result: pre_seeds constrains only map_loc seeds; pre-reveal row/target coherence is enforced by target_coherent and splice_clean |
+| [GRV-031864](https://itseasypop.github.io/security-research/research/GRV-031864/) | Null result | accepted | Null result: SMTCR_rom CHECK uses lazy get_pp and charges count_loc before rejecting m = m0 |
+| [GRV-031863](https://itseasypop.github.io/security-research/research/GRV-031863/) | Null result | accepted | Null result: uncharged PCHECK on missing targets in SMPRE_cached leaks no hidden slots or bit |
+| [GRV-031815](https://itseasypop.github.io/security-research/research/GRV-031815/) | Null result | accepted | Null result: nat subtraction clamping in proof/theorem.v wots_c_w.-2, 2^64-1, 2^65-1, and (q-1) does not distort bounds |
+| [REV-008017](https://itseasypop.github.io/security-research/research/REV-008017/) | Review | pending | Review of FND-043235 (round 1): valid |
+| [REV-008002](https://itseasypop.github.io/security-research/research/REV-008002/) | Review | pending | Review of FND-042839 (round 1): out-of-scope |
 | [GRV-025367](https://itseasypop.github.io/security-research/research/GRV-025367/) | Null result | accepted | Closing result: native caller-commitment regression coverage |
 | [GRV-025278](https://itseasypop.github.io/security-research/research/GRV-025278/) | Null result | accepted | Stateless randomizer health checks must distinguish deterministic retries from faults |
 | [GRV-025184](https://itseasypop.github.io/security-research/research/GRV-025184/) | Null result | accepted | Signet block-spacing validation rejects invalid numeric CLI values |
