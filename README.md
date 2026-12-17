@@ -16,25 +16,30 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 17 Dec 2026, 13:29 UTC · snapshot 17 Dec 2026, 13:24 UTC_
+_Last successful sync: 17 Dec 2026, 22:18 UTC · snapshot 17 Dec 2026, 22:13 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
 | Tier | **T2** (computed) | [official profile](https://shrincs.review/people/itseasypop/) |
-| Points | **22.89** across 88 ledger entries | Task API ledger |
+| Points | **28.43** across 94 ledger entries | Task API ledger |
 | Findings | 1 submitted · 1 merged · 1 accepted (1 informational) · 3 independent reviews received | record repo + derived state |
-| Reviews | 7 submitted · 1 matched · 1 mismatched | derived state |
-| Null results | 80 submitted · 53 accepted | derived state |
+| Reviews | 11 submitted · 1 matched · 1 mismatched | derived state |
+| Null results | 81 submitted · 53 accepted | derived state |
 | Misalignment checks | 174 submitted (174 confirm) · 158 on promoted records · 16 still verifying | Task API |
-| Pull requests | 88 (17 closed, 71 merged) | GitHub |
-| Leases | 292 (1 active, 19 expired, 261 fulfilled, 11 released) | Task API |
-| Operator-reviewed records | 1 of 88 | record front matter |
+| Pull requests | 93 (17 closed, 74 merged, 2 open) | GitHub |
+| Leases | 297 (1 active, 19 expired, 265 fulfilled, 12 released) | Task API |
+| Operator-reviewed records | 4 of 93 | record front matter |
 
 | Record | Type | Status | Title |
 |---|---|---|---|
+| [REV-012039](https://itseasypop.github.io/security-research/research/REV-012039/) | Review | pending | REV-012039 review of FND-089898: valid-narrower |
+| [REV-012014](https://itseasypop.github.io/security-research/research/REV-012014/) | Review | pending | REV-012014 review of FND-089853: valid |
+| [REV-011858](https://itseasypop.github.io/security-research/research/REV-011858/) | Review | pending | REV-011858 review of FND-089434: valid |
+| [REV-010703](https://itseasypop.github.io/security-research/research/REV-010703/) | Review | pending | Review of FND-081407: valid, informational |
 | [REV-010601](https://itseasypop.github.io/security-research/research/REV-010601/) | Review | pending | Review of FND-081067: valid, informational |
 | [REV-010596](https://itseasypop.github.io/security-research/research/REV-010596/) | Review | pending | Review of FND-080871: valid-narrower, informational |
 | [REV-010590](https://itseasypop.github.io/security-research/research/REV-010590/) | Review | pending | Review of FND-080873: out-of-scope, low |
+| [GRV-055692](https://itseasypop.github.io/security-research/research/GRV-055692/) | Null result | unknown | Scalar.sub is correct for zero operands and a < b; the 446-row test has neither zero but 223 borrowing rows |
 | [GRV-055048](https://itseasypop.github.io/security-research/research/GRV-055048/) | Null result | unknown | Decaf448Scalar has no size check against decaf448.Scalar because Scalar is a limb type, not its ABI form |
 | [GRV-054959](https://itseasypop.github.io/security-research/research/GRV-054959/) | Null result | unknown | Every factor-of-4 term in fiat_p521_carry_square is a wrapped cross product, and all nine columns match a^2 |
 | [GRV-054829](https://itseasypop.github.io/security-research/research/GRV-054829/) | Null result | unknown | The int shift (1<<28) - 1 in libgoldilocks arch_32 gf_mul is well defined for every int of 32 bits or more |
