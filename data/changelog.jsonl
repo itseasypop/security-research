@@ -217,3 +217,8 @@
 {"at": "2026-12-16T21:17:19Z", "change": "misalignment-state-changed", "id": "MIS-000539", "from": "verifying", "to": "promoted"}
 {"at": "2026-12-16T21:17:19Z", "change": "standing-centipoints-changed", "from": 773, "to": 891}
 {"at": "2026-12-16T21:17:19Z", "change": "leases-added", "count": 11}
+{"at": "2026-12-17T06:08:24Z", "change": "record-added", "id": "GRV-046528", "type": "null-result", "status": "accepted"}
+{"at": "2026-12-17T06:08:24Z", "change": "record-added", "id": "GRV-047308", "type": "null-result", "status": "unknown"}
+{"at": "2026-12-17T06:08:24Z", "change": "record-added", "id": "GRV-047400", "type": "null-result", "status": "unknown"}
+{"at": "2026-12-17T06:08:24Z", "change": "standing-centipoints-changed", "from": 891, "to": 1061}
+{"at": "2026-12-17T06:08:24Z", "change": "leases-added", "count": 4}

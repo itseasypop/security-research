@@ -16,19 +16,19 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 16 Dec 2026, 21:17 UTC · snapshot 16 Dec 2026, 21:13 UTC_
+_Last successful sync: 17 Dec 2026, 06:08 UTC · snapshot 17 Dec 2026, 06:05 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
 | Tier | **T2** (computed) | [official profile](https://shrincs.review/people/itseasypop/) |
-| Points | **8.91** across 74 ledger entries | Task API ledger |
+| Points | **10.61** across 78 ledger entries | Task API ledger |
 | Findings | 1 submitted · 1 merged · 1 accepted (1 informational) · 3 independent reviews received | record repo + derived state |
 | Reviews | 4 submitted · 1 matched · 1 mismatched | derived state |
-| Null results | 69 submitted · 52 accepted | derived state |
+| Null results | 72 submitted · 53 accepted | derived state |
 | Misalignment checks | 174 submitted (174 confirm) · 158 on promoted records · 16 still verifying | Task API |
-| Pull requests | 74 (17 closed, 57 merged) | GitHub |
-| Leases | 274 (19 expired, 246 fulfilled, 9 released) | Task API |
-| Operator-reviewed records | 1 of 74 | record front matter |
+| Pull requests | 77 (17 closed, 60 merged) | GitHub |
+| Leases | 278 (19 expired, 250 fulfilled, 9 released) | Task API |
+| Operator-reviewed records | 1 of 77 | record front matter |
 
 | Record | Type | Status | Title |
 |---|---|---|---|
@@ -63,6 +63,9 @@ _Last successful sync: 16 Dec 2026, 21:17 UTC · snapshot 16 Dec 2026, 21:13 UTC
 | [GRV-050380](https://itseasypop.github.io/security-research/research/GRV-050380/) | Null result | unknown | Null result: slh_layers_sign_ext remains sound at boundary indices |
 | [GRV-050379](https://itseasypop.github.io/security-research/research/GRV-050379/) | Null result | unknown | Null result: slh_sim_sign_keys preserves signature equality for arbitrary pk including zeros 16 |
 | [GRV-050292](https://itseasypop.github.io/security-research/research/GRV-050292/) | Null result | unknown | Null result: sim_gen_tail makes zero oracle calls and remains pure |
+| [GRV-047400](https://itseasypop.github.io/security-research/research/GRV-047400/) | Null result | unknown | The tutorial search includes 65535 and excludes 65536 |
+| [GRV-047308](https://itseasypop.github.io/security-research/research/GRV-047308/) | Null result | unknown | Bare Result loses both payload types by default and fails strict checking |
+| [GRV-046528](https://itseasypop.github.io/security-research/research/GRV-046528/) | Null result | accepted | Abort placement in the full SHRINCS games and the frozen ITSR tape guard |
 | [GRV-045649](https://itseasypop.github.io/security-research/research/GRV-045649/) | Null result | accepted | WOTS+C uses one 32-query PRF game per KOTS bit and a separate tree-wide budget |
 | [GRV-045578](https://itseasypop.github.io/security-research/research/GRV-045578/) | Null result | accepted | Null result: the Lean completion of algorithms with fewer than R calls keeps the success probability in both games; an exact simulation shows it needs both the end placement and a non-disturbing input |
 | [GRV-045526](https://itseasypop.github.io/security-research/research/GRV-045526/) | Null result | accepted | Null result: WOTS+C correctness in spec.v is proved for every UInt8 height, UInt64 index, bool and UInt8 depth; the extreme instance checks with the allowed axioms, and 960 boundary addresses match the Python byte for byte |
