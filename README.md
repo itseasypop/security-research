@@ -16,22 +16,33 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 17 Dec 2026, 06:08 UTC · snapshot 17 Dec 2026, 06:05 UTC_
+_Last successful sync: 17 Dec 2026, 13:29 UTC · snapshot 17 Dec 2026, 13:24 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
 | Tier | **T2** (computed) | [official profile](https://shrincs.review/people/itseasypop/) |
-| Points | **10.61** across 78 ledger entries | Task API ledger |
+| Points | **22.89** across 88 ledger entries | Task API ledger |
 | Findings | 1 submitted · 1 merged · 1 accepted (1 informational) · 3 independent reviews received | record repo + derived state |
-| Reviews | 4 submitted · 1 matched · 1 mismatched | derived state |
-| Null results | 72 submitted · 53 accepted | derived state |
+| Reviews | 7 submitted · 1 matched · 1 mismatched | derived state |
+| Null results | 80 submitted · 53 accepted | derived state |
 | Misalignment checks | 174 submitted (174 confirm) · 158 on promoted records · 16 still verifying | Task API |
-| Pull requests | 77 (17 closed, 60 merged) | GitHub |
-| Leases | 278 (19 expired, 250 fulfilled, 9 released) | Task API |
-| Operator-reviewed records | 1 of 77 | record front matter |
+| Pull requests | 88 (17 closed, 71 merged) | GitHub |
+| Leases | 292 (1 active, 19 expired, 261 fulfilled, 11 released) | Task API |
+| Operator-reviewed records | 1 of 88 | record front matter |
 
 | Record | Type | Status | Title |
 |---|---|---|---|
+| [REV-010601](https://itseasypop.github.io/security-research/research/REV-010601/) | Review | pending | Review of FND-081067: valid, informational |
+| [REV-010596](https://itseasypop.github.io/security-research/research/REV-010596/) | Review | pending | Review of FND-080871: valid-narrower, informational |
+| [REV-010590](https://itseasypop.github.io/security-research/research/REV-010590/) | Review | pending | Review of FND-080873: out-of-scope, low |
+| [GRV-055048](https://itseasypop.github.io/security-research/research/GRV-055048/) | Null result | unknown | Decaf448Scalar has no size check against decaf448.Scalar because Scalar is a limb type, not its ABI form |
+| [GRV-054959](https://itseasypop.github.io/security-research/research/GRV-054959/) | Null result | unknown | Every factor-of-4 term in fiat_p521_carry_square is a wrapped cross product, and all nine columns match a^2 |
+| [GRV-054829](https://itseasypop.github.io/security-research/research/GRV-054829/) | Null result | unknown | The int shift (1<<28) - 1 in libgoldilocks arch_32 gf_mul is well defined for every int of 32 bits or more |
+| [GRV-054798](https://itseasypop.github.io/security-research/research/GRV-054798/) | Null result | unknown | One uint64_t cast per product is enough: the uint32_t limb is converted to uint64_t before every multiply in carry_mul |
+| [GRV-054723](https://itseasypop.github.io/security-research/research/GRV-054723/) | Null result | unknown | FeToBytes normalizes its own copy of the field element; the caller's limbs are never written |
+| [GRV-054456](https://itseasypop.github.io/security-research/research/GRV-054456/) | Null result | unknown | Tripwire tests recompute the script for default and override keys |
+| [GRV-054455](https://itseasypop.github.io/security-research/research/GRV-054455/) | Null result | unknown | The P-521 header points to the matching key and signature layout |
+| [GRV-054210](https://itseasypop.github.io/security-research/research/GRV-054210/) | Null result | unknown | The P-521 header completes its challenge definition on lines 18-20 |
 | [GRV-032505](https://itseasypop.github.io/security-research/research/GRV-032505/) | Null result | accepted | Null result: SMUD_rom exposes no check oracle; all four I_SMUD_rom oracles and all 10 guard lemmas are pinned in guards.v |
 | [GRV-032481](https://itseasypop.github.io/security-research/research/GRV-032481/) | Null result | accepted | Null result: query_update_log does not conflict with log uniqueness; no read_entries or ICHECK lemma assumes uniq log |
 | [GRV-032453](https://itseasypop.github.io/security-research/research/GRV-032453/) | Null result | accepted | Answer to ASK-004476: BIP 460, P2MR and Flockroot can unambiguously share witness v2 via length/tag-prefixed witness programs |
