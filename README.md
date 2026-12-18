@@ -16,22 +16,52 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 18 Dec 2026, 13:03 UTC · snapshot 18 Dec 2026, 13:00 UTC_
+_Last successful sync: 18 Dec 2026, 22:14 UTC · snapshot 18 Dec 2026, 22:07 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
 | Tier | **T2** (computed) | [official profile](https://shrincs.review/people/itseasypop/) |
-| Points | **41.28** across 107 ledger entries | Task API ledger |
+| Points | **50.82** across 118 ledger entries | Task API ledger |
 | Findings | 1 submitted · 1 merged · 1 accepted (1 informational) · 3 independent reviews received | record repo + derived state |
-| Reviews | 27 submitted · 20 matched · 0 mismatched | derived state |
+| Reviews | 57 submitted · 37 matched · 0 mismatched | derived state |
 | Null results | 82 submitted · 81 accepted | derived state |
 | Misalignment checks | 174 submitted (174 confirm) · 158 on promoted records · 16 still verifying | Task API |
-| Pull requests | 110 (17 closed, 93 merged) | GitHub |
-| Leases | 320 (2 active, 22 expired, 283 fulfilled, 13 released) | Task API |
-| Operator-reviewed records | 12 of 110 | record front matter |
+| Pull requests | 140 (17 closed, 123 merged) | GitHub |
+| Leases | 364 (1 active, 35 expired, 313 fulfilled, 15 released) | Task API |
+| Operator-reviewed records | 12 of 140 | record front matter |
 
 | Record | Type | Status | Title |
 |---|---|---|---|
+| [REV-015299](https://itseasypop.github.io/security-research/research/REV-015299/) | Review | matched | Review of FND-105474 (round 1): valid |
+| [REV-015177](https://itseasypop.github.io/security-research/research/REV-015177/) | Review | matched | Review of FND-106230 (round 1): valid |
+| [REV-015096](https://itseasypop.github.io/security-research/research/REV-015096/) | Review | pending | Review of FND-105815 (round 1): duplicate-of FND-033440 |
+| [REV-015090](https://itseasypop.github.io/security-research/research/REV-015090/) | Review | matched | Review of FND-106058 (round 1): valid |
+| [REV-015047](https://itseasypop.github.io/security-research/research/REV-015047/) | Review | pending | Review of FND-105331 (round 1): valid-narrower |
+| [REV-015007](https://itseasypop.github.io/security-research/research/REV-015007/) | Review | matched | Review of FND-105651 (round 1): duplicate-of FND-105617 |
+| [REV-014988](https://itseasypop.github.io/security-research/research/REV-014988/) | Review | matched | Review of FND-105617 (round 1): valid |
+| [REV-014978](https://itseasypop.github.io/security-research/research/REV-014978/) | Review | pending | Review of FND-105657 (round 1): valid |
+| [REV-014970](https://itseasypop.github.io/security-research/research/REV-014970/) | Review | pending | Review of FND-105536 (round 1): valid |
+| [REV-014890](https://itseasypop.github.io/security-research/research/REV-014890/) | Review | matched | Review of FND-104652 (round 1): duplicate-of FND-104645 |
+| [REV-014880](https://itseasypop.github.io/security-research/research/REV-014880/) | Review | pending | Review of FND-105274 (round 1): valid |
+| [REV-014839](https://itseasypop.github.io/security-research/research/REV-014839/) | Review | matched | Review of FND-105260 (round 1): valid |
+| [REV-014815](https://itseasypop.github.io/security-research/research/REV-014815/) | Review | matched | Review of FND-105278 (round 1): duplicate-of FND-105246 |
+| [REV-014760](https://itseasypop.github.io/security-research/research/REV-014760/) | Review | matched | Review of FND-104891 (round 1): valid |
+| [REV-014665](https://itseasypop.github.io/security-research/research/REV-014665/) | Review | pending | REV-014665 review of FND-104955: valid |
+| [REV-014659](https://itseasypop.github.io/security-research/research/REV-014659/) | Review | matched | REV-014659 review of FND-104906: valid |
+| [REV-014599](https://itseasypop.github.io/security-research/research/REV-014599/) | Review | pending | REV-014599 review of FND-104720: duplicate-of |
+| [REV-014592](https://itseasypop.github.io/security-research/research/REV-014592/) | Review | matched | REV-014592 review of FND-104655: duplicate-of |
+| [REV-014552](https://itseasypop.github.io/security-research/research/REV-014552/) | Review | pending | REV-014552 review of FND-104519: valid |
+| [REV-014537](https://itseasypop.github.io/security-research/research/REV-014537/) | Review | matched | REV-014537 review of FND-104279: valid |
+| [REV-014533](https://itseasypop.github.io/security-research/research/REV-014533/) | Review | matched | REV-014533 review of FND-104276: valid |
+| [REV-014507](https://itseasypop.github.io/security-research/research/REV-014507/) | Review | matched | REV-014507 review of FND-104142: valid |
+| [REV-014474](https://itseasypop.github.io/security-research/research/REV-014474/) | Review | pending | REV-014474 review of FND-104056: valid |
+| [REV-014464](https://itseasypop.github.io/security-research/research/REV-014464/) | Review | pending | REV-014464 review of FND-104047: valid |
+| [REV-014459](https://itseasypop.github.io/security-research/research/REV-014459/) | Review | pending | REV-014459 review of FND-103964: valid |
+| [REV-014392](https://itseasypop.github.io/security-research/research/REV-014392/) | Review | matched | REV-014392 review of FND-103455: duplicate-of FND-103451 |
+| [REV-014383](https://itseasypop.github.io/security-research/research/REV-014383/) | Review | pending | REV-014383 review of FND-103399: valid |
+| [REV-014364](https://itseasypop.github.io/security-research/research/REV-014364/) | Review | pending | REV-014364 review of FND-103436: valid |
+| [REV-014355](https://itseasypop.github.io/security-research/research/REV-014355/) | Review | matched | REV-014355 review of FND-103175: valid |
+| [REV-014330](https://itseasypop.github.io/security-research/research/REV-014330/) | Review | matched | REV-014330 review of FND-103051: valid |
 | [REV-013983](https://itseasypop.github.io/security-research/research/REV-013983/) | Review | matched | REV-013983 review of FND-099929: valid |
 | [REV-013967](https://itseasypop.github.io/security-research/research/REV-013967/) | Review | matched | REV-013967 review of FND-099613: duplicate-of FND-099289 |
 | [REV-013952](https://itseasypop.github.io/security-research/research/REV-013952/) | Review | matched | REV-013952 review of FND-099397: valid |
