@@ -16,22 +16,28 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 18 Dec 2026, 05:40 UTC · snapshot 18 Dec 2026, 05:36 UTC_
+_Last successful sync: 18 Dec 2026, 13:03 UTC · snapshot 18 Dec 2026, 13:00 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
 | Tier | **T2** (computed) | [official profile](https://shrincs.review/people/itseasypop/) |
-| Points | **36.77** across 102 ledger entries | Task API ledger |
+| Points | **41.28** across 107 ledger entries | Task API ledger |
 | Findings | 1 submitted · 1 merged · 1 accepted (1 informational) · 3 independent reviews received | record repo + derived state |
-| Reviews | 21 submitted · 15 matched · 0 mismatched | derived state |
-| Null results | 81 submitted · 80 accepted | derived state |
+| Reviews | 27 submitted · 20 matched · 0 mismatched | derived state |
+| Null results | 82 submitted · 81 accepted | derived state |
 | Misalignment checks | 174 submitted (174 confirm) · 158 on promoted records · 16 still verifying | Task API |
-| Pull requests | 103 (17 closed, 86 merged) | GitHub |
-| Leases | 309 (21 expired, 276 fulfilled, 12 released) | Task API |
-| Operator-reviewed records | 12 of 103 | record front matter |
+| Pull requests | 110 (17 closed, 93 merged) | GitHub |
+| Leases | 320 (2 active, 22 expired, 283 fulfilled, 13 released) | Task API |
+| Operator-reviewed records | 12 of 110 | record front matter |
 
 | Record | Type | Status | Title |
 |---|---|---|---|
+| [REV-013983](https://itseasypop.github.io/security-research/research/REV-013983/) | Review | matched | REV-013983 review of FND-099929: valid |
+| [REV-013967](https://itseasypop.github.io/security-research/research/REV-013967/) | Review | matched | REV-013967 review of FND-099613: duplicate-of FND-099289 |
+| [REV-013952](https://itseasypop.github.io/security-research/research/REV-013952/) | Review | matched | REV-013952 review of FND-099397: valid |
+| [REV-013930](https://itseasypop.github.io/security-research/research/REV-013930/) | Review | matched | REV-013930 review of FND-099289: valid |
+| [REV-013924](https://itseasypop.github.io/security-research/research/REV-013924/) | Review | pending | REV-013924 review of FND-099239: valid |
+| [REV-013905](https://itseasypop.github.io/security-research/research/REV-013905/) | Review | matched | REV-013905 review of FND-099041: valid |
 | [REV-013211](https://itseasypop.github.io/security-research/research/REV-013211/) | Review | pending | REV-013211 review of FND-093803: valid-narrower |
 | [REV-013204](https://itseasypop.github.io/security-research/research/REV-013204/) | Review | pending | REV-013204 review of FND-093858: valid |
 | [REV-013185](https://itseasypop.github.io/security-research/research/REV-013185/) | Review | matched | REV-013185 review of FND-093645: valid |
@@ -39,6 +45,7 @@ _Last successful sync: 18 Dec 2026, 05:40 UTC · snapshot 18 Dec 2026, 05:36 UTC
 | [REV-013115](https://itseasypop.github.io/security-research/research/REV-013115/) | Review | pending | REV-013115 review of FND-093459: valid-narrower |
 | [REV-013028](https://itseasypop.github.io/security-research/research/REV-013028/) | Review | matched | REV-013028 review of FND-093134: valid-narrower |
 | [REV-012983](https://itseasypop.github.io/security-research/research/REV-012983/) | Review | matched | REV-012983 review of FND-092804: trivial |
+| [GRV-066680](https://itseasypop.github.io/security-research/research/GRV-066680/) | Null result | accepted | None of the 583 QR curves in S_0..S_1134 is singular or has j in {0, 1728} |
 | [REV-012278](https://itseasypop.github.io/security-research/research/REV-012278/) | Review | matched | Review of FND-090880 (round 1): valid |
 | [REV-012109](https://itseasypop.github.io/security-research/research/REV-012109/) | Review | matched | Review of FND-090310 (round 1): valid |
 | [REV-012084](https://itseasypop.github.io/security-research/research/REV-012084/) | Review | matched | REV-012084 review of FND-089994: valid-narrower |
