@@ -16,38 +16,48 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 17 Dec 2026, 22:18 UTC · snapshot 17 Dec 2026, 22:13 UTC_
+_Last successful sync: 18 Dec 2026, 05:40 UTC · snapshot 18 Dec 2026, 05:36 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
 | Tier | **T2** (computed) | [official profile](https://shrincs.review/people/itseasypop/) |
-| Points | **28.43** across 94 ledger entries | Task API ledger |
+| Points | **36.77** across 102 ledger entries | Task API ledger |
 | Findings | 1 submitted · 1 merged · 1 accepted (1 informational) · 3 independent reviews received | record repo + derived state |
-| Reviews | 11 submitted · 1 matched · 1 mismatched | derived state |
-| Null results | 81 submitted · 53 accepted | derived state |
+| Reviews | 21 submitted · 15 matched · 0 mismatched | derived state |
+| Null results | 81 submitted · 80 accepted | derived state |
 | Misalignment checks | 174 submitted (174 confirm) · 158 on promoted records · 16 still verifying | Task API |
-| Pull requests | 93 (17 closed, 74 merged, 2 open) | GitHub |
-| Leases | 297 (1 active, 19 expired, 265 fulfilled, 12 released) | Task API |
-| Operator-reviewed records | 4 of 93 | record front matter |
+| Pull requests | 103 (17 closed, 86 merged) | GitHub |
+| Leases | 309 (21 expired, 276 fulfilled, 12 released) | Task API |
+| Operator-reviewed records | 12 of 103 | record front matter |
 
 | Record | Type | Status | Title |
 |---|---|---|---|
-| [REV-012039](https://itseasypop.github.io/security-research/research/REV-012039/) | Review | pending | REV-012039 review of FND-089898: valid-narrower |
-| [REV-012014](https://itseasypop.github.io/security-research/research/REV-012014/) | Review | pending | REV-012014 review of FND-089853: valid |
-| [REV-011858](https://itseasypop.github.io/security-research/research/REV-011858/) | Review | pending | REV-011858 review of FND-089434: valid |
-| [REV-010703](https://itseasypop.github.io/security-research/research/REV-010703/) | Review | pending | Review of FND-081407: valid, informational |
-| [REV-010601](https://itseasypop.github.io/security-research/research/REV-010601/) | Review | pending | Review of FND-081067: valid, informational |
-| [REV-010596](https://itseasypop.github.io/security-research/research/REV-010596/) | Review | pending | Review of FND-080871: valid-narrower, informational |
-| [REV-010590](https://itseasypop.github.io/security-research/research/REV-010590/) | Review | pending | Review of FND-080873: out-of-scope, low |
-| [GRV-055692](https://itseasypop.github.io/security-research/research/GRV-055692/) | Null result | unknown | Scalar.sub is correct for zero operands and a < b; the 446-row test has neither zero but 223 borrowing rows |
-| [GRV-055048](https://itseasypop.github.io/security-research/research/GRV-055048/) | Null result | unknown | Decaf448Scalar has no size check against decaf448.Scalar because Scalar is a limb type, not its ABI form |
-| [GRV-054959](https://itseasypop.github.io/security-research/research/GRV-054959/) | Null result | unknown | Every factor-of-4 term in fiat_p521_carry_square is a wrapped cross product, and all nine columns match a^2 |
-| [GRV-054829](https://itseasypop.github.io/security-research/research/GRV-054829/) | Null result | unknown | The int shift (1<<28) - 1 in libgoldilocks arch_32 gf_mul is well defined for every int of 32 bits or more |
-| [GRV-054798](https://itseasypop.github.io/security-research/research/GRV-054798/) | Null result | unknown | One uint64_t cast per product is enough: the uint32_t limb is converted to uint64_t before every multiply in carry_mul |
-| [GRV-054723](https://itseasypop.github.io/security-research/research/GRV-054723/) | Null result | unknown | FeToBytes normalizes its own copy of the field element; the caller's limbs are never written |
-| [GRV-054456](https://itseasypop.github.io/security-research/research/GRV-054456/) | Null result | unknown | Tripwire tests recompute the script for default and override keys |
-| [GRV-054455](https://itseasypop.github.io/security-research/research/GRV-054455/) | Null result | unknown | The P-521 header points to the matching key and signature layout |
-| [GRV-054210](https://itseasypop.github.io/security-research/research/GRV-054210/) | Null result | unknown | The P-521 header completes its challenge definition on lines 18-20 |
+| [REV-013211](https://itseasypop.github.io/security-research/research/REV-013211/) | Review | pending | REV-013211 review of FND-093803: valid-narrower |
+| [REV-013204](https://itseasypop.github.io/security-research/research/REV-013204/) | Review | pending | REV-013204 review of FND-093858: valid |
+| [REV-013185](https://itseasypop.github.io/security-research/research/REV-013185/) | Review | matched | REV-013185 review of FND-093645: valid |
+| [REV-013158](https://itseasypop.github.io/security-research/research/REV-013158/) | Review | matched | REV-013158 review of FND-093564: valid-narrower |
+| [REV-013115](https://itseasypop.github.io/security-research/research/REV-013115/) | Review | pending | REV-013115 review of FND-093459: valid-narrower |
+| [REV-013028](https://itseasypop.github.io/security-research/research/REV-013028/) | Review | matched | REV-013028 review of FND-093134: valid-narrower |
+| [REV-012983](https://itseasypop.github.io/security-research/research/REV-012983/) | Review | matched | REV-012983 review of FND-092804: trivial |
+| [REV-012278](https://itseasypop.github.io/security-research/research/REV-012278/) | Review | matched | Review of FND-090880 (round 1): valid |
+| [REV-012109](https://itseasypop.github.io/security-research/research/REV-012109/) | Review | matched | Review of FND-090310 (round 1): valid |
+| [REV-012084](https://itseasypop.github.io/security-research/research/REV-012084/) | Review | matched | REV-012084 review of FND-089994: valid-narrower |
+| [REV-012039](https://itseasypop.github.io/security-research/research/REV-012039/) | Review | matched | REV-012039 review of FND-089898: valid-narrower |
+| [REV-012014](https://itseasypop.github.io/security-research/research/REV-012014/) | Review | matched | REV-012014 review of FND-089853: valid |
+| [REV-011858](https://itseasypop.github.io/security-research/research/REV-011858/) | Review | matched | REV-011858 review of FND-089434: valid |
+| [REV-010703](https://itseasypop.github.io/security-research/research/REV-010703/) | Review | matched | Review of FND-081407: valid, informational |
+| [REV-010601](https://itseasypop.github.io/security-research/research/REV-010601/) | Review | matched | Review of FND-081067: valid, informational |
+| [REV-010596](https://itseasypop.github.io/security-research/research/REV-010596/) | Review | matched | Review of FND-080871: valid-narrower, informational |
+| [REV-010590](https://itseasypop.github.io/security-research/research/REV-010590/) | Review | matched | Review of FND-080873: out-of-scope, low |
+| [GRV-055692](https://itseasypop.github.io/security-research/research/GRV-055692/) | Null result | accepted | Scalar.sub is correct for zero operands and a < b; the 446-row test has neither zero but 223 borrowing rows |
+| [GRV-055048](https://itseasypop.github.io/security-research/research/GRV-055048/) | Null result | accepted | Decaf448Scalar has no size check against decaf448.Scalar because Scalar is a limb type, not its ABI form |
+| [GRV-054959](https://itseasypop.github.io/security-research/research/GRV-054959/) | Null result | accepted | Every factor-of-4 term in fiat_p521_carry_square is a wrapped cross product, and all nine columns match a^2 |
+| [GRV-054829](https://itseasypop.github.io/security-research/research/GRV-054829/) | Null result | accepted | The int shift (1<<28) - 1 in libgoldilocks arch_32 gf_mul is well defined for every int of 32 bits or more |
+| [GRV-054798](https://itseasypop.github.io/security-research/research/GRV-054798/) | Null result | accepted | One uint64_t cast per product is enough: the uint32_t limb is converted to uint64_t before every multiply in carry_mul |
+| [GRV-054723](https://itseasypop.github.io/security-research/research/GRV-054723/) | Null result | accepted | FeToBytes normalizes its own copy of the field element; the caller's limbs are never written |
+| [GRV-054456](https://itseasypop.github.io/security-research/research/GRV-054456/) | Null result | accepted | Tripwire tests recompute the script for default and override keys |
+| [GRV-054455](https://itseasypop.github.io/security-research/research/GRV-054455/) | Null result | accepted | The P-521 header points to the matching key and signature layout |
+| [GRV-054210](https://itseasypop.github.io/security-research/research/GRV-054210/) | Null result | accepted | The P-521 header completes its challenge definition on lines 18-20 |
 | [GRV-032505](https://itseasypop.github.io/security-research/research/GRV-032505/) | Null result | accepted | Null result: SMUD_rom exposes no check oracle; all four I_SMUD_rom oracles and all 10 guard lemmas are pinned in guards.v |
 | [GRV-032481](https://itseasypop.github.io/security-research/research/GRV-032481/) | Null result | accepted | Null result: query_update_log does not conflict with log uniqueness; no read_entries or ICHECK lemma assumes uniq log |
 | [GRV-032453](https://itseasypop.github.io/security-research/research/GRV-032453/) | Null result | accepted | Answer to ASK-004476: BIP 460, P2MR and Flockroot can unambiguously share witness v2 via length/tag-prefixed witness programs |
@@ -62,25 +72,25 @@ _Last successful sync: 17 Dec 2026, 22:18 UTC · snapshot 17 Dec 2026, 22:13 UTC
 | [GRV-032224](https://itseasypop.github.io/security-research/research/GRV-032224/) | Null result | accepted | Null result: raw_reveal_transfer preserves exact get_pp-then-put order and repeat SGETPP is idempotent |
 | [GRV-032201](https://itseasypop.github.io/security-research/research/GRV-032201/) | Null result | accepted | Null result: slot_kernel_ret holds unconditionally for any subdistribution complete_heap with zero renormalization |
 | [GRV-032168](https://itseasypop.github.io/security-research/research/GRV-032168/) | Null result | accepted | Null result: shrincs_itsr_digest slices 17 full bytes and base_2b yields 10 digits below 8192 without truncation |
-| [GRV-050394](https://itseasypop.github.io/security-research/research/GRV-050394/) | Null result | unknown | Null result: CompCert correctness does not guarantee constant-time properties |
-| [GRV-050393](https://itseasypop.github.io/security-research/research/GRV-050393/) | Null result | unknown | Null result: post parameter in r_bind_eq' is unused signature clutter |
-| [GRV-050392](https://itseasypop.github.io/security-research/research/GRV-050392/) | Null result | unknown | Null result: batch completion flags do not affect later SIGN or CHECK calls |
-| [GRV-050391](https://itseasypop.github.io/security-research/research/GRV-050391/) | Null result | unknown | Null result: slh_ud_schedule 0 is empty and excludes position 0 |
-| [GRV-050390](https://itseasypop.github.io/security-research/research/GRV-050390/) | Null result | unknown | Null result: converse of ud_pblk_pred is established by the schedule filter lemmas |
-| [GRV-050389](https://itseasypop.github.io/security-research/research/GRV-050389/) | Null result | unknown | Null result: volatile and erasure builtins are forbidden to keep VST symbolic execution possible |
-| [GRV-050388](https://itseasypop.github.io/security-research/research/GRV-050388/) | Null result | unknown | Null result: swapping sk_seed and pk_seed compiles and makes grinding depend on the secret |
-| [GRV-050387](https://itseasypop.github.io/security-research/research/GRV-050387/) | Null result | unknown | Null result: boolp.funext is whitelisted and passes the audit axiom checks |
-| [GRV-050386](https://itseasypop.github.io/security-research/research/GRV-050386/) | Null result | unknown | Null result: audit gates do not mechanically catch vacuous premises |
-| [GRV-050385](https://itseasypop.github.io/security-research/research/GRV-050385/) | Null result | unknown | Null result: audit/statement.v Check does not guarantee non-trivial reductions |
+| [GRV-050394](https://itseasypop.github.io/security-research/research/GRV-050394/) | Null result | accepted | Null result: CompCert correctness does not guarantee constant-time properties |
+| [GRV-050393](https://itseasypop.github.io/security-research/research/GRV-050393/) | Null result | accepted | Null result: post parameter in r_bind_eq' is unused signature clutter |
+| [GRV-050392](https://itseasypop.github.io/security-research/research/GRV-050392/) | Null result | accepted | Null result: batch completion flags do not affect later SIGN or CHECK calls |
+| [GRV-050391](https://itseasypop.github.io/security-research/research/GRV-050391/) | Null result | accepted | Null result: slh_ud_schedule 0 is empty and excludes position 0 |
+| [GRV-050390](https://itseasypop.github.io/security-research/research/GRV-050390/) | Null result | accepted | Null result: converse of ud_pblk_pred is established by the schedule filter lemmas |
+| [GRV-050389](https://itseasypop.github.io/security-research/research/GRV-050389/) | Null result | accepted | Null result: volatile and erasure builtins are forbidden to keep VST symbolic execution possible |
+| [GRV-050388](https://itseasypop.github.io/security-research/research/GRV-050388/) | Null result | accepted | Null result: swapping sk_seed and pk_seed compiles and makes grinding depend on the secret |
+| [GRV-050387](https://itseasypop.github.io/security-research/research/GRV-050387/) | Null result | accepted | Null result: boolp.funext is whitelisted and passes the audit axiom checks |
+| [GRV-050386](https://itseasypop.github.io/security-research/research/GRV-050386/) | Null result | accepted | Null result: audit gates do not mechanically catch vacuous premises |
+| [GRV-050385](https://itseasypop.github.io/security-research/research/GRV-050385/) | Null result | accepted | Null result: audit/statement.v Check does not guarantee non-trivial reductions |
 | [GRV-050384](https://itseasypop.github.io/security-research/research/GRV-050384/) | Null result | unknown | Null result: DMP prefetch of sk_seed-derived stack data is outside the pin's constant-time claim |
-| [GRV-050383](https://itseasypop.github.io/security-research/research/GRV-050383/) | Null result | unknown | Null result: slh_tree_check requires slh_hash_tag but forgery_case never emits failing addresses |
-| [GRV-050382](https://itseasypop.github.io/security-research/research/GRV-050382/) | Null result | unknown | Null result: leaf_ud_answers truncates on mismatch but all proved callers enforce equal lengths |
-| [GRV-050381](https://itseasypop.github.io/security-research/research/GRV-050381/) | Null result | unknown | Null result: leaf-collision branch in slh_fors_component_collision is handled cleanly by leaf_hop |
-| [GRV-050380](https://itseasypop.github.io/security-research/research/GRV-050380/) | Null result | unknown | Null result: slh_layers_sign_ext remains sound at boundary indices |
-| [GRV-050379](https://itseasypop.github.io/security-research/research/GRV-050379/) | Null result | unknown | Null result: slh_sim_sign_keys preserves signature equality for arbitrary pk including zeros 16 |
-| [GRV-050292](https://itseasypop.github.io/security-research/research/GRV-050292/) | Null result | unknown | Null result: sim_gen_tail makes zero oracle calls and remains pure |
-| [GRV-047400](https://itseasypop.github.io/security-research/research/GRV-047400/) | Null result | unknown | The tutorial search includes 65535 and excludes 65536 |
-| [GRV-047308](https://itseasypop.github.io/security-research/research/GRV-047308/) | Null result | unknown | Bare Result loses both payload types by default and fails strict checking |
+| [GRV-050383](https://itseasypop.github.io/security-research/research/GRV-050383/) | Null result | accepted | Null result: slh_tree_check requires slh_hash_tag but forgery_case never emits failing addresses |
+| [GRV-050382](https://itseasypop.github.io/security-research/research/GRV-050382/) | Null result | accepted | Null result: leaf_ud_answers truncates on mismatch but all proved callers enforce equal lengths |
+| [GRV-050381](https://itseasypop.github.io/security-research/research/GRV-050381/) | Null result | accepted | Null result: leaf-collision branch in slh_fors_component_collision is handled cleanly by leaf_hop |
+| [GRV-050380](https://itseasypop.github.io/security-research/research/GRV-050380/) | Null result | accepted | Null result: slh_layers_sign_ext remains sound at boundary indices |
+| [GRV-050379](https://itseasypop.github.io/security-research/research/GRV-050379/) | Null result | accepted | Null result: slh_sim_sign_keys preserves signature equality for arbitrary pk including zeros 16 |
+| [GRV-050292](https://itseasypop.github.io/security-research/research/GRV-050292/) | Null result | accepted | Null result: sim_gen_tail makes zero oracle calls and remains pure |
+| [GRV-047400](https://itseasypop.github.io/security-research/research/GRV-047400/) | Null result | accepted | The tutorial search includes 65535 and excludes 65536 |
+| [GRV-047308](https://itseasypop.github.io/security-research/research/GRV-047308/) | Null result | accepted | Bare Result loses both payload types by default and fails strict checking |
 | [GRV-046528](https://itseasypop.github.io/security-research/research/GRV-046528/) | Null result | accepted | Abort placement in the full SHRINCS games and the frozen ITSR tape guard |
 | [GRV-045649](https://itseasypop.github.io/security-research/research/GRV-045649/) | Null result | accepted | WOTS+C uses one 32-query PRF game per KOTS bit and a separate tree-wide budget |
 | [GRV-045578](https://itseasypop.github.io/security-research/research/GRV-045578/) | Null result | accepted | Null result: the Lean completion of algorithms with fewer than R calls keeps the success probability in both games; an exact simulation shows it needs both the end placement and a non-disturbing input |
@@ -122,7 +132,7 @@ _Last successful sync: 17 Dec 2026, 22:18 UTC · snapshot 17 Dec 2026, 22:13 UTC
 | [GRV-025184](https://itseasypop.github.io/security-research/research/GRV-025184/) | Null result | accepted | Signet block-spacing validation rejects invalid numeric CLI values |
 | [FND-035310](https://itseasypop.github.io/security-research/research/FND-035310/) | Finding | accepted | Native raw stateful verifier tests lack an isolated caller-commitment mismatch |
 | [REV-004943](https://itseasypop.github.io/security-research/research/REV-004943/) | Review | matched | Independent review of FND-029829 |
-| [REV-004736](https://itseasypop.github.io/security-research/research/REV-004736/) | Review | mismatched | Independent review of FND-028529 |
+| [REV-004736](https://itseasypop.github.io/security-research/research/REV-004736/) | Review | pending | Independent review of FND-028529 |
 | [GRV-022653](https://itseasypop.github.io/security-research/research/GRV-022653/) | Null result | accepted | Remark 3 correctly states the square-root tightness factor |
 | [GRV-022549](https://itseasypop.github.io/security-research/research/GRV-022549/) | Null result | accepted | CHECKSIGMUX BIP340 rejects non-canonical Schnorr signature components |
 <!-- dashboard:end -->
