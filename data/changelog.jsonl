@@ -337,3 +337,9 @@
 {"at": "2026-12-18T22:14:56Z", "change": "record-added", "id": "REV-015299", "type": "review", "status": "matched"}
 {"at": "2026-12-18T22:14:56Z", "change": "standing-centipoints-changed", "from": 4128, "to": 5082}
 {"at": "2026-12-18T22:14:56Z", "change": "leases-added", "count": 44}
+{"at": "2026-12-19T05:31:35Z", "change": "subject-outcome-changed", "id": "REV-015096", "from": "escalated-review", "to": "in-review"}
+{"at": "2026-12-19T05:31:35Z", "change": "record-added", "id": "REV-015679", "type": "review", "status": "matched"}
+{"at": "2026-12-19T05:31:35Z", "change": "record-added", "id": "REV-015734", "type": "review", "status": "pending"}
+{"at": "2026-12-19T05:31:35Z", "change": "record-added", "id": "REV-015743", "type": "review", "status": "pending"}
+{"at": "2026-12-19T05:31:35Z", "change": "standing-centipoints-changed", "from": 5082, "to": 5194}
+{"at": "2026-12-19T05:31:35Z", "change": "leases-added", "count": 6}
