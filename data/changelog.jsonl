@@ -343,3 +343,6 @@
 {"at": "2026-12-19T05:31:35Z", "change": "record-added", "id": "REV-015743", "type": "review", "status": "pending"}
 {"at": "2026-12-19T05:31:35Z", "change": "standing-centipoints-changed", "from": 5082, "to": 5194}
 {"at": "2026-12-19T05:31:35Z", "change": "leases-added", "count": 6}
+{"at": "2026-12-19T12:33:44Z", "change": "status-changed", "id": "REV-015743", "from": "pending", "to": "matched"}
+{"at": "2026-12-19T12:33:44Z", "change": "subject-outcome-changed", "id": "REV-015743", "from": "in-review", "to": "accepted"}
+{"at": "2026-12-19T12:33:44Z", "change": "leases-added", "count": 2}
