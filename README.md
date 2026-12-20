@@ -16,22 +16,66 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 19 Dec 2026, 21:33 UTC · snapshot 19 Dec 2026, 21:27 UTC_
+_Last successful sync: 20 Dec 2026, 05:23 UTC · snapshot 20 Dec 2026, 05:18 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
 | Tier | **T3** (computed) | [official profile](https://shrincs.review/people/itseasypop/) |
-| Points | **54.33** across 124 ledger entries | Task API ledger |
+| Points | **62.94** across 134 ledger entries | Task API ledger |
 | Findings | 1 submitted · 1 merged · 1 accepted (1 informational) · 3 independent reviews received | record repo + derived state |
-| Reviews | 83 submitted · 62 matched · 0 mismatched | derived state |
-| Null results | 83 submitted · 82 accepted | derived state |
-| Misalignment checks | 174 submitted (174 confirm) · 173 on promoted records · 1 still verifying | Task API |
-| Pull requests | 167 (17 closed, 150 merged) | GitHub |
-| Leases | 408 (46 expired, 332 fulfilled, 30 released) | Task API |
-| Operator-reviewed records | 12 of 167 | record front matter |
+| Reviews | 118 submitted · 75 matched · 0 mismatched | derived state |
+| Null results | 94 submitted · 87 accepted | derived state |
+| Misalignment checks | 174 submitted (174 confirm) · 174 on promoted records · 0 still verifying | Task API |
+| Pull requests | 213 (17 closed, 173 merged, 23 open) | GitHub |
+| Leases | 471 (47 expired, 378 fulfilled, 46 released) | Task API |
+| Operator-reviewed records | 12 of 213 | record front matter |
 
 | Record | Type | Status | Title |
 |---|---|---|---|
+| [REV-020321](https://itseasypop.github.io/security-research/research/REV-020321/) | Review | pending | Review of FND-130631 (round 1): trivial |
+| [REV-020318](https://itseasypop.github.io/security-research/research/REV-020318/) | Review | pending | Review of FND-130224 (round 1): valid |
+| [REV-020312](https://itseasypop.github.io/security-research/research/REV-020312/) | Review | pending | Review of FND-130391 (round 1): trivial |
+| [REV-020277](https://itseasypop.github.io/security-research/research/REV-020277/) | Review | pending | Review of FND-130380 (round 1): trivial |
+| [REV-020259](https://itseasypop.github.io/security-research/research/REV-020259/) | Review | pending | Review of FND-130355 (round 1): trivial |
+| [REV-020219](https://itseasypop.github.io/security-research/research/REV-020219/) | Review | pending | Review of FND-130573 (round 1): trivial |
+| [REV-020185](https://itseasypop.github.io/security-research/research/REV-020185/) | Review | pending | Review of FND-130379 (round 1): trivial |
+| [REV-020156](https://itseasypop.github.io/security-research/research/REV-020156/) | Review | pending | Review of FND-107569 (round 1): valid |
+| [REV-020134](https://itseasypop.github.io/security-research/research/REV-020134/) | Review | pending | Review of FND-130334 (round 1): trivial |
+| [REV-020102](https://itseasypop.github.io/security-research/research/REV-020102/) | Review | pending | Review of FND-130209 (round 1): trivial |
+| [REV-020044](https://itseasypop.github.io/security-research/research/REV-020044/) | Review | pending | Review of FND-130036 (round 1): trivial |
+| [REV-020034](https://itseasypop.github.io/security-research/research/REV-020034/) | Review | pending | Review of FND-130040 (round 1): trivial |
+| [REV-020020](https://itseasypop.github.io/security-research/research/REV-020020/) | Review | pending | Review of FND-129894 (round 1): trivial |
+| [REV-020011](https://itseasypop.github.io/security-research/research/REV-020011/) | Review | pending | Review of FND-128956 (round 1): trivial |
+| [REV-020001](https://itseasypop.github.io/security-research/research/REV-020001/) | Review | pending | Review of FND-129186 (round 1): valid-narrower |
+| [REV-019962](https://itseasypop.github.io/security-research/research/REV-019962/) | Review | pending | Review of FND-129032 (round 1): valid-narrower |
+| [REV-019945](https://itseasypop.github.io/security-research/research/REV-019945/) | Review | pending | Review of FND-128891 (round 1): trivial |
+| [REV-019682](https://itseasypop.github.io/security-research/research/REV-019682/) | Review | pending | REV-019682 review of FND-127662: trivial |
+| [REV-019675](https://itseasypop.github.io/security-research/research/REV-019675/) | Review | matched | REV-019675 review of FND-126883: valid |
+| [REV-019657](https://itseasypop.github.io/security-research/research/REV-019657/) | Review | matched | REV-019657 review of FND-128652: valid |
+| [REV-019606](https://itseasypop.github.io/security-research/research/REV-019606/) | Review | matched | REV-019606 review of FND-128364: valid |
+| [REV-019592](https://itseasypop.github.io/security-research/research/REV-019592/) | Review | matched | REV-019592 review of FND-127981: invalid |
+| [REV-019520](https://itseasypop.github.io/security-research/research/REV-019520/) | Review | matched | REV-019520 review of FND-127290: out-of-scope |
+| [REV-019492](https://itseasypop.github.io/security-research/research/REV-019492/) | Review | matched | REV-019492 review of FND-128103: valid |
+| [REV-019434](https://itseasypop.github.io/security-research/research/REV-019434/) | Review | matched | REV-019434 review of FND-125938: duplicate-of FND-108602 |
+| [REV-019370](https://itseasypop.github.io/security-research/research/REV-019370/) | Review | pending | Review of FND-127648 (round 1): trivial |
+| [REV-019352](https://itseasypop.github.io/security-research/research/REV-019352/) | Review | matched | Review of FND-127851 (round 1): valid |
+| [REV-019307](https://itseasypop.github.io/security-research/research/REV-019307/) | Review | pending | Review of FND-127654 (round 1): valid |
+| [REV-019274](https://itseasypop.github.io/security-research/research/REV-019274/) | Review | matched | Review of FND-126982 (round 1): valid |
+| [REV-019222](https://itseasypop.github.io/security-research/research/REV-019222/) | Review | matched | Review of FND-126694 (round 1): valid |
+| [REV-019154](https://itseasypop.github.io/security-research/research/REV-019154/) | Review | matched | Review of FND-126980 (round 1): valid-narrower |
+| [REV-019145](https://itseasypop.github.io/security-research/research/REV-019145/) | Review | matched | Review of FND-126704 (round 1): valid |
+| [REV-019132](https://itseasypop.github.io/security-research/research/REV-019132/) | Review | pending | Review of FND-127842 (round 1): valid |
+| [GRV-086747](https://itseasypop.github.io/security-research/research/GRV-086747/) | Null result | unknown | Already known: u = 0 cannot reach p521_ecmult_verify_antipa, and if it did the P term is skipped before u_neg is read |
+| [GRV-086745](https://itseasypop.github.io/security-research/research/GRV-086745/) | Null result | unknown | Already known: packed66 public-key decompression works on public data, so a failed curve check needs no scratch wipe |
+| [GRV-086718](https://itseasypop.github.io/security-research/research/GRV-086718/) | Null result | unknown | Already known: p521_ecmult_verify_antipa does not check u, v < 2^261 itself; its only caller guarantees it via half-GCD |
+| [GRV-086656](https://itseasypop.github.io/security-research/research/GRV-086656/) | Null result | unknown | Already known: normalize_var callers were audited in GRV-072319; FND-116630 found the one undeclassified route |
+| [GRV-086613](https://itseasypop.github.io/security-research/research/GRV-086613/) | Null result | unknown | Already known: p521_gej_double outputs (4, 3, 1), inside the (4, 4, 1) VERIFY maxima; limb bounds checked, infinity only as 0/1 |
+| [GRV-086545](https://itseasypop.github.io/security-research/research/GRV-086545/) | Null result | unknown | Null result: the 32-bit mask in scalar_low_impl.h p521_scalar_cmov matches the 64-bit one; no sign extension occurs |
+| [GRV-085553](https://itseasypop.github.io/security-research/research/GRV-085553/) | Null result | accepted | Null result: no SSProve game path supplies leaf height 255 to fxmss_pubkey_from_sig |
+| [GRV-085331](https://itseasypop.github.io/security-research/research/GRV-085331/) | Null result | accepted | Null result: erase_seeded_event accounts for None assertion aborts on both sides |
+| [GRV-085139](https://itseasypop.github.io/security-research/research/GRV-085139/) | Null result | accepted | Null result: smpre_preserves_frame keeps its invariant across assertion failures and sampler aborts |
+| [REV-019126](https://itseasypop.github.io/security-research/research/REV-019126/) | Review | pending | Review of FND-127836 (round 1): valid |
+| [REV-019105](https://itseasypop.github.io/security-research/research/REV-019105/) | Review | pending | Review of FND-127646 (round 1): valid |
 | [REV-018273](https://itseasypop.github.io/security-research/research/REV-018273/) | Review | matched | Review of FND-124683 (round 1): valid |
 | [REV-018267](https://itseasypop.github.io/security-research/research/REV-018267/) | Review | matched | Review of FND-124474 (round 1): valid |
 | [REV-018230](https://itseasypop.github.io/security-research/research/REV-018230/) | Review | matched | Review of FND-123296 (round 1): valid |
@@ -46,7 +90,7 @@ _Last successful sync: 19 Dec 2026, 21:33 UTC · snapshot 19 Dec 2026, 21:27 UTC
 | [REV-017801](https://itseasypop.github.io/security-research/research/REV-017801/) | Review | matched | Review of FND-123142 (round 1): valid |
 | [REV-017740](https://itseasypop.github.io/security-research/research/REV-017740/) | Review | matched | Review of FND-122757 (round 1): valid |
 | [REV-017718](https://itseasypop.github.io/security-research/research/REV-017718/) | Review | matched | Review of FND-122802 (round 1): valid |
-| [REV-017667](https://itseasypop.github.io/security-research/research/REV-017667/) | Review | pending | Review of FND-123029 (round 1): valid |
+| [REV-017667](https://itseasypop.github.io/security-research/research/REV-017667/) | Review | matched | Review of FND-123029 (round 1): valid |
 | [REV-017576](https://itseasypop.github.io/security-research/research/REV-017576/) | Review | matched | Review of FND-121899 (round 1): valid |
 | [REV-017489](https://itseasypop.github.io/security-research/research/REV-017489/) | Review | matched | Review of FND-122025 (round 1): valid |
 | [REV-017464](https://itseasypop.github.io/security-research/research/REV-017464/) | Review | matched | Review of FND-122409 (round 1): valid |
@@ -58,6 +102,8 @@ _Last successful sync: 19 Dec 2026, 21:33 UTC · snapshot 19 Dec 2026, 21:27 UTC
 | [REV-015743](https://itseasypop.github.io/security-research/research/REV-015743/) | Review | matched | REV-015743 review of FND-112988: valid-narrower |
 | [REV-015734](https://itseasypop.github.io/security-research/research/REV-015734/) | Review | pending | REV-015734 review of FND-107315: duplicate-of FND-107314 |
 | [REV-015679](https://itseasypop.github.io/security-research/research/REV-015679/) | Review | matched | REV-015679 review of FND-107454: duplicate-of FND-107444 |
+| [GRV-084442](https://itseasypop.github.io/security-research/research/GRV-084442/) | Null result | accepted | Rocq checks location membership per game and separation at composition in games.v |
+| [GRV-084358](https://itseasypop.github.io/security-research/research/GRV-084358/) | Null result | accepted | FXMSS leaf sampling keeps reads equal outside each private set with heap_ignore |
 | [GRV-083343](https://itseasypop.github.io/security-research/research/GRV-083343/) | Null result | accepted | P-521 field row 0 yields p - 1 through both subtraction paths in both limb layouts |
 | [REV-015299](https://itseasypop.github.io/security-research/research/REV-015299/) | Review | matched | Review of FND-105474 (round 1): valid |
 | [REV-015177](https://itseasypop.github.io/security-research/research/REV-015177/) | Review | matched | Review of FND-106230 (round 1): valid |

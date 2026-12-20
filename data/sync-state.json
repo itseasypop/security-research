@@ -1,12 +1,18 @@
 {
- "last_attempt_at": "2026-12-19T21:33:44Z",
- "last_success_at": "2026-12-19T21:33:44Z",
+ "last_attempt_at": "2026-12-20T05:23:25Z",
+ "last_success_at": "2026-12-20T05:23:25Z",
  "last_result": "success",
- "snapshot_generated_at": "2026-12-19T21:27:55.912Z",
- "changes_in_last_run": 44,
- "last_change_at": "2026-12-19T21:33:44Z",
- "research_json_sha256": "368de79f933b7545e0b5353b8f69100df6e180052e7ebff1b43c337376a5da7e",
+ "snapshot_generated_at": "2026-12-20T05:18:00.684Z",
+ "changes_in_last_run": 52,
+ "last_change_at": "2026-12-20T05:23:25Z",
+ "research_json_sha256": "8e6f240f070952489fe17d4edf11552a20b2869c89b7891434826cf2e6f91c8b",
  "warnings": [
-  "page /node/GRV-050384/: HTTP Error 404: Not Found"
+  "page /node/GRV-050384/: HTTP Error 404: Not Found",
+  "page /node/GRV-086545/: HTTP Error 404: Not Found",
+  "page /node/GRV-086613/: HTTP Error 404: Not Found",
+  "page /node/GRV-086656/: HTTP Error 404: Not Found",
+  "page /node/GRV-086718/: HTTP Error 404: Not Found",
+  "page /node/GRV-086747/: HTTP Error 404: Not Found",
+  "page /node/GRV-086745/: HTTP Error 404: Not Found"
  ]
 }
