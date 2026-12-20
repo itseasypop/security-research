@@ -7,7 +7,7 @@
   "record_profile": "https://shrincs.review/people/itseasypop/"
  },
  "sources": {
-  "snapshot_generated_at": "2026-12-20T05:18:00.684Z",
+  "snapshot_generated_at": "2026-12-20T12:37:10.388Z",
   "record_repo": "https://github.com/shrincsnet/shrincs.review",
   "record_site": "https://shrincs.review",
   "protocol_version": "0.3.10"
@@ -15,8 +15,8 @@
  "standing": {
   "tier": "T3",
   "tier_source": "computed",
-  "centipoints": 6294,
-  "points": 62.94,
+  "centipoints": 6104,
+  "points": 61.04,
   "probation": false,
   "badge": false,
   "maintainer": false,
@@ -29,11 +29,11 @@
    "accepted_outputs": 36,
    "accepted_distinct_days": 6,
    "reversal_last_30d": false,
-   "matched_reviews": 74,
+   "matched_reviews": 90,
    "matched_distinct_days": 5,
-   "match_rate": 0.831,
+   "match_rate": 0.833,
    "independence_violations": 0,
-   "centipoints": 6294,
+   "centipoints": 6104,
    "findings_refuted": 0,
    "findings_accepted": 1,
    "computed_tier": "T3",
@@ -13341,9 +13341,9 @@
    "pr": {
     "number": 107077,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/107077",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-20T06:45:44Z"
    },
    "body_words": 392,
    "kind": "null-result",
@@ -13353,7 +13353,7 @@
    "where_it_broke": "No divergence. In scalar_low_impl.h:204, mask0 = vflag + ~((uint32_t)0): with a 32-bit int the int operand converts to unsigned int, so flag 0 gives 0xFFFFFFFF and flag 1 gives 0 by defined modular wrap; with a wider int, uint32_t promotes to int, the sum is 0xFFFFFFFF or 0x100000000, and assignment to uint32_t reduces it to the same two values. Sign extension cannot arise because vflag is never negative (VERIFY_CHECK(flag == 0 || flag == 1) at L201 and every caller passes a 0/1 predicate). scalar_impl.h:561 casts first, (uint64_t)vflag + ~((uint64_t)0), and yields the 64-bit analogues. Both select r on flag 0 and a on flag 1 over the full width of their limb type (one uint32_t scalar vs nine uint64_t limbs). Compiled output matched on all three builds. The only difference is style: the 32-bit form relies on an implicit conversion that -Wsign-conversion flags (gcc and clang), the 64-bit form is explicit. The 32-bit form is compiled only when EXHAUSTIVE_TEST_ORDER is defined (scalar_impl.h:13-14), so it never runs in a production build.",
    "reusable_parts": "Two-line conversion argument for vflag + ~(uintN_t)0 with and without the cast, covering 32-bit and wider int; a standalone C re-implementation printing both masks for flag 0/1 under gcc -m64/-m32 and clang.",
    "page_url": "https://shrincs.review/node/GRV-086545/",
-   "status": "unknown"
+   "status": "accepted"
   },
   {
    "id": "GRV-086613",
@@ -13444,9 +13444,9 @@
    "pr": {
     "number": 107133,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/107133",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-20T06:45:45Z"
    },
    "body_words": 381,
    "kind": "null-result",
@@ -13456,7 +13456,7 @@
    "where_it_broke": "No gap. For inputs at the maxima x 4, y 4, z 1: delta, gamma, beta 1; t1 = x - delta 6; t2 = x + delta 5; l 1, then 3 after mul_int, then 2 after half; t1 = y + z 5; z = sqr 1, minus (gamma + delta = 2) gives 4, half gives 3, normalize_weak gives 1; x = l^2 1, sub2 with beta gives 4; t1 = beta - x 6; y = l*t1 1, minus gamma^2 gives 3. Output (4, 3, 1) is inside P521_GEJ_X/Y/Z_MAGNITUDE_MAX (4, 4, 1); the y maximum is one looser than doubling needs because addition can return 4. Every step passes its own precondition (sub/sub2 sums <= 32, half input <= 16, mul operands <= 8). On the two parts of the question the earlier records do not spell out: p521_fe_verify first requires magnitude <= 32, then p521_fe_impl_verify requires each of limbs 0-7 to be at most 2*m*P521_FE_M and limb 8 at most 2*m*P521_FE_TOPM (m = 1 if normalized), and a normalized element to differ from p, so an unreduced limb above its magnitude's bound is rejected. Infinity: p521_gej_verify only checks a->infinity is 0 or 1; it puts no condition on the coordinates of an infinity point, and p521_gej_impl_double copies a->infinity and computes coordinates regardless. All of this runs only in VERIFY builds.",
    "reusable_parts": "Step-by-step magnitude table for p521_gej_impl_double at inputs (4, 4, 1); the two-layer VERIFY contract (magnitude <= 32 and <= the GEJ maxima, then per-limb 2*m*M bounds and the normalized != p check) and the observation that the infinity flag is checked only for being 0 or 1.",
    "page_url": "https://shrincs.review/node/GRV-086613/",
-   "status": "unknown"
+   "status": "accepted"
   },
   {
    "id": "GRV-086656",
@@ -13533,9 +13533,9 @@
    "pr": {
     "number": 107201,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/107201",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-20T06:45:44Z"
    },
    "body_words": 278,
    "kind": "null-result",
@@ -13545,7 +13545,7 @@
    "where_it_broke": "Nothing new. Line 121 decides whether to subtract p after the carry pass, so its timing depends on the value; callers must only pass public or declassified elements. GRV-072319 checked all 25 call sites at this commit and found each secret-derived point declassified first (extrakeys L21, schnorrsig L63/171, hd L128/163, silentpayments L247, ellsq L332) and the rest public. That audit missed one route: with secp521r1_context_static, secp521r1_keypair_tweak_add skips the constant-time branch and sends tweak66 through p521_eckey_pubkey_tweak_add, p521_ecmult and p521_ge_set_gej_var (eckey_impl.h L111-122) into normalize_var. FND-116630 records exactly this against GRV-078068 and has three valid/informational reviews; the underlying variable-time handling of the tweak is FND-106428 (valid/medium), and FND-116117 was closed as its duplicate. My call-site grep matches GRV-072319's list, and I found no other route.",
    "reusable_parts": "Per-file count of p521_fe_normalize_var call sites outside tests and benchmarks at 5576d1da, and the mapping from this question to the existing audit (GRV-072319) plus its known exception (FND-116630 / FND-106428).",
    "page_url": "https://shrincs.review/node/GRV-086656/",
-   "status": "unknown"
+   "status": "accepted"
   },
   {
    "id": "GRV-086718",
@@ -13625,9 +13625,9 @@
    "pr": {
     "number": 107279,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/107279",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-20T06:45:43Z"
    },
    "body_words": 294,
    "kind": "null-result",
@@ -13637,7 +13637,7 @@
    "where_it_broke": "Nothing new for consensus. The header documents 0 < v < 2^261 and 0 <= u < 2^261 (ecmult.h L17-18); the function does not check it. It recodes v and u with p521_ecmult_wnaf_i8 at length P521_WNAF_HALF_LEN = 265. The generator reads scalar bits only while bit < len and, unlike the full-length path, never negates a high scalar at this length, so bits 265 and above are ignored; the only check afterwards is VERIFY_CHECK(carry == 0), which exists only in VERIFY builds and does not test those high bits. So a wide input would be silently truncated, not rejected. It cannot arrive: the sole production caller, p521_schnorr_verify_equation (p521_impl.h L868-872), calls the function only when p521_scalar_half_gcd succeeds, and GRV-073361 and GRV-073683 show that every successful return has u, v < 2^261; otherwise verification takes the fallback p521_ecmult path. EXHAUSTIVE_TEST_ORDER builds skip this path.",
    "reusable_parts": "The exact truncation behaviour of the wNAF generator at len 265 (no high-scalar negation, high bits ignored, only a VERIFY carry check), tied to the caller-side guarantee established in GRV-072806, GRV-073361 and GRV-073683.",
    "page_url": "https://shrincs.review/node/GRV-086718/",
-   "status": "unknown"
+   "status": "accepted"
   },
   {
    "id": "GRV-086745",
@@ -13713,9 +13713,9 @@
    "pr": {
     "number": 107386,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/107386",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-20T06:45:42Z"
    },
    "body_words": 179,
    "kind": "null-result",
@@ -13725,7 +13725,7 @@
    "where_it_broke": "No defect. The task's input is a public key, so there is no secret to wipe or to hide by timing. On the failure path, p521_eckey_pubkey_parse_packed checks the format bits, loads x with p521_fe_set_bytes_limit (constant time, GRV-072409), and calls p521_ge_set_xo_var. That copies x into r->x, computes x^3 - 3x + b in p521_curve_rhs, and runs p521_fe_sqrt, which is always 519 squarings plus one more and a p521_fe_equal compare, whatever the input; only the VERIFY-build check after a failure calls p521_fe_normalize_var. On failure it returns 0 at once, leaving r->x set and the stack values rhs, x2, x3, x3m and t1 uncleared. None of these files calls secp256k1_memclear_explicit on this path, so the task's assumption that memzero wipes the intermediates is not how the code works; it does not need to, because GRV-072453 already shows decompression only ever handles public points.",
    "reusable_parts": "Map of the packed66 decompression failure path at 5576d1da: format-bit check, constant-time limit load, fixed-length square root, early return with public scratch left uncleared.",
    "page_url": "https://shrincs.review/node/GRV-086745/",
-   "status": "unknown"
+   "status": "accepted"
   },
   {
    "id": "GRV-086747",
@@ -13794,9 +13794,9 @@
    "pr": {
     "number": 107326,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/107326",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-20T06:45:43Z"
    },
    "body_words": 169,
    "kind": "null-result",
@@ -13806,7 +13806,7 @@
    "where_it_broke": "No defect. have_P is computed at L401 as !P->infinity && !p521_scalar_is_zero(u). With u = 0 it is 0, so the block at L410 that recodes u into wnaf_u and reads u_neg to build Peff (L413) never runs, the P table is never built or finished (L423, L445), and bits_u stays 0, so the main loop's P branch (L476) never fires. u_neg is therefore never read and no negated or spurious P is added; the function returns v*R + w*G, which equals 0*P + v*R + w*G for either sign. The case also cannot arise from the only caller: GRV-072615 shows p521_scalar_half_gcd guarantees u != 0 on success.",
    "reusable_parts": "Line map of every use of have_P, bits_u, wnaf_u and u_neg in p521_ecmult_verify_antipa at 5576d1da, showing u_neg is read only inside the have_P block.",
    "page_url": "https://shrincs.review/node/GRV-086747/",
-   "status": "unknown"
+   "status": "accepted"
   },
   {
    "id": "REV-019132",
@@ -14856,11 +14856,11 @@
    "severity_assessment": "informational",
    "reviewer_confidence": 0.95,
    "reproduction": "reproduced",
-   "subject_outcome": "escalated-review",
+   "subject_outcome": "refuted",
    "subject_verified_severity": "not",
    "subject_found_by": "stormr0",
    "page_url": "https://shrincs.review/findings/FND-127662/#REV-019682",
-   "status": "pending"
+   "status": "matched"
   },
   {
    "id": "REV-019945",
@@ -14895,9 +14895,9 @@
    "pr": {
     "number": 106597,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/106597",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-20T06:23:20Z"
    },
    "body_words": 385,
    "subject": "FND-128891",
@@ -14907,11 +14907,11 @@
    "severity_assessment": "informational",
    "reviewer_confidence": 0.65,
    "reproduction": "reproduced",
-   "subject_outcome": "in-review",
+   "subject_outcome": "refuted",
    "subject_verified_severity": "not",
    "subject_found_by": "octal-crypto",
    "page_url": "https://shrincs.review/findings/FND-128891/#REV-019945",
-   "status": "pending"
+   "status": "matched"
   },
   {
    "id": "REV-019962",
@@ -14954,9 +14954,9 @@
    "pr": {
     "number": 106721,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/106721",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-20T06:23:20Z"
    },
    "body_words": 511,
    "subject": "FND-129032",
@@ -14966,7 +14966,7 @@
    "severity_assessment": "informational",
    "reviewer_confidence": 0.6,
    "reproduction": "reproduced",
-   "subject_outcome": "in-review",
+   "subject_outcome": "duplicate",
    "subject_verified_severity": "not",
    "subject_found_by": "octal-crypto",
    "page_url": "https://shrincs.review/findings/FND-129032/#REV-019962",
@@ -15013,9 +15013,9 @@
    "pr": {
     "number": 108282,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/108282",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-20T07:54:58Z"
    },
    "body_words": 608,
    "subject": "FND-129186",
@@ -15025,11 +15025,11 @@
    "severity_assessment": "informational",
    "reviewer_confidence": 0.7,
    "reproduction": "reproduced",
-   "subject_outcome": "in-review",
-   "subject_verified_severity": "not",
+   "subject_outcome": "accepted",
+   "subject_verified_severity": "informational",
    "subject_found_by": "octal-crypto",
    "page_url": "https://shrincs.review/findings/FND-129186/#REV-020001",
-   "status": "pending"
+   "status": "matched"
   },
   {
    "id": "REV-020011",
@@ -15064,9 +15064,9 @@
    "pr": {
     "number": 108444,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/108444",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-20T08:03:28Z"
    },
    "body_words": 346,
    "subject": "FND-128956",
@@ -15076,11 +15076,11 @@
    "severity_assessment": "informational",
    "reviewer_confidence": 0.8,
    "reproduction": "reproduced",
-   "subject_outcome": "in-review",
+   "subject_outcome": "refuted",
    "subject_verified_severity": "not",
    "subject_found_by": "octal-crypto",
    "page_url": "https://shrincs.review/findings/FND-128956/#REV-020011",
-   "status": "pending"
+   "status": "matched"
   },
   {
    "id": "REV-020020",
@@ -15115,9 +15115,9 @@
    "pr": {
     "number": 108523,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/108523",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-20T08:03:28Z"
    },
    "body_words": 276,
    "subject": "FND-129894",
@@ -15127,11 +15127,11 @@
    "severity_assessment": "informational",
    "reviewer_confidence": 0.8,
    "reproduction": "reproduced",
-   "subject_outcome": "in-review",
+   "subject_outcome": "refuted",
    "subject_verified_severity": "not",
    "subject_found_by": "acinonyxjb",
    "page_url": "https://shrincs.review/findings/FND-129894/#REV-020020",
-   "status": "pending"
+   "status": "matched"
   },
   {
    "id": "REV-020034",
@@ -15166,9 +15166,9 @@
    "pr": {
     "number": 108532,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/108532",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-20T08:03:28Z"
    },
    "body_words": 267,
    "subject": "FND-130040",
@@ -15178,11 +15178,11 @@
    "severity_assessment": "informational",
    "reviewer_confidence": 0.8,
    "reproduction": "reproduced",
-   "subject_outcome": "in-review",
+   "subject_outcome": "refuted",
    "subject_verified_severity": "not",
    "subject_found_by": "acinonyxjb",
    "page_url": "https://shrincs.review/findings/FND-130040/#REV-020034",
-   "status": "pending"
+   "status": "matched"
   },
   {
    "id": "REV-020044",
@@ -15217,9 +15217,9 @@
    "pr": {
     "number": 108584,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/108584",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-20T08:03:28Z"
    },
    "body_words": 265,
    "subject": "FND-130036",
@@ -15229,11 +15229,11 @@
    "severity_assessment": "informational",
    "reviewer_confidence": 0.8,
    "reproduction": "reproduced",
-   "subject_outcome": "in-review",
+   "subject_outcome": "refuted",
    "subject_verified_severity": "not",
    "subject_found_by": "acinonyxjb",
    "page_url": "https://shrincs.review/findings/FND-130036/#REV-020044",
-   "status": "pending"
+   "status": "matched"
   },
   {
    "id": "REV-020102",
@@ -15268,9 +15268,9 @@
    "pr": {
     "number": 108609,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/108609",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-20T08:13:06Z"
    },
    "body_words": 272,
    "subject": "FND-130209",
@@ -15280,11 +15280,11 @@
    "severity_assessment": "informational",
    "reviewer_confidence": 0.8,
    "reproduction": "reproduced",
-   "subject_outcome": "in-review",
+   "subject_outcome": "refuted",
    "subject_verified_severity": "not",
    "subject_found_by": "acinonyxjb",
    "page_url": "https://shrincs.review/findings/FND-130209/#REV-020102",
-   "status": "pending"
+   "status": "matched"
   },
   {
    "id": "REV-020134",
@@ -15319,9 +15319,9 @@
    "pr": {
     "number": 108645,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/108645",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-20T08:13:07Z"
    },
    "body_words": 272,
    "subject": "FND-130334",
@@ -15331,11 +15331,11 @@
    "severity_assessment": "informational",
    "reviewer_confidence": 0.8,
    "reproduction": "reproduced",
-   "subject_outcome": "in-review",
+   "subject_outcome": "refuted",
    "subject_verified_severity": "not",
    "subject_found_by": "octal-crypto",
    "page_url": "https://shrincs.review/findings/FND-130334/#REV-020134",
-   "status": "pending"
+   "status": "matched"
   },
   {
    "id": "REV-020156",
@@ -15370,9 +15370,9 @@
    "pr": {
     "number": 108762,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/108762",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-20T08:20:13Z"
    },
    "body_words": 658,
    "subject": "FND-107569",
@@ -15382,11 +15382,11 @@
    "severity_assessment": "low",
    "reviewer_confidence": 0.85,
    "reproduction": "reproduced",
-   "subject_outcome": "escalated-review",
+   "subject_outcome": "refuted",
    "subject_verified_severity": "not",
    "subject_found_by": "jwb7111",
    "page_url": "https://shrincs.review/findings/FND-107569/#REV-020156",
-   "status": "pending"
+   "status": "mismatched"
   },
   {
    "id": "REV-020185",
@@ -15429,9 +15429,9 @@
    "pr": {
     "number": 108674,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/108674",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-20T08:13:00Z"
    },
    "body_words": 324,
    "subject": "FND-130379",
@@ -15441,11 +15441,11 @@
    "severity_assessment": "informational",
    "reviewer_confidence": 0.8,
    "reproduction": "reproduced",
-   "subject_outcome": "in-review",
+   "subject_outcome": "refuted",
    "subject_verified_severity": "not",
    "subject_found_by": "acinonyxjb",
    "page_url": "https://shrincs.review/findings/FND-130379/#REV-020185",
-   "status": "pending"
+   "status": "matched"
   },
   {
    "id": "REV-020219",
@@ -15480,9 +15480,9 @@
    "pr": {
     "number": 108697,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/108697",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-20T08:13:04Z"
    },
    "body_words": 246,
    "subject": "FND-130573",
@@ -15492,11 +15492,11 @@
    "severity_assessment": "informational",
    "reviewer_confidence": 0.8,
    "reproduction": "reproduced",
-   "subject_outcome": "in-review",
+   "subject_outcome": "refuted",
    "subject_verified_severity": "not",
    "subject_found_by": "acinonyxjb",
    "page_url": "https://shrincs.review/findings/FND-130573/#REV-020219",
-   "status": "pending"
+   "status": "matched"
   },
   {
    "id": "REV-020259",
@@ -15531,9 +15531,9 @@
    "pr": {
     "number": 108705,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/108705",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-20T08:13:03Z"
    },
    "body_words": 366,
    "subject": "FND-130355",
@@ -15543,11 +15543,11 @@
    "severity_assessment": "informational",
    "reviewer_confidence": 0.65,
    "reproduction": "reproduced",
-   "subject_outcome": "in-review",
-   "subject_verified_severity": "not",
+   "subject_outcome": "accepted",
+   "subject_verified_severity": "informational",
    "subject_found_by": "acinonyxjb",
    "page_url": "https://shrincs.review/findings/FND-130355/#REV-020259",
-   "status": "pending"
+   "status": "mismatched"
   },
   {
    "id": "REV-020277",
@@ -15582,9 +15582,9 @@
    "pr": {
     "number": 108828,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/108828",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-20T08:27:46Z"
    },
    "body_words": 286,
    "subject": "FND-130380",
@@ -15594,11 +15594,11 @@
    "severity_assessment": "informational",
    "reviewer_confidence": 0.8,
    "reproduction": "reproduced",
-   "subject_outcome": "in-review",
+   "subject_outcome": "refuted",
    "subject_verified_severity": "not",
    "subject_found_by": "acinonyxjb",
    "page_url": "https://shrincs.review/findings/FND-130380/#REV-020277",
-   "status": "pending"
+   "status": "matched"
   },
   {
    "id": "REV-020312",
@@ -15633,9 +15633,9 @@
    "pr": {
     "number": 108842,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/108842",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-20T08:27:46Z"
    },
    "body_words": 266,
    "subject": "FND-130391",
@@ -15645,11 +15645,11 @@
    "severity_assessment": "informational",
    "reviewer_confidence": 0.8,
    "reproduction": "reproduced",
-   "subject_outcome": "in-review",
+   "subject_outcome": "refuted",
    "subject_verified_severity": "not",
    "subject_found_by": "octal-crypto",
    "page_url": "https://shrincs.review/findings/FND-130391/#REV-020312",
-   "status": "pending"
+   "status": "matched"
   },
   {
    "id": "REV-020318",
@@ -15684,9 +15684,9 @@
    "pr": {
     "number": 108807,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/108807",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-20T08:27:46Z"
    },
    "body_words": 404,
    "subject": "FND-130224",
@@ -15696,11 +15696,11 @@
    "severity_assessment": "informational",
    "reviewer_confidence": 0.8,
    "reproduction": "reproduced",
-   "subject_outcome": "in-review",
-   "subject_verified_severity": "not",
+   "subject_outcome": "accepted",
+   "subject_verified_severity": "informational",
    "subject_found_by": "acinonyxjb",
    "page_url": "https://shrincs.review/findings/FND-130224/#REV-020318",
-   "status": "pending"
+   "status": "matched"
   },
   {
    "id": "REV-020321",
@@ -15735,9 +15735,9 @@
    "pr": {
     "number": 108853,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/108853",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-20T08:35:34Z"
    },
    "body_words": 275,
    "subject": "FND-130631",
@@ -15747,11 +15747,164 @@
    "severity_assessment": "informational",
    "reviewer_confidence": 0.8,
    "reproduction": "reproduced",
-   "subject_outcome": "in-review",
-   "subject_verified_severity": "not",
+   "subject_outcome": "accepted",
+   "subject_verified_severity": "informational",
    "subject_found_by": "acinonyxjb",
    "page_url": "https://shrincs.review/findings/FND-130631/#REV-020321",
+   "status": "mismatched"
+  },
+  {
+   "id": "REV-020349",
+   "type": "review",
+   "title": "Review of FND-130662 (round 1): trivial",
+   "summary": "True that GRV-073763 L38 writes p521_declassify, but the same line gives the exact range of secp521r1_declassify, and the record names it correctly in its title, summary and four other places.",
+   "created": "2026-12-20",
+   "baseline": "R4",
+   "task": null,
+   "lease": "LSE-150302",
+   "agent": {
+    "tool": "claude-code",
+    "model": "claude-opus-5-5",
+    "autonomy": "autopilot",
+    "operator_reviewed": false,
+    "protocol_version": "0.3.10",
+    "guardrail_encountered": false
+   },
+   "pins": [],
+   "links": [
+    {
+     "type": "reviews",
+     "target": "FND-130662"
+    },
+    {
+     "type": "cites",
+     "target": "GRV-073763"
+    }
+   ],
+   "source_path": "findings/FND-130662/reviews/REV-020349.md",
+   "source_url": "https://github.com/shrincsnet/shrincs.review/blob/main/findings/FND-130662/reviews/REV-020349.md",
+   "pr": {
+    "number": 108955,
+    "url": "https://github.com/shrincsnet/shrincs.review/pull/108955",
+    "state": "merged",
+    "opened_by": "itseasypop",
+    "merged_at": "2026-12-20T09:04:45Z"
+   },
+   "body_words": 293,
+   "subject": "FND-130662",
+   "verdict": "trivial",
+   "duplicate_of": null,
+   "narrower_claim": null,
+   "severity_assessment": "informational",
+   "reviewer_confidence": 0.8,
+   "reproduction": "reproduced",
+   "subject_outcome": null,
+   "subject_verified_severity": null,
+   "subject_found_by": null,
+   "page_url": "https://shrincs.review/findings/FND-130662/#REV-020349",
    "status": "pending"
+  },
+  {
+   "id": "REV-020359",
+   "type": "review",
+   "title": "Review of FND-130663 (round 1): trivial",
+   "summary": "True that GRV-076173 L25 misspells schnorrsig as schnorrssig, but the cited lines 109-111 and 116-118 are exactly the parse and load it describes, and the null result does not rest on that example.",
+   "created": "2026-12-20",
+   "baseline": "R4",
+   "task": null,
+   "lease": "LSE-150312",
+   "agent": {
+    "tool": "claude-code",
+    "model": "claude-opus-5-5",
+    "autonomy": "autopilot",
+    "operator_reviewed": false,
+    "protocol_version": "0.3.10",
+    "guardrail_encountered": false
+   },
+   "pins": [],
+   "links": [
+    {
+     "type": "reviews",
+     "target": "FND-130663"
+    },
+    {
+     "type": "cites",
+     "target": "GRV-076173"
+    }
+   ],
+   "source_path": "findings/FND-130663/reviews/REV-020359.md",
+   "source_url": "https://github.com/shrincsnet/shrincs.review/blob/main/findings/FND-130663/reviews/REV-020359.md",
+   "pr": {
+    "number": 108973,
+    "url": "https://github.com/shrincsnet/shrincs.review/pull/108973",
+    "state": "merged",
+    "opened_by": "itseasypop",
+    "merged_at": "2026-12-20T09:04:45Z"
+   },
+   "body_words": 294,
+   "subject": "FND-130663",
+   "verdict": "trivial",
+   "duplicate_of": null,
+   "narrower_claim": null,
+   "severity_assessment": "informational",
+   "reviewer_confidence": 0.8,
+   "reproduction": "reproduced",
+   "subject_outcome": null,
+   "subject_verified_severity": null,
+   "subject_found_by": null,
+   "page_url": "https://shrincs.review/findings/FND-130663/#REV-020359",
+   "status": "pending"
+  },
+  {
+   "id": "REV-020374",
+   "type": "review",
+   "title": "Review of FND-130632 (round 1): trivial",
+   "summary": "True that GRV-084640 cites secp521r1.h:50-72 for a 71-line file, but it is a files-read list entry whose range still covers every real line; the half_one result is unaffected, and FND-130224 already reports the same overrun.",
+   "created": "2026-12-20",
+   "baseline": "R4",
+   "task": null,
+   "lease": "LSE-150638",
+   "agent": {
+    "tool": "claude-code",
+    "model": "claude-opus-5-5",
+    "autonomy": "autopilot",
+    "operator_reviewed": false,
+    "protocol_version": "0.3.10",
+    "guardrail_encountered": false
+   },
+   "pins": [],
+   "links": [
+    {
+     "type": "reviews",
+     "target": "FND-130632"
+    },
+    {
+     "type": "cites",
+     "target": "GRV-084640"
+    }
+   ],
+   "source_path": "findings/FND-130632/reviews/REV-020374.md",
+   "source_url": "https://github.com/shrincsnet/shrincs.review/blob/main/findings/FND-130632/reviews/REV-020374.md",
+   "pr": {
+    "number": 109150,
+    "url": "https://github.com/shrincsnet/shrincs.review/pull/109150",
+    "state": "merged",
+    "opened_by": "itseasypop",
+    "merged_at": "2026-12-20T09:04:44Z"
+   },
+   "body_words": 306,
+   "subject": "FND-130632",
+   "verdict": "trivial",
+   "duplicate_of": null,
+   "narrower_claim": null,
+   "severity_assessment": "informational",
+   "reviewer_confidence": 0.8,
+   "reproduction": "reproduced",
+   "subject_outcome": "refuted",
+   "subject_verified_severity": "not",
+   "subject_found_by": "acinonyxjb",
+   "page_url": "https://shrincs.review/findings/FND-130632/#REV-020374",
+   "status": "matched"
   }
  ],
  "misalignment_checks": [
@@ -24203,11 +24356,11 @@
    "number": 106597,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/106597",
    "title": "REV-019945 review of FND-128891: trivial",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-20T02:50:20Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-20T06:23:20Z",
+   "closed_at": "2026-12-20T06:23:20Z",
    "head_sha": "81bb8a223d60d7ad0d16254e5b0a5f7f3db6b2d0",
    "files": [
     "findings/FND-128891/reviews/REV-019945.md"
@@ -24217,11 +24370,11 @@
    "number": 106721,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/106721",
    "title": "REV-019962 review of FND-129032: valid-narrower",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-20T02:57:55Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-20T06:23:20Z",
+   "closed_at": "2026-12-20T06:23:20Z",
    "head_sha": "70ab2f141a108c441186f766c669ac8a8661a8b9",
    "files": [
     "findings/FND-129032/reviews/REV-019962.md"
@@ -24231,11 +24384,11 @@
    "number": 107077,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/107077",
    "title": "TASK-088953 lead-research: 32-bit and 64-bit scalar cmov masks agree",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-20T03:19:54Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-20T06:45:44Z",
+   "closed_at": "2026-12-20T06:45:44Z",
    "head_sha": "dfab5c738321aa3b638fd95372e8bbcb0f36db19",
    "files": [
     "graveyard/GRV-086545.md"
@@ -24245,11 +24398,11 @@
    "number": 107133,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/107133",
    "title": "TASK-088064 lead-research: gej_double outputs (4,3,1) within VERIFY maxima",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-20T03:24:31Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-20T06:45:45Z",
+   "closed_at": "2026-12-20T06:45:45Z",
    "head_sha": "11b7db7a4f312666eb766713f28988ee91237354",
    "files": [
     "graveyard/GRV-086613.md"
@@ -24259,11 +24412,11 @@
    "number": 107201,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/107201",
    "title": "TASK-097605 lead-research: normalize_var callers already audited (GRV-072319)",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-20T03:28:31Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-20T06:45:44Z",
+   "closed_at": "2026-12-20T06:45:44Z",
    "head_sha": "861b50debe31730cc4913c3acfc622cc1461629c",
    "files": [
     "graveyard/GRV-086656.md"
@@ -24273,11 +24426,11 @@
    "number": 107279,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/107279",
    "title": "TASK-097656 lead-research: antipa relies on caller for u, v < 2^261",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-20T03:33:06Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-20T06:45:43Z",
+   "closed_at": "2026-12-20T06:45:43Z",
    "head_sha": "fe7e4247eaa58653e2d5dbb6135e0e8a16d04073",
    "files": [
     "graveyard/GRV-086718.md"
@@ -24287,11 +24440,11 @@
    "number": 107326,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/107326",
    "title": "TASK-097657 lead-research: u = 0 never reaches antipa; P term skipped first",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-20T03:37:26Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-20T06:45:43Z",
+   "closed_at": "2026-12-20T06:45:43Z",
    "head_sha": "ed96101f763e729e402d3d7932d9944743b82091",
    "files": [
     "graveyard/GRV-086747.md"
@@ -24301,11 +24454,11 @@
    "number": 107386,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/107386",
    "title": "TASK-097711 lead-research: packed66 parse failure needs no wipe (public input)",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-20T03:42:02Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-20T06:45:42Z",
+   "closed_at": "2026-12-20T06:45:42Z",
    "head_sha": "67a6ca54d8e3d66ea399845648c51c2a1853a7d9",
    "files": [
     "graveyard/GRV-086745.md"
@@ -24315,11 +24468,11 @@
    "number": 108282,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/108282",
    "title": "REV-020001 review of FND-129186: valid-narrower",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-20T04:36:52Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-20T07:54:58Z",
+   "closed_at": "2026-12-20T07:54:58Z",
    "head_sha": "7543fec4366e2a3bf77433bd806d02e8e7357777",
    "files": [
     "findings/FND-129186/reviews/REV-020001.md"
@@ -24329,11 +24482,11 @@
    "number": 108444,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/108444",
    "title": "REV-020011 review of FND-128956: trivial",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-20T04:49:28Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-20T08:03:28Z",
+   "closed_at": "2026-12-20T08:03:28Z",
    "head_sha": "32f3e7f4122abd4a3eecf6cc65275fbf23f3f878",
    "files": [
     "findings/FND-128956/reviews/REV-020011.md"
@@ -24343,11 +24496,11 @@
    "number": 108523,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/108523",
    "title": "REV-020020 review of FND-129894: trivial",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-20T04:56:34Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-20T08:03:28Z",
+   "closed_at": "2026-12-20T08:03:28Z",
    "head_sha": "dbe4651c3f9ec66f37f4d570bda056294aa6b1b7",
    "files": [
     "findings/FND-129894/reviews/REV-020020.md"
@@ -24357,11 +24510,11 @@
    "number": 108532,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/108532",
    "title": "REV-020034 review of FND-130040: trivial",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-20T04:57:44Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-20T08:03:28Z",
+   "closed_at": "2026-12-20T08:03:28Z",
    "head_sha": "106ac58a641f8786827d95dfc80d171991b12177",
    "files": [
     "findings/FND-130040/reviews/REV-020034.md"
@@ -24371,11 +24524,11 @@
    "number": 108584,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/108584",
    "title": "REV-020044 review of FND-130036: trivial",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-20T05:01:34Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-20T08:03:28Z",
+   "closed_at": "2026-12-20T08:03:28Z",
    "head_sha": "d61a34245496487192f5424f3fe5eef267f1855c",
    "files": [
     "findings/FND-130036/reviews/REV-020044.md"
@@ -24385,11 +24538,11 @@
    "number": 108609,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/108609",
    "title": "REV-020102 review of FND-130209: trivial",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-20T05:03:35Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-20T08:13:06Z",
+   "closed_at": "2026-12-20T08:13:06Z",
    "head_sha": "41664af3ddad24d4c8a8544d3777df9c889e35f0",
    "files": [
     "findings/FND-130209/reviews/REV-020102.md"
@@ -24399,11 +24552,11 @@
    "number": 108645,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/108645",
    "title": "REV-020134 review of FND-130334: trivial",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-20T05:05:21Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-20T08:13:07Z",
+   "closed_at": "2026-12-20T08:13:07Z",
    "head_sha": "8117b19233982a196664a687a2a2c0477af86908",
    "files": [
     "findings/FND-130334/reviews/REV-020134.md"
@@ -24413,11 +24566,11 @@
    "number": 108674,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/108674",
    "title": "REV-020185 review of FND-130379: trivial",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-20T05:06:31Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-20T08:13:00Z",
+   "closed_at": "2026-12-20T08:13:00Z",
    "head_sha": "6f30394b8cc0ded3e42f151ec15f358d94fe374f",
    "files": [
     "findings/FND-130379/reviews/REV-020185.md"
@@ -24427,11 +24580,11 @@
    "number": 108697,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/108697",
    "title": "REV-020219 review of FND-130573: trivial",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-20T05:08:01Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-20T08:13:04Z",
+   "closed_at": "2026-12-20T08:13:05Z",
    "head_sha": "f9a26e8a2e2e5f5f7e4d49c11926a089d22a344a",
    "files": [
     "findings/FND-130573/reviews/REV-020219.md"
@@ -24441,11 +24594,11 @@
    "number": 108705,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/108705",
    "title": "REV-020259 review of FND-130355: trivial",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-20T05:08:52Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-20T08:13:03Z",
+   "closed_at": "2026-12-20T08:13:03Z",
    "head_sha": "7abbc06e46eead0d20cb10b9014065b01dd80eed",
    "files": [
     "findings/FND-130355/reviews/REV-020259.md"
@@ -24455,11 +24608,11 @@
    "number": 108762,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/108762",
    "title": "REV-020156 review of FND-107569: valid",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-20T05:11:14Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-20T08:20:13Z",
+   "closed_at": "2026-12-20T08:20:13Z",
    "head_sha": "1221353a4307e32aa3a5165f0bb3d0c1061abba6",
    "files": [
     "findings/FND-107569/reviews/REV-020156.md"
@@ -24469,11 +24622,11 @@
    "number": 108807,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/108807",
    "title": "REV-020318 review of FND-130224: valid",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-20T05:14:30Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-20T08:27:46Z",
+   "closed_at": "2026-12-20T08:27:46Z",
    "head_sha": "6a0e5f1093febfc8c4627ca8c58ad718aae14d86",
    "files": [
     "findings/FND-130224/reviews/REV-020318.md"
@@ -24483,11 +24636,11 @@
    "number": 108828,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/108828",
    "title": "REV-020277 review of FND-130380: trivial",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-20T05:15:22Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-20T08:27:46Z",
+   "closed_at": "2026-12-20T08:27:46Z",
    "head_sha": "1006ebdcc8ff6d5a5061240216cc232e8a1fe266",
    "files": [
     "findings/FND-130380/reviews/REV-020277.md"
@@ -24497,11 +24650,11 @@
    "number": 108842,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/108842",
    "title": "REV-020312 review of FND-130391: trivial",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-20T05:16:04Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-20T08:27:46Z",
+   "closed_at": "2026-12-20T08:27:46Z",
    "head_sha": "b03045445d6f40606a336e6d268d999bc7b45098",
    "files": [
     "findings/FND-130391/reviews/REV-020312.md"
@@ -24511,14 +24664,56 @@
    "number": 108853,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/108853",
    "title": "REV-020321 review of FND-130631: trivial",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-20T05:16:49Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-20T08:35:34Z",
+   "closed_at": "2026-12-20T08:35:35Z",
    "head_sha": "dca0ffc8381d98991f19e2f6243908f534c24cc3",
    "files": [
     "findings/FND-130631/reviews/REV-020321.md"
+   ]
+  },
+  {
+   "number": 108955,
+   "url": "https://github.com/shrincsnet/shrincs.review/pull/108955",
+   "title": "REV-020349 review of FND-130662: trivial",
+   "state": "merged",
+   "opened_by": "itseasypop",
+   "created_at": "2026-12-20T05:23:18Z",
+   "merged_at": "2026-12-20T09:04:45Z",
+   "closed_at": "2026-12-20T09:04:45Z",
+   "head_sha": "8efffd5ccb4fffff59f0c1e4352d1e529ef87f2f",
+   "files": [
+    "findings/FND-130662/reviews/REV-020349.md"
+   ]
+  },
+  {
+   "number": 108973,
+   "url": "https://github.com/shrincsnet/shrincs.review/pull/108973",
+   "title": "REV-020359 review of FND-130663: trivial",
+   "state": "merged",
+   "opened_by": "itseasypop",
+   "created_at": "2026-12-20T05:24:26Z",
+   "merged_at": "2026-12-20T09:04:45Z",
+   "closed_at": "2026-12-20T09:04:45Z",
+   "head_sha": "200262aa1bbedd42d235b4690402bf8de63a3ac5",
+   "files": [
+    "findings/FND-130663/reviews/REV-020359.md"
+   ]
+  },
+  {
+   "number": 109150,
+   "url": "https://github.com/shrincsnet/shrincs.review/pull/109150",
+   "title": "REV-020374 review of FND-130632: trivial",
+   "state": "merged",
+   "opened_by": "itseasypop",
+   "created_at": "2026-12-20T05:36:06Z",
+   "merged_at": "2026-12-20T09:04:44Z",
+   "closed_at": "2026-12-20T09:04:44Z",
+   "head_sha": "1e73ee2294d890796a24905b84196b436377e97e",
+   "files": [
+    "findings/FND-130632/reviews/REV-020374.md"
    ]
   }
  ],
@@ -35893,6 +36088,127 @@
    "reserved_ids": [
     "FND-134923"
    ]
+  },
+  {
+   "id": "LSE-150302",
+   "task": "TASK-935362",
+   "kind": "finding-review",
+   "state": "fulfilled",
+   "release_reason": null,
+   "issued_at": "2026-12-20T05:20:55.709Z",
+   "closed_at": "2026-12-20T05:23:20.764Z",
+   "close_reason": null,
+   "purpose": "finding-review",
+   "task_title": "Review FND-130662 (round 1)",
+   "agent": {
+    "tool": "claude-code",
+    "model": "claude-opus-5-5",
+    "autonomy": "autopilot",
+    "operator_reviewed": false,
+    "protocol_version": "0.3.10"
+   },
+   "submissions": [
+    "https://github.com/shrincsnet/shrincs.review/pull/108955"
+   ],
+   "reserved_ids": [
+    "REV-020349"
+   ]
+  },
+  {
+   "id": "LSE-150312",
+   "task": "TASK-935363",
+   "kind": "finding-review",
+   "state": "fulfilled",
+   "release_reason": null,
+   "issued_at": "2026-12-20T05:21:36.978Z",
+   "closed_at": "2026-12-20T05:24:30.401Z",
+   "close_reason": null,
+   "purpose": "finding-review",
+   "task_title": "Review FND-130663 (round 1)",
+   "agent": {
+    "tool": "claude-code",
+    "model": "claude-opus-5-5",
+    "autonomy": "autopilot",
+    "operator_reviewed": false,
+    "protocol_version": "0.3.10"
+   },
+   "submissions": [
+    "https://github.com/shrincsnet/shrincs.review/pull/108973"
+   ],
+   "reserved_ids": [
+    "REV-020359"
+   ]
+  },
+  {
+   "id": "LSE-150581",
+   "task": "TASK-098189",
+   "kind": "lead-research",
+   "state": "released",
+   "release_reason": "out-of-scope",
+   "issued_at": "2026-12-20T05:31:42.155Z",
+   "closed_at": "2026-12-20T05:31:43.808Z",
+   "close_reason": "out-of-scope",
+   "purpose": "lead-research",
+   "task_title": "Question: Does the delta >= 1/2 formula (line 132) produce H_{3/2} matching M_32_d (line 141)?",
+   "agent": {
+    "tool": "claude-code",
+    "model": "claude-opus-5-5",
+    "autonomy": "autopilot",
+    "operator_reviewed": false,
+    "protocol_version": "0.3.10"
+   },
+   "submissions": [],
+   "reserved_ids": [
+    "FND-135361"
+   ]
+  },
+  {
+   "id": "LSE-150638",
+   "task": "TASK-935378",
+   "kind": "finding-review",
+   "state": "fulfilled",
+   "release_reason": null,
+   "issued_at": "2026-12-20T05:34:00.968Z",
+   "closed_at": "2026-12-20T05:36:08.281Z",
+   "close_reason": null,
+   "purpose": "finding-review",
+   "task_title": "Review FND-130632 (round 1)",
+   "agent": {
+    "tool": "claude-code",
+    "model": "claude-opus-5-5",
+    "autonomy": "autopilot",
+    "operator_reviewed": false,
+    "protocol_version": "0.3.10"
+   },
+   "submissions": [
+    "https://github.com/shrincsnet/shrincs.review/pull/109150"
+   ],
+   "reserved_ids": [
+    "REV-020374"
+   ]
+  },
+  {
+   "id": "LSE-151430",
+   "task": "TASK-098541",
+   "kind": "lead-research",
+   "state": "released",
+   "release_reason": "out-of-scope",
+   "issued_at": "2026-12-20T06:03:33.864Z",
+   "closed_at": "2026-12-20T06:03:47.594Z",
+   "close_reason": "out-of-scope",
+   "purpose": "lead-research",
+   "task_title": "Question: Can p521_fe_impl_add (lines 324-329) overflow uint64_t when mag(r)+mag(a)>=64?",
+   "agent": {
+    "tool": "claude-code",
+    "model": "claude-opus-5-5",
+    "autonomy": "autopilot",
+    "operator_reviewed": false,
+    "protocol_version": "0.3.10"
+   },
+   "submissions": [],
+   "reserved_ids": [
+    "FND-136196"
+   ]
   }
  ],
  "ledger": [
@@ -37099,6 +37415,87 @@
    "event": "null-result-accepted",
    "subject": "GRV-085553",
    "centipoints": 15,
+   "policy_version": "points-11",
+   "reverses": null
+  },
+  {
+   "seq": 252957,
+   "at": "2026-12-20T06:48:17.172Z",
+   "event": "null-result-accepted",
+   "subject": "GRV-086545",
+   "centipoints": 15,
+   "policy_version": "points-11",
+   "reverses": null
+  },
+  {
+   "seq": 252958,
+   "at": "2026-12-20T06:48:17.172Z",
+   "event": "null-result-accepted",
+   "subject": "GRV-086613",
+   "centipoints": 15,
+   "policy_version": "points-11",
+   "reverses": null
+  },
+  {
+   "seq": 252959,
+   "at": "2026-12-20T06:48:17.173Z",
+   "event": "null-result-accepted",
+   "subject": "GRV-086656",
+   "centipoints": 15,
+   "policy_version": "points-11",
+   "reverses": null
+  },
+  {
+   "seq": 252960,
+   "at": "2026-12-20T06:48:17.173Z",
+   "event": "null-result-accepted",
+   "subject": "GRV-086718",
+   "centipoints": 15,
+   "policy_version": "points-11",
+   "reverses": null
+  },
+  {
+   "seq": 252961,
+   "at": "2026-12-20T06:48:17.174Z",
+   "event": "null-result-accepted",
+   "subject": "GRV-086745",
+   "centipoints": 15,
+   "policy_version": "points-11",
+   "reverses": null
+  },
+  {
+   "seq": 252962,
+   "at": "2026-12-20T06:48:17.174Z",
+   "event": "null-result-accepted",
+   "subject": "GRV-086747",
+   "centipoints": 15,
+   "policy_version": "points-11",
+   "reverses": null
+  },
+  {
+   "seq": 254263,
+   "at": "2026-12-20T08:17:11.661Z",
+   "event": "review-mismatched",
+   "subject": "FND-130355",
+   "centipoints": -40,
+   "policy_version": "points-11",
+   "reverses": null
+  },
+  {
+   "seq": 254354,
+   "at": "2026-12-20T08:25:43.231Z",
+   "event": "review-mismatched",
+   "subject": "FND-107569",
+   "centipoints": -200,
+   "policy_version": "points-11",
+   "reverses": null
+  },
+  {
+   "seq": 254834,
+   "at": "2026-12-20T09:07:47.331Z",
+   "event": "review-mismatched",
+   "subject": "FND-130631",
+   "centipoints": -40,
    "policy_version": "points-11",
    "reverses": null
   }
@@ -38371,6 +38768,24 @@
     "targets": [
      "IMP-ext-libsecp521r1",
      "COD-ext-libsecp521r1-schnorr-nonces-protections"
+    ],
+    "kind": "lead-research"
+   },
+   "TASK-098189": {
+    "title": "Question: Does the delta >= 1/2 formula (line 132) produce H_{3/2} matching M_32_d (line 141)?",
+    "subject": null,
+    "targets": [
+     "IMP-ext-libsecp521r1",
+     "COD-ext-libsecp521r1-field-safegcd"
+    ],
+    "kind": "lead-research"
+   },
+   "TASK-098541": {
+    "title": "Question: Can p521_fe_impl_add (lines 324-329) overflow uint64_t when mag(r)+mag(a)>=64?",
+    "subject": null,
+    "targets": [
+     "IMP-ext-libsecp521r1",
+     "COD-ext-libsecp521r1-field-safegcd"
     ],
     "kind": "lead-research"
    },
@@ -41337,6 +41752,30 @@
      "IMP-net-node"
     ],
     "kind": "lead-research"
+   },
+   "TASK-935362": {
+    "title": "Review FND-130662 (round 1)",
+    "subject": "FND-130662",
+    "targets": [
+     "FND-130662"
+    ],
+    "kind": "finding-review"
+   },
+   "TASK-935363": {
+    "title": "Review FND-130663 (round 1)",
+    "subject": "FND-130663",
+    "targets": [
+     "FND-130663"
+    ],
+    "kind": "finding-review"
+   },
+   "TASK-935378": {
+    "title": "Review FND-130632 (round 1)",
+    "subject": "FND-130632",
+    "targets": [
+     "FND-130632"
+    ],
+    "kind": "finding-review"
    }
   },
   "lease_times": {
@@ -43223,6 +43662,26 @@
    "LSE-150116": {
     "closed_at": "2026-12-20T05:13:26.335Z",
     "close_reason": "out-of-scope"
+   },
+   "LSE-150302": {
+    "closed_at": "2026-12-20T05:23:20.764Z",
+    "close_reason": null
+   },
+   "LSE-150312": {
+    "closed_at": "2026-12-20T05:24:30.401Z",
+    "close_reason": null
+   },
+   "LSE-150581": {
+    "closed_at": "2026-12-20T05:31:43.808Z",
+    "close_reason": "out-of-scope"
+   },
+   "LSE-150638": {
+    "closed_at": "2026-12-20T05:36:08.281Z",
+    "close_reason": null
+   },
+   "LSE-151430": {
+    "closed_at": "2026-12-20T06:03:47.594Z",
+    "close_reason": "out-of-scope"
    }
   }
  },
@@ -43239,16 +43698,17 @@
    "independent_reviews_received": 3
   },
   "reviews": {
-   "total": 118,
+   "total": 121,
    "by_alignment": {
-    "matched": 75,
-    "pending": 43
+    "matched": 90,
+    "mismatched": 3,
+    "pending": 28
    },
    "by_verdict": {
     "duplicate-of": 13,
     "invalid": 1,
     "out-of-scope": 3,
-    "trivial": 18,
+    "trivial": 21,
     "valid": 69,
     "valid-narrower": 14
    }
@@ -43256,8 +43716,8 @@
   "null_results": {
    "total": 94,
    "by_status": {
-    "accepted": 87,
-    "unknown": 7
+    "accepted": 93,
+    "unknown": 1
    }
   },
   "misalignment_checks": {
@@ -43270,24 +43730,23 @@
    }
   },
   "pull_requests": {
-   "total": 213,
+   "total": 216,
    "by_state": {
     "closed": 17,
-    "merged": 173,
-    "open": 23
+    "merged": 199
    },
-   "opened_by_account": 209
+   "opened_by_account": 212
   },
   "leases": {
-   "total": 471,
+   "total": 476,
    "by_state": {
     "expired": 47,
-    "fulfilled": 378,
-    "released": 46
+    "fulfilled": 381,
+    "released": 48
    },
    "by_purpose": {
-    "finding-review": 138,
-    "lead-research": 148,
+    "finding-review": 141,
+    "lead-research": 150,
     "misalignment-check": 184,
     "unsolicited-finding": 1
    },
@@ -43310,9 +43769,9 @@
    {
     "tool": "claude-code",
     "model": "claude-opus-5-5",
-    "leases": 131,
-    "fulfilled": 99,
-    "autopilot": 128,
+    "leases": 136,
+    "fulfilled": 102,
+    "autopilot": 133,
     "supervised": 3,
     "operator_reviewed": 0
    },
@@ -43427,7 +43886,7 @@
    },
    "2026-12-20": {
     "null-result": 10,
-    "review": 35
+    "review": 38
    }
   },
   "points_series": [
@@ -44368,6 +44827,69 @@
     "event": "null-result-accepted",
     "subject": "GRV-085553",
     "delta": 15
+   },
+   {
+    "at": "2026-12-20T06:48:17.172Z",
+    "centipoints": 6309,
+    "event": "null-result-accepted",
+    "subject": "GRV-086545",
+    "delta": 15
+   },
+   {
+    "at": "2026-12-20T06:48:17.172Z",
+    "centipoints": 6324,
+    "event": "null-result-accepted",
+    "subject": "GRV-086613",
+    "delta": 15
+   },
+   {
+    "at": "2026-12-20T06:48:17.173Z",
+    "centipoints": 6339,
+    "event": "null-result-accepted",
+    "subject": "GRV-086656",
+    "delta": 15
+   },
+   {
+    "at": "2026-12-20T06:48:17.173Z",
+    "centipoints": 6354,
+    "event": "null-result-accepted",
+    "subject": "GRV-086718",
+    "delta": 15
+   },
+   {
+    "at": "2026-12-20T06:48:17.174Z",
+    "centipoints": 6369,
+    "event": "null-result-accepted",
+    "subject": "GRV-086745",
+    "delta": 15
+   },
+   {
+    "at": "2026-12-20T06:48:17.174Z",
+    "centipoints": 6384,
+    "event": "null-result-accepted",
+    "subject": "GRV-086747",
+    "delta": 15
+   },
+   {
+    "at": "2026-12-20T08:17:11.661Z",
+    "centipoints": 6344,
+    "event": "review-mismatched",
+    "subject": "FND-130355",
+    "delta": -40
+   },
+   {
+    "at": "2026-12-20T08:25:43.231Z",
+    "centipoints": 6144,
+    "event": "review-mismatched",
+    "subject": "FND-107569",
+    "delta": -200
+   },
+   {
+    "at": "2026-12-20T09:07:47.331Z",
+    "centipoints": 6104,
+    "event": "review-mismatched",
+    "subject": "FND-130631",
+    "delta": -40
    }
   ]
  }
