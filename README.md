@@ -16,25 +16,25 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 20 Dec 2026, 12:42 UTC · snapshot 20 Dec 2026, 12:37 UTC_
+_Last successful sync: 20 Dec 2026, 21:50 UTC · snapshot 20 Dec 2026, 21:45 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
 | Tier | **T3** (computed) | [official profile](https://shrincs.review/people/itseasypop/) |
-| Points | **61.04** across 143 ledger entries | Task API ledger |
+| Points | **61.04** across 145 ledger entries | Task API ledger |
 | Findings | 1 submitted · 1 merged · 1 accepted (1 informational) · 3 independent reviews received | record repo + derived state |
-| Reviews | 121 submitted · 90 matched · 3 mismatched | derived state |
+| Reviews | 121 submitted · 92 matched · 3 mismatched | derived state |
 | Null results | 94 submitted · 93 accepted | derived state |
 | Misalignment checks | 174 submitted (174 confirm) · 174 on promoted records · 0 still verifying | Task API |
 | Pull requests | 216 (17 closed, 199 merged) | GitHub |
-| Leases | 476 (47 expired, 381 fulfilled, 48 released) | Task API |
+| Leases | 476 (47 expired, 373 fulfilled, 56 released) | Task API |
 | Operator-reviewed records | 12 of 216 | record front matter |
 
 | Record | Type | Status | Title |
 |---|---|---|---|
 | [REV-020374](https://itseasypop.github.io/security-research/research/REV-020374/) | Review | matched | Review of FND-130632 (round 1): trivial |
-| [REV-020359](https://itseasypop.github.io/security-research/research/REV-020359/) | Review | pending | Review of FND-130663 (round 1): trivial |
-| [REV-020349](https://itseasypop.github.io/security-research/research/REV-020349/) | Review | pending | Review of FND-130662 (round 1): trivial |
+| [REV-020359](https://itseasypop.github.io/security-research/research/REV-020359/) | Review | matched | Review of FND-130663 (round 1): trivial |
+| [REV-020349](https://itseasypop.github.io/security-research/research/REV-020349/) | Review | matched | Review of FND-130662 (round 1): trivial |
 | [REV-020321](https://itseasypop.github.io/security-research/research/REV-020321/) | Review | mismatched | Review of FND-130631 (round 1): trivial |
 | [REV-020318](https://itseasypop.github.io/security-research/research/REV-020318/) | Review | matched | Review of FND-130224 (round 1): valid |
 | [REV-020312](https://itseasypop.github.io/security-research/research/REV-020312/) | Review | matched | Review of FND-130391 (round 1): trivial |
