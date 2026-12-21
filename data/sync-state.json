@@ -1,27 +1,13 @@
 {
- "last_attempt_at": "2026-12-21T06:01:47Z",
- "last_success_at": "2026-12-21T06:01:47Z",
+ "last_attempt_at": "2026-12-21T15:51:45Z",
+ "last_success_at": "2026-12-21T15:51:45Z",
  "last_result": "success",
- "snapshot_generated_at": "2026-12-21T05:54:04.996Z",
- "changes_in_last_run": 22,
- "last_change_at": "2026-12-21T06:01:47Z",
- "research_json_sha256": "74354005adcf27ada21038aa68211c5b7346409813efe6483ef175a4344a2c1b",
+ "snapshot_generated_at": "2026-12-21T15:46:40.456Z",
+ "changes_in_last_run": 38,
+ "last_change_at": "2026-12-21T15:51:45Z",
+ "research_json_sha256": "29ac8c1c6bb6f028f3afdfda59e06904a2107297f66251e5e1800d621039123c",
  "warnings": [
   "page /node/GRV-050384/: HTTP Error 404: Not Found",
-  "page /node/GRV-097709/: HTTP Error 404: Not Found",
-  "page /node/GRV-097771/: HTTP Error 404: Not Found",
-  "page /node/GRV-097785/: HTTP Error 404: Not Found",
-  "page /node/GRV-097911/: HTTP Error 404: Not Found",
-  "page /node/GRV-097946/: HTTP Error 404: Not Found",
-  "page /node/GRV-097970/: HTTP Error 404: Not Found",
-  "page /node/GRV-098143/: HTTP Error 404: Not Found",
-  "page /node/GRV-098557/: HTTP Error 404: Not Found",
-  "page /node/GRV-098740/: HTTP Error 404: Not Found",
-  "page /node/GRV-100162/: HTTP Error 404: Not Found",
-  "page /node/GRV-100631/: HTTP Error 404: Not Found",
-  "page /node/GRV-100632/: HTTP Error 404: Not Found",
-  "page /node/GRV-100760/: HTTP Error 404: Not Found",
-  "page /node/GRV-100761/: HTTP Error 404: Not Found",
-  "page /node/GRV-100763/: HTTP Error 404: Not Found"
+  "page /node/GRV-104158/: HTTP Error 404: Not Found"
  ]
 }
