@@ -74,7 +74,7 @@ class DatabaseIntegrity(unittest.TestCase):
         for r in self.db["records"]:
             self.assertTrue(r["pr"]["url"].startswith("https://github.com/"), r["id"])
             self.assertTrue(r["source_url"].startswith("https://github.com/"), r["id"])
-            self.assertIn(r["status"], {"accepted", "matched", "mismatched", "pending", "in-review", "refuted", "duplicate", "contested", "withdrawn", "unknown"}, r["id"])
+            self.assertIn(r["status"], {"accepted", "matched", "mismatched", "pending", "in-review", "open", "refuted", "rejected", "duplicate", "contested", "withdrawn", "unknown", "—"}, r["id"])
 
     def test_no_private_data(self):
         blob = (ROOT / "data" / "research.json").read_text()

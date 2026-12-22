@@ -168,7 +168,7 @@ def chart_timeline(root: str) -> str:
     rows = ["finding", "review", "null-result", "misalignment-check"]
     pts = []
     for r in DB["records"]:
-        t = r["pr"].get("merged_at") or (r["created"] + "T12:00:00Z")
+        t = r["pr"].get("merged_at") or (r["created"] if len(r["created"]) > 10 else r["created"] + "T12:00:00Z")
         pts.append((r["type"], parse(t), f"{r['id']} · {TYPE_LABEL[r['type']]} · {r['status']}", f"{root}research/{r['id']}/", r["title"]))
     for c in DB["misalignment_checks"]:
         if c.get("checked_at"):
