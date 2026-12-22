@@ -552,3 +552,5 @@
 {"at": "2026-12-21T15:51:45Z", "change": "record-added", "id": "REV-025859", "type": "review", "status": "matched"}
 {"at": "2026-12-21T15:51:45Z", "change": "standing-centipoints-changed", "from": 6104, "to": 6449}
 {"at": "2026-12-21T15:51:45Z", "change": "leases-added", "count": 10}
+{"at": "2026-12-22T00:52:43Z", "change": "status-changed", "id": "GRV-104158", "from": "unknown", "to": "accepted"}
+{"at": "2026-12-22T00:52:43Z", "change": "standing-tier-changed", "from": "T3", "to": "T4"}

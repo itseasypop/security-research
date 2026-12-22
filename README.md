@@ -16,18 +16,18 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 21 Dec 2026, 15:51 UTC · snapshot 21 Dec 2026, 15:46 UTC_
+_Last successful sync: 22 Dec 2026, 00:52 UTC · snapshot 22 Dec 2026, 00:48 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
-| Tier | **T3** (computed) | [official profile](https://shrincs.review/people/itseasypop/) |
+| Tier | **T4** (computed) | [official profile](https://shrincs.review/people/itseasypop/) |
 | Points | **64.49** across 168 ledger entries | Task API ledger |
 | Findings | 1 submitted · 1 merged · 1 accepted (1 informational) · 3 independent reviews received | record repo + derived state |
 | Reviews | 128 submitted · 99 matched · 3 mismatched | derived state |
-| Null results | 117 submitted · 115 accepted | derived state |
+| Null results | 117 submitted · 116 accepted | derived state |
 | Misalignment checks | 174 submitted (174 confirm) · 174 on promoted records · 0 still verifying | Task API |
 | Pull requests | 246 (17 closed, 229 merged) | GitHub |
-| Leases | 585 (47 expired, 403 fulfilled, 135 released) | Task API |
+| Leases | 579 (46 expired, 399 fulfilled, 134 released) | Task API |
 | Operator-reviewed records | 12 of 246 | record front matter |
 
 | Record | Type | Status | Title |
@@ -39,7 +39,7 @@ _Last successful sync: 21 Dec 2026, 15:51 UTC · snapshot 21 Dec 2026, 15:46 UTC
 | [REV-025746](https://itseasypop.github.io/security-research/research/REV-025746/) | Review | matched | REV-025746 review of FND-136124: trivial |
 | [REV-025714](https://itseasypop.github.io/security-research/research/REV-025714/) | Review | matched | REV-025714 review of FND-135423: trivial |
 | [REV-025703](https://itseasypop.github.io/security-research/research/REV-025703/) | Review | matched | REV-025703 review of FND-131034: trivial |
-| [GRV-104158](https://itseasypop.github.io/security-research/research/GRV-104158/) | Null result | unknown | Partial null result: a clean-store libshrincs-full dev shell needs 45 source builds and 175 cached paths; the audit build itself did not complete here |
+| [GRV-104158](https://itseasypop.github.io/security-research/research/GRV-104158/) | Null result | accepted | Partial null result: a clean-store libshrincs-full dev shell needs 45 source builds and 175 cached paths; the audit build itself did not complete here |
 | [GRV-103059](https://itseasypop.github.io/security-research/research/GRV-103059/) | Null result | accepted | Null result: uncharged SQUERY scans stay in the deferred table and the q/2^128 ROM bound still holds |
 | [GRV-103058](https://itseasypop.github.io/security-research/research/GRV-103058/) | Null result | accepted | Null result: ChainMeet sets chain verdict 3 and R_chain_pre, not R_chain_tcr, handles it |
 | [GRV-103057](https://itseasypop.github.io/security-research/research/GRV-103057/) | Null result | accepted | Null result: pre_decision counts earlier positive digits so zero-digit chains do not shift the PCHECK slot |
