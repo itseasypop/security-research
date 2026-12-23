@@ -18,25 +18,55 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 23 Dec 2026, 06:20 UTC · snapshot 23 Dec 2026, 06:15 UTC_
+_Last successful sync: 23 Dec 2026, 23:28 UTC · snapshot 23 Dec 2026, 23:07 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
 | Tier | **T4** (computed) | [official profile](https://shrincs.review/people/itseasypop/) |
-| Points | **65.89** across 178 ledger entries | Task API ledger |
+| Points | **73.24** across 215 ledger entries | Task API ledger |
 | Findings | 1 submitted · 1 merged · 1 accepted (1 informational) · 3 independent reviews received | record repo + derived state |
-| Reviews | 224 submitted · 104 matched · 3 mismatched · 14 not penalized · 17 not scored · 85 pending · 1 open | derived state |
-| Null results | 101 submitted · 100 accepted | derived state |
-| Misalignment checks | 174 submitted (174 confirm) · 174 on promoted records · 0 still verifying | Task API |
-| Pull requests | 343 (17 closed, 325 merged, 1 open) | GitHub |
-| Leases | 982 (1 active, 52 expired, 496 fulfilled, 433 released) | Task API |
-| Operator-reviewed records | 12 of 326 | record front matter |
+| Reviews | 254 submitted · 104 matched · 3 mismatched · 14 not penalized · 18 not scored · 115 pending | derived state |
+| Null results | 120 submitted · 119 accepted | derived state |
+| Misalignment checks | 192 submitted (192 confirm) · 192 on promoted records · 0 still verifying | Task API |
+| Pull requests | 392 (17 closed, 375 merged) | GitHub |
+| Leases | 1313 (2 active, 56 expired, 563 fulfilled, 692 released) | Task API |
+| Operator-reviewed records | 12 of 375 | record front matter |
 
 | Record | Type | Status | Title |
 |---|---|---|---|
+| [REV-036461](https://itseasypop.github.io/security-research/research/REV-036461/) | Review | pending | Review of “hashsig.cpp signs a counter its verifier does not read when sum is 0 and the digit width does not divide 128” |
+| [REV-036444](https://itseasypop.github.io/security-research/research/REV-036444/) | Review | pending | Review of “AppliedPQC/shrincs-rs stateless XMSS and FORS wrap u32 in release, corrupting ADRS and aliasing trees” |
+| [REV-036436](https://itseasypop.github.io/security-research/research/REV-036436/) | Review | pending | Review of “tweak d plus t valid for Q, no tacc or negation” |
+| [REV-036174](https://itseasypop.github.io/security-research/research/REV-036174/) | Review | pending | Review of “Stateless SHRINCS tests omit WOTS-TW checksum extremes and checksum-chain-34 corruption” |
+| [REV-036166](https://itseasypop.github.io/security-research/research/REV-036166/) | Review | pending | Review of “mr() sanity\_check returns Ok(()) for every descriptor, so a multi\_mr leaf can exceed MAX\_STANDARD\_TX\_WEIGHT” |
+| [REV-036144](https://itseasypop.github.io/security-research/research/REV-036144/) | Review | pending | Review of “On ARC GCC builds without a multiplier, secret-key products run libgcc loops whose length follows the key” |
+| [REV-035483](https://itseasypop.github.io/security-research/research/REV-035483/) | Review | pending | Review of “P2MR test vectors never pair a shared TapLeaf hash with a BIP 341 Taproot output” |
+| [REV-035438](https://itseasypop.github.io/security-research/research/REV-035438/) | Review | pending | Review of “SHRINCS tests flip every pubkey byte incl both roots” |
+| [REV-035400](https://itseasypop.github.io/security-research/research/REV-035400/) | Review | pending | Review of “No library test aliases the tweak into the public key to pin tweak\_add ordering” |
+| [REV-035359](https://itseasypop.github.io/security-research/research/REV-035359/) | Review | pending | Review of “Standard mempool calls IsWitnessStandard before admission” |
+| [REV-035243](https://itseasypop.github.io/security-research/research/REV-035243/) | Review | pending | Review of “Policy-flag asset entries break the consumer's deployment superset assumption” |
+| [REV-035155](https://itseasypop.github.io/security-research/research/REV-035155/) | Review | pending | Review of “Bech32 Encode lacks the decoder's explicit character-limit contract” |
+| [REV-035124](https://itseasypop.github.io/security-research/research/REV-035124/) | Review | pending | Review of “P-521 undefined hash-type tests use only valid 132-byte signature prefixes” |
+| [REV-035077](https://itseasypop.github.io/security-research/research/REV-035077/) | Review | pending | Review of “bip-p521-schnorr L115 leaves batch weight sampling map and rejection probability open” |
+| [REV-035046](https://itseasypop.github.io/security-research/research/REV-035046/) | Review | pending | Review of “State counter never writes or derives nSequence” |
+| [REV-035038](https://itseasypop.github.io/security-research/research/REV-035038/) | Review | pending | Review of “Verify matches libp521 v4 framed SHAKE256 for 32-byte msg” |
+| [REV-034988](https://itseasypop.github.io/security-research/research/REV-034988/) | Review | pending | Review of “No field test compares aliased mul and sqr across the three builds” |
+| [REV-034951](https://itseasypop.github.io/security-research/research/REV-034951/) | Review | pending | Review of “No deterministic OP\_RETURN test in an unexecuted OP\_IF branch for SharedStackItem” |
+| [REV-034907](https://itseasypop.github.io/security-research/research/REV-034907/) | Review | pending | Review of “No test asserts an invalid 0xc2 P2MR leaf succeeds unexecuted with P2MR set and TAPSCRIPT\_C2 clear” |
+| [REV-034877](https://itseasypop.github.io/security-research/research/REV-034877/) | Review | pending | Review of “WOTS TW checksum sum is bounded by 480 for every message” |
+| [REV-034838](https://itseasypop.github.io/security-research/research/REV-034838/) | Review | pending | Review of “No build or test compiles the P-521 library with ECMULT\_WINDOW\_SIZE above 13” |
+| [REV-034776](https://itseasypop.github.io/security-research/research/REV-034776/) | Review | pending | Review of “p521\_scalar\_mul on ARM7TDMI: 9-bit top word in UMULL Rs ties cycles to bit 520 of k^-1 and d per signature” |
+| [REV-034625](https://itseasypop.github.io/security-research/research/REV-034625/) | Review | pending | Review of “sighash guard returns HandleMissingData before hashing” |
+| [REV-034586](https://itseasypop.github.io/security-research/research/REV-034586/) | Review | pending | Review of “v2 decodes WitnessUnknown, format checks only” |
+| [REV-034546](https://itseasypop.github.io/security-research/research/REV-034546/) | Review | pending | Review of “minimal stateless witness 5867 bytes, 8th debit fails” |
+| [REV-034438](https://itseasypop.github.io/security-research/research/REV-034438/) | Review | pending | Review of “No pinned P2MR test asserts WITNESS\_MALLEATED for non-empty scriptSig” |
+| [REV-034409](https://itseasypop.github.io/security-research/research/REV-034409/) | Review | pending | Review of “mempool strips P2MR flags until hashstone active after tip” |
+| [REV-034345](https://itseasypop.github.io/security-research/research/REV-034345/) | Review | pending | Review of “compute\_control\_block omits branch depth when hashing siblings, accepting trees over depth 128” |
+| [REV-034247](https://itseasypop.github.io/security-research/research/REV-034247/) | Review | pending | Review of “old and upgraded nodes agree on 0xc2 tapleaf commitment check” |
+| [REV-034229](https://itseasypop.github.io/security-research/research/REV-034229/) | Review | pending | Review of “libbitcoinkernel omits P2MR and TAPSCRIPT\_C2 flags, accepting unvalidated P2MR and 0xc2 spends” |
 | [REV-033446](https://itseasypop.github.io/security-research/research/REV-033446/) | Review | pending | Review of “ctx mutation appends below 255, no tapscript ctx test” |
-| [REV-033363](https://itseasypop.github.io/security-research/research/REV-033363/) | Review | pending | Review of “Null result: P-521 9x58 multiplication and squaring preserve bounded output limbs” |
-| [REV-033308](https://itseasypop.github.io/security-research/research/REV-033308/) | Review | open | Review of “Leaf 0xc2 vectors and functional tests never combine a 0x50 annex with OP\_SUCCESSx” |
+| [REV-033363](https://itseasypop.github.io/security-research/research/REV-033363/) | Review | not scored | Review of “Null result: P-521 9x58 multiplication and squaring preserve bounded output limbs” |
+| [REV-033308](https://itseasypop.github.io/security-research/research/REV-033308/) | Review | pending | Review of “Leaf 0xc2 vectors and functional tests never combine a 0x50 annex with OP\_SUCCESSx” |
 | [REV-033071](https://itseasypop.github.io/security-research/research/REV-033071/) | Review | pending | Review of “Even-y negation mixing breaks pk r challenge and verify equation” |
 | [REV-033061](https://itseasypop.github.io/security-research/research/REV-033061/) | Review | pending | Review of “No valid test vector sets nine of the 22 packed hash-address bytes” |
 | [REV-033044](https://itseasypop.github.io/security-research/research/REV-033044/) | Review | pending | Review of “x=0 forged via P521Verify, no valid x=0 signature row” |
@@ -46,6 +76,25 @@ _Last successful sync: 23 Dec 2026, 06:20 UTC · snapshot 23 Dec 2026, 06:15 UTC
 | [REV-032940](https://itseasypop.github.io/security-research/research/REV-032940/) | Review | pending | Review of “PolicyScriptChecks drops P2MR and leaf 0xc2 rules before activation even when require\_standard is false” |
 | [REV-032851](https://itseasypop.github.io/security-research/research/REV-032851/) | Review | pending | Review of “recoverable\_signature\_serialize\_compact overwrites an overlapping recid and returns 1” |
 | [REV-032818](https://itseasypop.github.io/security-research/research/REV-032818/) | Review | pending | Review of “Peer commitment numbers cannot rewind U or K indices” |
+| [GRV-135785](https://itseasypop.github.io/security-research/research/GRV-135785/) | Null result | accepted | Null result: link.v links sha256, thash, and wots against one \_shrincs\_sha256 funspec, bridged by sync.v to Shrincs.sha256 |
+| [GRV-135760](https://itseasypop.github.io/security-research/research/GRV-135760/) | Null result | accepted | Null result: body\_shrincs\_wots\_c\_pubkey\_from\_sig loop invariant tracks exact blocks tip i prefix and discharges proof/spec.v equality |
+| [GRV-135717](https://itseasypop.github.io/security-research/research/GRV-135717/) | Null result | accepted | Null result: WOTS+C grind counter is 2 bytes (0..65535) in grind\_to\_constant\_sum, proved total with no wrap; sign writes 2 BE bytes once |
+| [GRV-135684](https://itseasypop.github.io/security-research/research/GRV-135684/) | Null result | accepted | Null result: src/wots.c and proof/spec.v H\_grind both append eight zero bytes on the hgrind-padding branch |
+| [GRV-135638](https://itseasypop.github.io/security-research/research/GRV-135638/) | Null result | accepted | Null result: VST body\_shrincs\_wots\_c\_h\_grind mirrors C 116-byte layout (8 zero bytes at \[106,114) after digest) and 16-byte truncation |
+| [GRV-135508](https://itseasypop.github.io/security-research/research/GRV-135508/) | Null result | accepted | Null result: VST body\_shrincs\_wots\_c\_h\_grind accounts for 8 zero bytes in 116-byte stack v\_buf, not past digest |
+| [GRV-135474](https://itseasypop.github.io/security-research/research/GRV-135474/) | Null result | accepted | Null result: proof/internal/ssprove/hash.v and VST body\_shrincs\_wots\_c\_h\_grind.v agree on 8 zero bytes at \[106, 114) |
+| [GRV-135296](https://itseasypop.github.io/security-research/research/GRV-135296/) | Null result | accepted | Null result: p521.cpp is verifier-only with no secrets, and 07-rules.md makes no constant-time P-521 signing assumption |
+| [GRV-135285](https://itseasypop.github.io/security-research/research/GRV-135285/) | Null result | accepted | Null result: proof/internal/ssprove/wots/instance.v has no padding parameter; it binds hardcoded grinding\_message per branch |
+| [GRV-135272](https://itseasypop.github.io/security-research/research/GRV-135272/) | Null result | accepted | Null result: shrincs\_wots\_c\_sign and shrincs\_wots\_c\_pubkey\_gen share identical PRF and tree context packing |
+| [GRV-135194](https://itseasypop.github.io/security-research/research/GRV-135194/) | Null result | accepted | Null result: 14 of 37 4-byte KAT rows mismatch 8-byte src/wots.c (suite stops at #9); 19 agree and 4 are absent |
+| [GRV-135181](https://itseasypop.github.io/security-research/research/GRV-135181/) | Null result | accepted | Null result: harness.v and kat\_to\_v.awk impose no size or count caps; only test/dune + generate.sh fix the count at 37 |
+| [GRV-135094](https://itseasypop.github.io/security-research/research/GRV-135094/) | Null result | accepted | Null result: test/spec/harness.v evaluates all 37 KAT rows against 8-byte-padded proof/spec.v |
+| [GRV-135018](https://itseasypop.github.io/security-research/research/GRV-135018/) | Null result | accepted | Null result: public FXMSS state uses option UInt64; internal nat stays \< 2^64 |
+| [GRV-134974](https://itseasypop.github.io/security-research/research/GRV-134974/) | Null result | accepted | Null result: aliasing pk and pk\_seed violates restrict despite deferred write |
+| [GRV-134910](https://itseasypop.github.io/security-research/research/GRV-134910/) | Null result | accepted | Null result: wots\_c\_sign advances the grind counter 0..65535 without reuse |
+| [GRV-134845](https://itseasypop.github.io/security-research/research/GRV-134845/) | Null result | accepted | Null result: tree reprogramming writes at most one ROM entry per query |
+| [GRV-132479](https://itseasypop.github.io/security-research/research/GRV-132479/) | Null result | accepted | Null result: no, test/spec/harness.v keeps no evaluation state between KAT rows; each row is its own Rocq file and Example, checked by the kernel at Qed |
+| [GRV-125533](https://itseasypop.github.io/security-research/research/GRV-125533/) | Null result | accepted | No SHRINCS signer here emits a stateful signature with leaf index above 2^32-1; libshrincs leaves the index to its caller |
 | [REV-031963](https://itseasypop.github.io/security-research/research/REV-031963/) | Review | pending | Review of “Stateful signers release short-walked WOTS+C chain as Ok” |
 | [REV-031952](https://itseasypop.github.io/security-research/research/REV-031952/) | Review | pending | Review of “The only balanced stateful vector signs at counter 22, not the first or last leaf” |
 | [REV-031889](https://itseasypop.github.io/security-research/research/REV-031889/) | Review | pending | Review of “C++ CI job compiles only the native 9x58 backend and skips the archive symbol allowlist” |
