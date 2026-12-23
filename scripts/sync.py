@@ -27,10 +27,12 @@ import os
 import re
 import sys
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import yaml
@@ -50,6 +52,7 @@ SCHEMA = "security-research-db/1"
 
 WARNINGS: list[str] = []
 PUBLIC_DELAY = 0.6  # stay well under the Task API's 120 reads/minute
+PAGE_BUDGET = 20 * 60  # seconds for reading official pages; the workflow stops the whole job after 40 minutes
 
 
 def now_iso() -> str:
@@ -159,7 +162,7 @@ def untrusted_text(v) -> str | None:
 def classify_path(path: str) -> str | None:
     if re.fullmatch(r"findings/FND-\d+/finding\.md", path):
         return "finding"
-    if re.fullmatch(r"(findings/FND-\d+/reviews|reviews/[^/]+)/REV-\d+\.md", path) or re.fullmatch(r"reviews/.+/REV-\d+\.md", path):
+    if re.fullmatch(r"(findings/FND-\d+/)?reviews/(.+/)?REV-\d+\.md", path):
         return "review"
     if re.fullmatch(r"graveyard/GRV-\d+\.md", path):
         return "graveyard"
@@ -190,12 +193,23 @@ _page_cache: dict[str, str | None] = {}
 FAILED_PAGES: set[str] = set()  # could not be loaded; a 404 is an answer, not a failure
 
 
-def site_page(path: str) -> str | None:
+_pace = threading.Lock()
+_started = time.monotonic()
+
+
+def site_html(path: str) -> str | None:
     if path in _page_cache:
         return _page_cache[path]
+    if time.monotonic() - _started > PAGE_BUDGET:  # the site is having a slow day
+        note = f"official pages not read within {PAGE_BUDGET // 60} minutes keep their last known state"
+        if note not in WARNINGS:
+            WARNINGS.append(note)
+        FAILED_PAGES.add(path)
+        return None
     try:
-        time.sleep(PUBLIC_DELAY)
-        t = html_text(get_text(SITE + path))
+        with _pace:  # requests start at least PUBLIC_DELAY apart, however many threads there are
+            time.sleep(PUBLIC_DELAY)
+        t = get_text(SITE + path)
     except Exception as e:
         WARNINGS.append(f"page {path}: {e}")
         if getattr(e, "code", None) not in (404, 410):
@@ -205,39 +219,97 @@ def site_page(path: str) -> str | None:
     return t
 
 
-def finding_state(fid: str) -> dict | None:
-    t = site_page(f"/findings/{fid}/")
-    if not t:
-        return None
-    out: dict = {}
-    m = re.search(r"State: ([a-z][a-z-]*)", t)
-    if m:
-        out["state"] = m.group(1)
-    m = re.search(r"Severity claimed: ([a-z]+) verified: ([a-z—-]+)", t)
-    if m:
-        out["claimed_severity"] = m.group(1)
-        out["verified_severity"] = None if m.group(2) in ("—", "-") else m.group(2)
-    m = re.search(r"Found by (\S+)", t)
-    if m:
-        out["found_by"] = m.group(1)
-    return out or None
+def load_pages(paths: set[str]) -> None:
+    """Fill the page cache a few pages at a time. Some take the server many seconds, and there are hundreds."""
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        list(ex.map(site_html, sorted(paths)))
 
 
-def node_status(nid: str) -> str | None:
-    t = site_page(f"/node/{nid}/")
-    if not t:
-        return None
-    m = re.search(r"Status: ([a-z][a-z-]*)", t)
+def site_page(path: str) -> str | None:
+    t = site_html(path)
+    return None if t is None else html_text(t)
+
+
+def record_path(rid: str) -> str:
+    return f"/findings/{rid}/" if rid.startswith("FND-") else f"/node/{rid}/"
+
+
+def page_title(text: str, rid: str) -> str | None:
+    """The record's own title. The site's "[UNVERIFIED CLAIM]" mark is dropped here because `state` already says so."""
+    m = re.match(rf"(?:\[UNVERIFIED CLAIM\] )?{re.escape(rid)}: (.+?) · shrincs\.review", text)
     return m.group(1) if m else None
 
 
-def review_matches() -> dict[str, str]:
-    t = site_page(f"/people/{LOGIN}/")
-    out = {}
-    if t:
-        for m in re.finditer(r"(REV-\d+) (FND-\d+) (\S+) (matched|mismatched|pending|open|—)", t):
-            out[m.group(1)] = m.group(4)
+def filed_title(rid: str) -> str | None:
+    """The title in the record's own file, for records too new to have an official page."""
+    path = f"findings/{rid}/finding.md" if rid.startswith("FND-") else f"graveyard/{rid}.md" if rid.startswith("GRV-") else f"web/digests/{rid}.md"
+    try:
+        return split_front_matter(get_text(f"https://raw.githubusercontent.com/{RECORD_REPO}/main/{path}"))[0].get("title")
+    except Exception as e:
+        WARNINGS.append(f"{path}: {e}")
+        return None
+
+
+def finding_state(fid: str) -> dict | None:
+    t = site_page(record_path(fid))
+    if not t:
+        return None
+    out: dict = {"title": page_title(t, fid)}
+    m = re.search(r"State: ([a-z][a-z-]*)", t)
+    if m:
+        out["state"] = m.group(1)
+    m = re.search(r"Severity claimed: ([a-z]+) verified: (?:(critical|high|medium|low|informational)\b)?", t)
+    if m:
+        out["claimed_severity"], out["verified_severity"] = m.groups()  # no verified one while the page says "not yet"
+    m = re.search(r"Found by (\S+)", t)
+    if m:
+        out["found_by"] = m.group(1)
     return out
+
+
+def node_state(nid: str) -> dict | None:
+    t = site_page(record_path(nid))
+    if not t:
+        return None
+    state, author = re.search(r"Status: ([a-z][a-z-]*)", t), re.search(r"Written by (\S+)", t)
+    return {"title": page_title(t, nid), "state": state and state.group(1), "found_by": author and author.group(1)}
+
+
+# How the official profile labels a review -> the status used here. Only reviews of findings get a match label there.
+MATCH_LABELS = {"matched": "matched", "mismatched": "mismatched", "pending": "pending", "not penalized": "not-penalized", "Not applicable": "not-scored"}
+
+
+def profile_records() -> dict[str, str | None]:
+    """Every record listed on the account's official profile, and for reviews the label it gives them."""
+    out: dict[str, str | None] = {}
+    path = f"/people/{LOGIN}/"
+    page = site_html(path)
+    for kind, table in re.findall(r'aria-label="(Findings|Reviews|Other work) by [^"]*">(.*?)</table>', page or "", flags=re.S):
+        for row in re.findall(r"<tr[^>]*>(.*?)</tr>", table, flags=re.S):
+            cells = [html_text(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", row, flags=re.S)]
+            if cells:
+                out[cells[0]] = cells[-1] if kind == "Reviews" else None
+    if page and not out:
+        WARNINGS.append(f"page {path}: no records found, its layout may have changed")
+        FAILED_PAGES.add(path)  # so every review keeps its last known status
+    return out
+
+
+def review_matches(profile: dict[str, str | None]) -> dict[str, str]:
+    out = {}
+    for rid, label in profile.items():
+        if label is not None:
+            if label not in MATCH_LABELS:
+                WARNINGS.append(f"{rid}: the official profile uses an unknown label, {label!r}")
+            out[rid] = MATCH_LABELS.get(label, "unknown")
+    return out
+
+
+def object_matches(ledger: list[dict]) -> dict[str, str]:
+    """Reviews of null results and digests have no label on the profile. The ones that were scored are in the points ledger."""
+    undone = {e.get("reverses") for e in ledger}
+    return {e["subject"]: e["event"].removeprefix("object-review-") for e in ledger
+            if e["event"] in ("object-review-matched", "object-review-mismatched") and e["seq"] not in undone}
 
 
 # --------------------------------------------------------------------------- main sync
@@ -301,11 +373,14 @@ def sync() -> None:
         })
 
     # 3. Record files authored by the subject ---------------------------------
-    matches = review_matches()
+    profile = profile_records()
+    matches, scored = review_matches(profile), object_matches(ledger)
     prev_records = {r["id"]: r for r in prev.get("records", [])}
-    records = []
+    found = []
     seen: set[str] = set()
     for pr in prs:
+        if pr["state"] == "closed":
+            continue  # never merged, so not a record: the ID in the file may since have gone to someone else's
         for path in pr["files"]:
             kind = classify_path(path)
             if not kind:
@@ -325,7 +400,11 @@ def sync() -> None:
             if SUBJECT_ID not in (fm.get("authors") or []) or not rid or rid in seen:
                 continue
             seen.add(rid)
-            records.append(keep_last_known(build_record(kind, rid, fm, body, path, pr, matches), prev_records.get(rid)))
+            found.append((kind, rid, fm, body, path, pr))
+    load_pages({record_path(fm.get("subject") or rid) if kind == "review" else record_path(rid)
+                for kind, rid, fm, _, _, pr in found if kind == "review" or pr["state"] == "merged"})
+    records = [keep_last_known(build_record(*f, matches, scored), prev_records.get(f[1])) for f in found]
+    check = compare_with_profile(records, profile)
 
     # 4. Lease classification, misalignment checks, timing ------------------------
     checks = []
@@ -396,7 +475,7 @@ def sync() -> None:
         "subject": {"login": LOGIN, "github_id": SUBJECT_ID, "github": f"https://github.com/{LOGIN}",
                     "record_profile": f"{SITE}/people/{LOGIN}/"},
         "sources": {"snapshot_generated_at": snapshot_at, "record_repo": f"https://github.com/{RECORD_REPO}",
-                    "record_site": SITE, "protocol_version": protocol.get("version")},
+                    "record_site": SITE, "protocol_version": protocol.get("version"), "profile_check": check},
         "standing": {
             "tier": person.get("tier"), "tier_source": person.get("tier_source"),
             "centipoints": person.get("tier_inputs", {}).get("centipoints"),
@@ -420,7 +499,21 @@ def sync() -> None:
     write(db, changes, snapshot_at)
 
 
-def build_record(kind: str, rid: str, fm: dict, body: str, path: str, pr: dict, matches: dict) -> dict:
+def compare_with_profile(records: list[dict], profile: dict) -> dict | None:
+    """The official profile is the platform's own list of the account's merged records, so the two should agree."""
+    if not profile:
+        return None
+    ours = {r["id"] for r in records if r["pr"]["state"] == "merged"}
+    missing, extra = sorted(profile.keys() - ours), sorted(ours - profile.keys())
+    if missing:
+        WARNINGS.append(f"on the official profile but not here: {', '.join(missing)}")
+    if extra:
+        WARNINGS.append(f"merged but not on the official profile yet: {', '.join(extra)}")
+    return {"listed": len(profile), "matching": len(profile) - len(missing), "missing": missing, "extra": extra}
+
+
+def build_record(kind: str, rid: str, fm: dict, body: str, path: str, pr: dict, matches: dict, scored: dict) -> dict:
+    merged = pr["state"] == "merged"  # before that the official site knows nothing about this record
     rec = {
         "id": rid, "type": {"graveyard": "null-result"}.get(kind, kind), "title": fm.get("title"), "summary": fm.get("summary"),
         "created": str(fm.get("created")) if fm.get("created") else None, "baseline": fm.get("baseline"),
@@ -431,34 +524,38 @@ def build_record(kind: str, rid: str, fm: dict, body: str, path: str, pr: dict, 
         "body_words": len(re.findall(r"\w+", body)),
     }
     if kind == "finding":
-        st = finding_state(rid) or {}
+        st = merged and finding_state(rid) or {}
         rec.update({
             "finding_type": fm.get("finding_type"), "claim": fm.get("claim"),
             "claimed_severity": fm.get("claimed_severity"), "verified_severity": st.get("verified_severity"),
             "targets": fm.get("targets") or [], "finder_confidence": fm.get("finder_confidence"),
-            "page_url": f"{SITE}/findings/{rid}/", "status": st.get("state") or "unknown",
-            "independent_reviews": independent_reviews(rid),
+            "page_url": SITE + record_path(rid), "status": st.get("state") or "unknown",
+            "independent_reviews": independent_reviews(rid) if merged else [],
         })
     elif kind == "review":
-        subj = fm.get("subject")
-        st = finding_state(subj) if subj and subj.startswith("FND-") else None
+        subj = fm.get("subject") or ""
+        of_finding = subj.startswith("FND-")
+        st = subj and (finding_state(subj) if of_finding else node_state(subj)) or {}
+        status = matches.get(rid, "pending")
         rec.update({
-            "subject": subj, "verdict": fm.get("verdict"), "duplicate_of": fm.get("duplicate_of"),
+            "subject": subj, "subject_title": st.get("title") or (subj and filed_title(subj)) or None, "verdict": fm.get("verdict"), "duplicate_of": fm.get("duplicate_of"),
             "narrower_claim": fm.get("narrower_claim"),
             "severity_assessment": (fm.get("severity_assessment") or {}).get("level"),
             "reviewer_confidence": fm.get("reviewer_confidence"), "reproduction": fm.get("reproduction"),
-            "subject_outcome": (st or {}).get("state"), "subject_verified_severity": (st or {}).get("verified_severity"),
-            "subject_found_by": (st or {}).get("found_by"),
-            "page_url": f"{SITE}/findings/{subj}/#{rid}" if subj else None,
-            "status": matches.get(rid, "pending"),
+            "subject_outcome": st.get("state"), "subject_verified_severity": st.get("verified_severity"),
+            "subject_found_by": st.get("found_by"),
+            "page_url": f"{SITE}{record_path(subj)}#{rid}" if of_finding else SITE + record_path(rid),
+            "status": scored.get(subj, status) if status == "not-scored" else status,
         })
     elif kind == "graveyard":
         rec.update({
             "kind": fm.get("kind"), "subject": fm.get("subject"), "reason_code": fm.get("reason_code"),
             "what_was_tried": fm.get("what_was_tried"), "where_it_broke": fm.get("where_it_broke"),
-            "reusable_parts": fm.get("reusable_parts"), "page_url": f"{SITE}/node/{rid}/",
-            "status": node_status(rid) or "unknown",
+            "reusable_parts": fm.get("reusable_parts"), "page_url": SITE + record_path(rid),
+            "status": (merged and node_state(rid) or {}).get("state") or "unknown",
         })
+    if not merged:
+        rec.update({"status": "open", "page_url": None})
     return rec
 
 
@@ -466,11 +563,12 @@ def keep_last_known(rec: dict, old: dict | None) -> dict:
     """A page that failed to load says nothing about the record: keep what the previous sync read from it."""
     if not old:
         return rec
+    own = record_path(rec["id"])
     sources = {
-        "finding": [(f"/findings/{rec['id']}/", ("status", "verified_severity"))],
+        "finding": [(own, ("status", "verified_severity"))],
         "review": [(f"/people/{LOGIN}/", ("status",)),
-                   (f"/findings/{rec.get('subject')}/", ("subject_outcome", "subject_verified_severity", "subject_found_by"))],
-        "null-result": [(f"/node/{rec['id']}/", ("status",))],
+                   (record_path(rec.get("subject") or ""), ("subject_title", "subject_outcome", "subject_verified_severity", "subject_found_by"))],
+        "null-result": [(own, ("status",))],
     }
     for page, fields in sources.get(rec["type"], []):
         if page in FAILED_PAGES:
@@ -600,7 +698,7 @@ def diff(prev: dict, db: dict) -> list[dict]:
         for x in r.get("independent_reviews") or []:
             if x["id"] not in oi:
                 out.append({"at": at, "change": "independent-review-added", "id": r["id"], "review": x["id"], "verdict": x["verdict"]})
-    for rid in pr.keys() - {r["id"] for r in db["records"]}:
+    for rid in sorted(pr.keys() - {r["id"] for r in db["records"]}):
         out.append({"at": at, "change": "record-missing", "id": rid})
     pc = {c["mis_id"]: c for c in prev.get("misalignment_checks", [])}
     for c in db["misalignment_checks"]:

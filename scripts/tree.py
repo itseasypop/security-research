@@ -20,11 +20,11 @@ DIGIT_MAX = 15
 DIGIT_SUM = 240
 
 TYPES = ["finding", "review", "null-result"]
-STATES = ["confirmed", "waiting", "not-upheld", "no-outcome"]
+STATES = ["confirmed", "waiting", "not-upheld", "neutral"]
 STATE_OF = {
     "accepted": "confirmed", "matched": "confirmed",
     "mismatched": "not-upheld", "refuted": "not-upheld", "rejected": "not-upheld", "duplicate": "not-upheld",
-    "unknown": "no-outcome", "withdrawn": "no-outcome",
+    "not-penalized": "neutral", "not-scored": "neutral", "withdrawn": "neutral", "unknown": "neutral",
 }  # anything else (pending, in-review, ...) is still waiting for an outcome
 
 

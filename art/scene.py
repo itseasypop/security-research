@@ -43,6 +43,7 @@ BLANKS = 72                         # unused keys drawn after the last record
 TYPE_RGB = {"finding": (0.035, 0.22, 1.0), "review": (1.0, 0.17, 0.012), "null-result": (0.0, 0.52, 0.33)}
 WAIT_RGB = (1.0, 0.36, 0.03)
 FAIL_RGB = (1.0, 0.015, 0.012)
+NEUTRAL_RGB = (0.3, 0.34, 0.42)
 LIT, BEAD, WAIT, FAIL = 4.2, 15.0, 3.2, 7.0     # emission strengths
 GRAD = (0.34, 0.9, 4.5)             # along a chain, light is GRAD[0] + GRAD[1] * exp(-GRAD[2] * height above the bead)
 LIGHTS = [  # softboxes: name, degrees round from the camera, distance, height, width, height, watts, colour
@@ -317,6 +318,7 @@ def build(leaves: list[dict], lo: int, hi: int):
     mats = {
         "brass": material("Brass", brass), "glass": material("Glass", glass), "wire": material("Chain", wire), "enamel": material("Enamel", enamel),
         "wait": material("Waiting", emitter(WAIT_RGB, WAIT)), "fail": material("Not upheld", emitter(FAIL_RGB, FAIL)),
+        "neutral": material("Neutral", emitter(NEUTRAL_RGB, WAIT)),
         **{t: material(f"Lit {t}", emitter(c, LIT, graded=True)) for t, c in TYPE_RGB.items()},
         **{t + "+": material(f"Bead {t}", emitter(tuple(0.12 + 0.88 * x for x in c), BEAD)) for t, c in TYPE_RGB.items()},
     }
@@ -344,15 +346,13 @@ def build(leaves: list[dict], lo: int, hi: int):
         leaf = leaves[i]
         st = leaf["state"]
         add(f"id_{i}", engraving(leaf["id"]), mats["enamel"], m, colls["Rail"])
-        if st == "no-outcome":
-            continue
         add(f"dark_{i}", filament_mesh(leaf["digits"], "dark"), mats["wire"], m, colls["Chains"])
         if st == "confirmed":
             add(f"lit_{i}", filament_mesh(leaf["digits"], "lit"), mats[leaf["type"]], m, colls["Chains"])
             add(f"bead_{i}", filament_mesh(leaf["digits"], "bead"), mats[leaf["type"] + "+"], m, colls["Chains"])
         else:
             add(f"dark2_{i}", filament_mesh(leaf["digits"], "lit"), mats["wire"], m, colls["Chains"])
-            add(f"bead_{i}", filament_mesh(leaf["digits"], "bead"), mats["wait" if st == "waiting" else "fail"], m, colls["Chains"])
+            add(f"bead_{i}", filament_mesh(leaf["digits"], "bead"), mats[{"waiting": "wait", "not-upheld": "fail"}.get(st, "neutral")], m, colls["Chains"])
     return mats
 
 

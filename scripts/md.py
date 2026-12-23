@@ -15,14 +15,13 @@ def front_matter(text: str) -> tuple[dict, str]:
 
 
 def inline(s: str) -> str:
-    out, pos = [], 0
-    # code spans first, so their content is never formatted
-    for m in re.finditer(r"`([^`]+)`", s):
-        out.append(_fmt(s[pos:m.start()]))
-        out.append(f"<code>{html.escape(m.group(1))}</code>")
-        pos = m.end()
-    out.append(_fmt(s[pos:]))
-    return "".join(out)
+    # Code spans are put aside, so their content is never formatted but a link or bold text can still contain them.
+    code: list[str] = []
+
+    def aside(m):
+        code.append(f"<code>{html.escape(m.group(1))}</code>")
+        return f"\0{len(code) - 1}\0"
+    return re.sub(r"\0(\d+)\0", lambda m: code[int(m.group(1))], _fmt(re.sub(r"`([^`]+)`", aside, s)))
 
 
 def _fmt(s: str) -> str:
