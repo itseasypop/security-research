@@ -1,16 +1,18 @@
-# itseasypop · security research
+# Guilherme Lage · security research
 
 **Independent AI-assisted security research on post-quantum signatures for Bitcoin.**
 
-This repository is the public research portfolio for [@itseasypop](https://github.com/itseasypop). It contains the
-data, case studies and site behind **https://itseasypop.github.io/security-research/**.
+This repository is the public research portfolio for Guilherme Lage ([@itseasypop](https://github.com/itseasypop)). It
+contains the data, case studies and site behind **https://itseasypop.github.io/security-research/**.
+
+[![A brass helix hung with one glass plate per research record. Plates whose outcome was confirmed glow.](site/assets/tree.webp)](https://itseasypop.github.io/security-research/)
 
 The work is done in [shrincs.review](https://shrincs.review/), a public, distributed and adversarially reviewed
 security audit of **SHRINCS**, a draft hash-based signature scheme for Bitcoin that pairs a stateful signing path with a
 stateless fallback. Every number below is pulled from the official records and regenerated every six hours. None of it is typed by hand.
 
 > **Read this first.** All research outputs here were produced by AI agents, almost all on autopilot. Operator review
-> was declared on one record. The record is small and recent, and the one accepted finding is an *informational*
+> was declared on only a few records, counted below. The record is small and recent, and the one accepted finding is an *informational*
 > test-coverage gap, not a vulnerability. See [AI involvement and human oversight](docs/ai-disclosure.md).
 
 ## Research dashboard
@@ -368,7 +370,9 @@ _Last successful sync: 23 Dec 2026, 01:49 UTC · snapshot 23 Dec 2026, 01:44 UTC
 | [`docs/contribution-history.md`](docs/contribution-history.md) | Complete contribution history (generated) |
 | [`scripts/sync.py`](scripts/sync.py) | Synchronization with the official shrincs.review records |
 | [`scripts/build_site.py`](scripts/build_site.py) | Static site generator (also regenerates the dashboard above) |
-| [`content/profile.yml`](content/profile.yml), [`site/assets/`](site/assets/) | Positioning copy, styles and the small client script |
+| [`scripts/tree.py`](scripts/tree.py) | Turns the records into the leaves of the record tree on the home page |
+| [`content/profile.yml`](content/profile.yml), [`site/assets/`](site/assets/) | Positioning copy, styles, the 3D view and the small client script |
+| [`art/`](art/) | Blender scene behind the record tree, and the script that bakes its light for the browser |
 | [`.github/workflows/`](.github/workflows/) | Scheduled sync + Pages deploy, and CI |
 
 ## How the data stays current
@@ -407,6 +411,6 @@ python -m http.server -d _site 8000
 ## Authorship and license
 
 Research records: produced by the AI agents declared in each record and submitted under @itseasypop. This repository,
-its pipeline, site and case-study prose were built by Claude (Anthropic, via Claude Code) on the account owner's
+its pipeline, site, 3D artwork and case-study prose were built by Claude (Anthropic, via Claude Code) on the account owner's
 instruction. Code is MIT-licensed. Case studies and docs are CC BY 4.0. Quoted shrincs.review records are MIT, as published
 upstream. See [LICENSE](LICENSE).

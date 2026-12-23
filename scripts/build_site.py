@@ -19,6 +19,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import md  # noqa: E402
+import tree  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
@@ -30,6 +31,8 @@ SITE = CONFIG["record_site"].rstrip("/")
 REPO = CONFIG["repo_url"]
 REC_REPO = "https://github.com/" + CONFIG["record_repo"]
 OWN = {r["id"]: r for r in DB["records"]}
+LEAVES = tree.leaves(DB["records"])
+LEAF = {l["id"]: l for l in LEAVES}
 S = DB["summary"]
 e = lambda s: html.escape("" if s is None else str(s), quote=True)
 
@@ -108,11 +111,13 @@ def autolink(fragment: str, root: str, self_id: str | None = None) -> str:
 
 # --------------------------------------------------------------------------- layout
 
+OG_ALT = "A brass helix hung with glass plates, one for each research record. Plates whose outcome was confirmed glow."
 NAV = [("research/", "Research"), ("case-studies/", "Case studies"), ("methodology/", "Methodology"),
        ("ai-orchestration/", "AI orchestration"), ("ai-disclosure/", "AI disclosure"), ("history/", "History"), ("data/", "Data")]
 
 
-def page(path: str, title: str, body: str, desc: str = "", wide: bool = False, root: str | None = None) -> None:
+def page(path: str, title: str, body: str, desc: str = "", wide: bool = False, root: str | None = None, lead: str = "", scripts: tuple = ()) -> None:
+    """lead: a full-width block above the page body."""
     depth = path.count("/")
     root = "../" * depth if root is None else root
     cur = path.split("/")[0] + "/" if "/" in path else ""
@@ -134,6 +139,9 @@ def page(path: str, title: str, body: str, desc: str = "", wide: bool = False, r
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{e(canonical)}">
+<meta property="og:image" content="{e(CONFIG['site_url'])}assets/og.jpg">
+<meta property="og:image:alt" content="{e(OG_ALT)}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{e(canonical)}">
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{root}assets/style.css">
@@ -145,16 +153,18 @@ def page(path: str, title: str, body: str, desc: str = "", wide: bool = False, r
   <a class="mark" href="{root}"><span class="glyph" aria-hidden="true"></span>{e(PROFILE['name'])}</a>
   <nav aria-label="Primary">{nav}</nav>
 </div></header>
-<main id="main" class="wrap{' wide' if wide else ''}">
+<main id="main">
+{lead}<div class="wrap body{' wide' if wide else ''}">
 {autolink(body, root)}
+</div>
 </main>
 <footer class="site-foot"><div class="wrap foot-grid">
-  <div><p class="foot-title">{e(PROFILE['name'])}</p><p>{e(PROFILE['role'])}. Research outputs were produced by AI agents. This site was built by Claude (Anthropic) on the owner's instruction. <a href="{root}ai-disclosure/">Disclosure</a>.</p></div>
+  <div><p class="foot-title">{e(PROFILE['name'])} <span class="muted">@{e(PROFILE['handle'])}</span></p><p>{e(PROFILE['role'])}. Research outputs were produced by AI agents. This site was built by Claude (Anthropic) on the owner's instruction. <a href="{root}ai-disclosure/">Disclosure</a>.</p></div>
   <div><p class="foot-title">Data</p><p>Synchronized with the official shrincs.review records. Last successful sync: <time datetime="{e(STATE.get('last_success_at'))}">{e(fmt_time(STATE.get('last_success_at')))}</time>.</p></div>
   <div><p class="foot-title">Source</p><p><a href="{REPO}">Repository</a> · <a href="{root}data/research.json">research.json</a> · <a href="{DB['subject']['record_profile']}">Official profile</a></p><p class="muted">Code MIT · Text CC BY 4.0</p></div>
 </div></footer>
 <script src="{root}assets/app.js" defer></script>
-</body>
+{"".join(f'<script src="{root}assets/{x}" defer></script>{chr(10)}' for x in scripts)}</body>
 </html>
 """
     dest = OUT / path
@@ -176,41 +186,48 @@ def chart_timeline(root: str) -> str:
                         f"{root}research/misalignment-checks/#{c['mis_id']}", c.get("title") or ""))
     if not pts:
         return ""
-    t0 = min(p[1] for p in pts)
-    t1 = max(p[1] for p in pts)
-    t0 = t0.replace(minute=0, second=0, microsecond=0)
-    t1 = t1.replace(minute=0, second=0, microsecond=0) + dt.timedelta(hours=1)
-    span = max((t1 - t0).total_seconds(), 3600)
+    first, final = min(p[1] for p in pts), max(p[1] for p in pts)
+    days = (final - first).total_seconds() / 86400
+    # hours between ticks, hours per bin: coarser as the record grows, so labels never collide
+    tick_h, bin_h = next((v for limit, v in ((0.5, (1, 1)), (1.5, (3, 1)), (3, (6, 1)), (14, (24, 6)), (90, (168, 24))) if days <= limit), (672, 168))
+    midnight = first.replace(hour=0, minute=0, second=0, microsecond=0)
+    floor = lambda t, h: midnight + dt.timedelta(hours=(t - midnight).total_seconds() // (3600 * h) * h)
+    t0, t1 = floor(first, bin_h), floor(final, bin_h) + dt.timedelta(hours=bin_h)
+    span = (t1 - t0).total_seconds()
     W, L, R, T, RH = 960, 150, 24, 18, 54
     H = T + RH * len(rows) + 34
     x = lambda t: L + (W - L - R) * (t - t0).total_seconds() / span
     g = [f'<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-labelledby="tl-t tl-d"><title id="tl-t">Contribution timeline</title>'
          f'<desc id="tl-d">Each mark is one output, placed at the time it was merged or checked, one row per output type.</desc>']
-    step_h = 6 if span > 36 * 3600 else 3 if span > 12 * 3600 else 1
-    tick = t0
+    tick = floor(t0, tick_h)
     while tick <= t1:
         X = x(tick)
-        g.append(f'<line class="grid" x1="{X:.1f}" x2="{X:.1f}" y1="{T}" y2="{T + RH * len(rows)}"/>')
-        lab = tick.strftime("%-d %b") if tick.hour == 0 else tick.strftime("%H:%M · %-d %b") if tick == t0 else tick.strftime("%H:%M")
-        g.append(f'<text class="tick" x="{X:.1f}" y="{T + RH * len(rows) + 20}" text-anchor="middle">{lab}</text>')
-        tick += dt.timedelta(hours=step_h)
+        if tick >= t0:
+            g.append(f'<line class="grid" x1="{X:.1f}" x2="{X:.1f}" y1="{T}" y2="{T + RH * len(rows)}"/>')
+            g.append(f'<text class="tick" x="{X:.1f}" y="{T + RH * len(rows) + 20}" text-anchor="middle">{tick.strftime("%-d %b" if tick.hour == 0 else "%H:%M")}</text>')
+        tick += dt.timedelta(hours=tick_h)
     for i, rname in enumerate(rows):
         cy = T + RH * i + RH / 2
         mine = sorted((p for p in pts if p[0] == rname), key=lambda p: p[1])
         g.append(f'<line class="base" x1="{L}" x2="{W - R}" y1="{cy}" y2="{cy}"/>')
         g.append(f'<text class="row-label" x="{L - 14}" y="{cy + 4}" text-anchor="end">{TYPE_LABEL[rname]} <tspan class="row-n">{len(mine)}</tspan></text>')
         if len(mine) > 12:
-            # dense row: hourly bins (height ~ count) instead of overplotted dots
+            # dense row: bins (height ~ count) instead of overplotted dots
             bins: dict = {}
             for p in mine:
-                bins.setdefault(p[1].replace(minute=0, second=0, microsecond=0), []).append(p)
+                bins.setdefault(floor(p[1], bin_h), []).append(p)
             top = max(len(v) for v in bins.values())
             for h, ps in sorted(bins.items()):
-                x0, x1 = x(h), x(h + dt.timedelta(hours=1))
+                end = h + dt.timedelta(hours=bin_h)
+                x0, x1 = x(h), x(end)
                 bh = max(6, (RH - 14) * len(ps) / top)
-                prom = sum(1 for p in ps if "promoted" in p[2])
-                tip = f"{len(ps)} {TYPE_LABEL[rname].lower()}s|{h.strftime('%-d %b %H:00')}–{(h + dt.timedelta(hours=1)).strftime('%H:00')} UTC|{prom} on records since promoted"
-                g.append(f'<a href="{ps[0][3].split("#")[0]}"><rect class="bin {TYPE_CLS[rname]}" x="{x0 + 1:.1f}" y="{cy + RH / 2 - 4 - bh:.1f}" width="{max(x1 - x0 - 2, 3):.1f}" height="{bh:.1f}" rx="3" data-tip="{e(tip)}"/></a>')
+                good = sum(1 for p in ps if p[2].rsplit(" · ", 1)[-1] in ("accepted", "matched", "promoted"))
+                when = (f"{h.strftime('%-d %b')}" if bin_h == 24 else f"{h.strftime('%-d %b')} to {(end - dt.timedelta(hours=1)).strftime('%-d %b')}" if bin_h > 24
+                        else f"{h.strftime('%-d %b %H:%M')} to {end.strftime('%H:%M')} UTC")
+                word = {"review": "matched", "misalignment-check": "on records since promoted"}.get(rname, "accepted")
+                tip = f"{len(ps)} {TYPE_LABEL[rname].lower()}{'s' if len(ps) > 1 else ''}|{when}|{good} {word}"
+                href = ps[0][3].split("#")[0] if len(ps) == 1 or rname == "misalignment-check" else f"{root}research/"
+                g.append(f'<a href="{href}"><rect class="bin {TYPE_CLS[rname]}" x="{x0 + 1:.1f}" y="{cy + RH / 2 - 4 - bh:.1f}" width="{max(x1 - x0 - 2, 3):.1f}" height="{bh:.1f}" rx="3" data-tip="{e(tip)}"/></a>')
                 g.append(f'<text class="bin-n" x="{(x0 + x1) / 2:.1f}" y="{cy + RH / 2 - 8 - bh:.1f}" text-anchor="middle">{len(ps)}</text>')
             continue
         for p in mine:
@@ -389,6 +406,113 @@ def kv(rows: list[tuple[str, str]]) -> str:
     return '<dl class="kv">' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows if v not in (None, "", "None")) + "</dl>"
 
 
+# --------------------------------------------------------------------------- the record tree (scripts/tree.py)
+
+STATE_LABEL = {"confirmed": "Confirmed", "waiting": "Waiting", "not-upheld": "Not upheld", "no-outcome": "No outcome"}
+
+
+def leaf_day(l: dict) -> str:
+    r = OWN[l["id"]]
+    return fmt_day(r["pr"].get("merged_at") or r["created"])
+
+
+def write_tree() -> None:
+    """Everything the 3D view needs to know about the records."""
+    used = sorted({l["status"] for l in LEAVES})
+    (OUT / "assets" / "tree.json").write_text(json.dumps({
+        "types": tree.TYPES, "states": tree.STATES, "labels": [TYPE_LABEL[t] for t in tree.TYPES],
+        "badges": {k: STATUS[k] for k in used if k in STATUS},
+        "leaves": [[l["id"], tree.TYPES.index(l["type"]), tree.STATES.index(l["state"]), l["title"], l["digits"], l["status"], leaf_day(l), l["counter"]] for l in LEAVES],
+    }, ensure_ascii=False, separators=(",", ":")))
+
+
+def plate_svg(l: dict) -> str:
+    """The record's plate, drawn flat: 32 chains, each lit from its bead to the top."""
+    y = [42 - 34 * int(c, 16) / tree.DIGIT_MAX for c in l["digits"]]
+    path = lambda f: "".join(f(c + 3, f"{v:.4g}") for c, v in enumerate(y))
+    marks = f'<path class="p-dark" d="{path(lambda x, v: f"M{x} 5V42")}"/>'
+    if l["state"] != "no-outcome":
+        if l["state"] == "confirmed":
+            marks += f'<path class="p-lit" d="{path(lambda x, v: f"M{x} 5V{v}")}"/>'
+        marks += f'<path class="p-bead" d="{path(lambda x, v: f"M{x} {v}h0")}"/>'
+    return (f'<svg class="plate-svg ty{tree.TYPES.index(l["type"])} st{tree.STATES.index(l["state"])}" viewBox="0 0 37 47" aria-hidden="true">'
+            f'<rect class="p-cap" width="37" height="4.2" rx=".7"/><rect class="p-glass" x=".7" y="4.5" width="35.6" height="41.8" rx="1.6"/>{marks}</svg>')
+
+
+def leaf_link(l: dict, root: str) -> str:
+    n, k = divmod(l["index"], tree.TREE_SIZE)
+    return (f'<a class="leaf-link" href="{root}?leaf={l["id"]}">{plate_svg(l)}<span><b>Plate {k + 1}, tree {n + 1}</b>'
+            f'<span>{tree.CHAINS} digits from this record\'s ID, adding up to {tree.DIGIT_SUM}</span><span class="more">See it in the tree →</span></span></a>')
+
+
+def tree_strip() -> str:
+    """One mark per record, in tree order: full height once decided, a stub while waiting."""
+    shape = {"confirmed": (0, 24), "waiting": (15, 9), "not-upheld": (0, 24), "no-outcome": (20, 4)}
+    d: dict = {}
+    for l in LEAVES:
+        y, h = shape[l["state"]]
+        k = f'ty{tree.TYPES.index(l["type"])} st{tree.STATES.index(l["state"])}'
+        d.setdefault(k, []).append(f'M{l["index"]}.14 {y}h.72v{h}h-.72z')
+    n = len(LEAVES)
+    return (f'<svg viewBox="0 0 {n} 24" preserveAspectRatio="none" aria-hidden="true">' + "".join(f'<path class="{k}" d="{"".join(v)}"/>' for k, v in sorted(d.items())) + "</svg>")
+
+
+def tree_key() -> str:
+    n = lambda k, v: sum(1 for l in LEAVES if l[k] == v)
+    out = []
+    for i, t in ((1, "review"), (2, "null-result"), (0, "finding")):
+        out.append(f'<li><button type="button" data-only="t{i}" aria-pressed="false" disabled><span class="pk ty{i}" aria-hidden="true"></span>{TYPE_LABEL[t]}s <b>{n("type", t)}</b></button></li>')
+    for i, s in enumerate(tree.STATES):
+        if n("state", s):
+            out.append(f'<li{" class=gap" if i == 0 else ""}><button type="button" data-only="s{i}" aria-pressed="false" disabled><span class="pk st{i}" aria-hidden="true"></span>{STATE_LABEL[s]} <b>{n("state", s)}</b></button></li>')
+    return f'<ul class="tree-key" aria-label="Key, also filters the tree">{"".join(out)}</ul>'
+
+
+def tree_hero() -> str:
+    n = lambda s: sum(1 for l in LEAVES if l["state"] == s)
+    alt = (f"A brass helix hung with {len(LEAVES)} glass plates, one per record, in the order they were submitted. {n('confirmed')} glow because their outcome was "
+           f"confirmed on shrincs.review. {n('waiting')} are dark with amber points because they are still waiting for one.")
+    still = f'<img class="tree-still" src="assets/tree.webp" alt="{e(alt)}" width="1920" height="1120">'
+    return f"""<section class="tree-hero" aria-labelledby="name">
+<div class="tree-stage" id="tree" role="img" aria-label="{e(alt)}" data-base="assets/" data-bin="tree.bin" data-json="tree.json" data-still="assets/tree.webp" data-alt="{e(alt)}"><noscript>{still}</noscript></div>
+<div class="hero-in hero-text">
+  <div class="hero-name"><p class="eyebrow"><span>@{e(PROFILE['handle'])}</span></p><h1 id="name">{e(PROFILE['name'])}</h1><p class="tagline">{e(PROFILE['headline'])}</p></div>
+  <div class="hero-more"><p class="lede">{e(PROFILE['lede'])}</p>
+  <p class="cta"><a class="btn" href="research/">Research database</a><a class="btn ghost" href="{DB['subject']['record_profile']}">Official profile ↗</a><a class="btn ghost" href="{DB['subject']['github']}">GitHub ↗</a></p></div>
+</div>
+<div class="hero-in tree-ui" id="tree-ui">
+  <div class="plate-card" aria-label="Selected record"><p class="pc-top"><span class="mono" data-tree="id"></span><span class="badge neutral" data-tree="badge"><span aria-hidden="true"></span> </span></p>
+    <p class="pc-title" data-tree="title"></p><p class="pc-sub" data-tree="kind"></p><p class="pc-code"><span class="mono" data-tree="code"></span><span data-tree="sum"></span></p>
+    <p class="pc-act"><a data-tree="link" href="research/">Open record</a><button type="button" data-tree="zoom" aria-pressed="false">Look closer</button></p></div>
+  <div class="tree-foot">{tree_key()}<button type="button" class="play" data-tree="play" aria-pressed="false"><span aria-hidden="true"></span><span>Pause motion</span></button></div>
+  <div class="strip">{tree_strip()}<input type="range" data-tree="range" min="0" max="{len(LEAVES) - 1}" value="0" step="1" aria-label="Move along the tree, record by record"></div>
+  <p class="strip-ends mono"><span>{e(leaf_day(LEAVES[0]))}</span><span>{len(LEAVES)} records, in submission order</span><span>{e(leaf_day(LEAVES[-1]))}</span></p>
+</div>
+</section>
+"""
+
+
+# numbered pointers on assets/plate.webp (the "plate" shot in art/scene.py): number, circle, tip
+PLATE_MARKS = '<svg class="marks" viewBox="0 0 1600 1200" aria-hidden="true">' + "".join(
+    f'<path d="M{x} {y}L{tx} {ty}"/><circle class="tip-dot" cx="{tx}" cy="{ty}" r="7"/><circle cx="{x}" cy="{y}" r="30"/><text x="{x}" y="{y + 11}">{k}</text>'
+    for k, x, y, tx, ty in ((1, 1065, 92, 1010, 226), (2, 655, 1052, 621, 884), (3, 1165, 1090, 992, 850), (4, 236, 1086, 408, 1004))) + "</svg>"
+
+
+def tree_explainer() -> str:
+    pts = [
+        ("One plate per record", f"The brass cap is engraved with the record's ID. Plates hang in the order the records were submitted, at most {tree.TREE_SIZE} to a tree, like the one-time keys in SHRINCS's unbalanced tree."),
+        ("Thirty-two chains", f"The ID is turned into {tree.CHAINS} digits from 0 to {tree.DIGIT_MAX} that must add up to exactly {tree.DIGIT_SUM}, the rule SHRINCS one-time signatures follow. Each digit sets the height of one bead."),
+        ("Light climbs to the public key", "Checking a signature means hashing from each bead to the top of its chain. That is the lit part. Because the digits always share one total, every plate has the same length of lit thread."),
+        ("Lit means confirmed", "A plate lights up only when the outcome on shrincs.review backs the record: a result was accepted, or a review matched the final verdict. Amber beads are still waiting. Red beads mark work that was not upheld."),
+    ]
+    items = "".join(f"<li><h3>{e(a)}</h3><p>{e(b)}</p></li>" for a, b in pts)
+    return f"""<section class="reading" aria-labelledby="reading">
+<figure><img src="assets/plate.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Close view of glass plates hanging from a brass rail. Thin glowing threads run from bright beads up to a cap engraved with a record ID.">{PLATE_MARKS}</figure>
+<div><h2 id="reading">How to read the tree</h2><ol>{items}</ol>
+<p class="fine">The digits come from plain SHA-256 of the record ID. They illustrate the scheme and sign nothing. Modelled and lit in Blender, drawn live in your browser from the synchronized data. <a href="{REPO}/tree/main/art">Source</a>.</p></div>
+</section>"""
+
+
 # --------------------------------------------------------------------------- pages
 
 def build_home(cs: dict) -> None:
@@ -408,16 +532,11 @@ def build_home(cs: dict) -> None:
     feat = sorted(cs.values(), key=lambda c: c.get("order", 99))[:4]
     cards = "".join(case_card(c, root) for c in feat)
     body = f"""
-<section class="hero">
-  <p class="eyebrow">{e(PROFILE['role'])}</p>
-  <h1>{e(PROFILE['headline'])}</h1>
-  <p class="lede">{e(PROFILE['lede'])}</p>
-  <p class="note">{e(PROFILE['honesty_note'].format(first_day=fmt_day(first)))}</p>
-  <p class="cta"><a class="btn" href="research/">Research database</a><a class="btn ghost" href="{DB['subject']['record_profile']}">Official profile ↗</a><a class="btn ghost" href="{DB['subject']['github']}">GitHub ↗</a></p>
-</section>
 <section aria-labelledby="glance"><div class="sec-head"><h2 id="glance">Record at a glance</h2><p class="sync">Synced {e(fmt_time(STATE.get('last_success_at')))} from the <a href="{SITE}/api/v1/snapshot">Task API snapshot</a> of {e(fmt_time(DB['sources']['snapshot_generated_at']))}</p></div>
 {stats_strip(root)}
+<p class="note">{e(PROFILE['honesty_note'].format(first_day=fmt_day(first)))}</p>
 </section>
+{tree_explainer()}
 <section>{chart_timeline(root)}</section>
 <section class="two">{chart_outcomes()}</section>
 <section aria-labelledby="cs"><div class="sec-head"><h2 id="cs">Case studies</h2><a class="more" href="case-studies/">All case studies →</a></div><div class="cards">{cards}</div></section>
@@ -425,12 +544,12 @@ def build_home(cs: dict) -> None:
 <section>{chart_points()}</section>
 <section class="callout"><h2>How to read this site</h2><p>Every research output was produced by AI agents, mostly on autopilot. Human operator review was declared on {S['operator_reviewed_records']} of {len(DB['records'])} authored records. Results count only once independent reviewers on shrincs.review have assessed them. <a href="ai-disclosure/">Read the full disclosure</a> or <a href="methodology/">the methodology</a>.</p></section>
 """
-    page("index.html", PROFILE["name"], body)
+    page("index.html", PROFILE["name"], body, lead=tree_hero(), scripts=("tree.js",))
 
 
 def case_card(c: dict, root: str) -> str:
     r = OWN[c["record"]]
-    return (f'<a class="card" href="{root}research/{r["id"]}/"><span class="card-top"><span class="mono">{r["id"]}</span>{badge(r["status"])}</span>'
+    return (f'<a class="card" href="{root}research/{r["id"]}/">{plate_svg(LEAF[r["id"]])}<span class="card-top"><span class="mono">{r["id"]}</span>{badge(r["status"])}</span>'
             f'<span class="card-h">{e(c["headline"])}</span><span class="card-d">{e(c["dek"])}</span>'
             f'<span class="card-f"><span class="type-dot {TYPE_CLS[r["type"]]}"></span>{TYPE_LABEL[r["type"]]} · {fmt_day(r["created"])}</span></a>')
 
@@ -506,7 +625,7 @@ def build_record(r: dict, cs: dict) -> None:
 <header class="page-head"><p class="eyebrow"><span class="type-dot {TYPE_CLS[r['type']]}"></span>{TYPE_LABEL[r['type']]} · <span class="mono">{r['id']}</span></p><h1>{e(head)}</h1><p class="lede">{e(dek)}</p>
 <p class="record-title muted">Record title: “{e(r['title'])}”</p></header>
 <div class="record-grid"><article>{narrative}{ir}{pins}</article>
-<aside class="facts">{kv(facts)}<div class="aside-links">{''.join(links)}</div>
+<aside class="facts">{leaf_link(LEAF[r["id"]], root)}{kv(facts)}<div class="aside-links">{''.join(links)}</div>
 <p class="ai-note"><strong>AI involvement.</strong> Record produced by {e(a.get('model'))} via {e(a.get('tool'))} in {e(a.get('autonomy'))} mode. Operator review {'declared' if a.get('operator_reviewed') else 'not declared'}.</p></aside></div>
 """
     page(f"research/{r['id']}/index.html", f"{r['id']}: {head}", body, dek or "")
@@ -678,6 +797,7 @@ def main() -> None:
                 shutil.copy(src, OUT / "data" / f)
     (OUT / ".nojekyll").write_text("")
     cs = case_studies()
+    write_tree()
     build_home(cs)
     build_research()
     for r in DB["records"]:

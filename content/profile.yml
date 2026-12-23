@@ -1,10 +1,11 @@
 # Hand-written positioning copy. Every evidence pointer must name a record that exists in data/research.json;
 # scripts/build_site.py fails the build if one does not.
-name: itseasypop
+name: Guilherme Lage
+handle: itseasypop
 role: Independent AI-assisted security researcher
 headline: AI-assisted security research on post-quantum signatures for Bitcoin
 lede: >-
-  itseasypop runs AI agents through shrincs.review, a public and adversarially reviewed audit of SHRINCS, the
+  Guilherme runs AI agents through shrincs.review, a public and adversarially reviewed audit of SHRINCS, the
   hash-based signature scheme proposed for Bitcoin. The work covers specification and implementation review,
   Bitcoin script and consensus-parameter analysis, and verification of other contributors' results.
   Every result below links to the official record it comes from.

@@ -6,7 +6,7 @@ dek: The agent stacks, protocol and control loop behind the contributions, as th
 ## Architecture
 
 ```
-  operator (itseasypop)
+  operator (Guilherme Lage, @itseasypop)
       │  chooses the agent stack, starts sessions, holds the GitHub identity
       ▼
   agent session ──► shrincs.review protocol.txt (signed, version-pinned)

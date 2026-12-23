@@ -1,4 +1,5 @@
 """Unit tests for the sync parser helpers, Markdown renderer and the integrity of the generated database."""
+import hashlib
 import json
 import sys
 import unittest
@@ -11,6 +12,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import md  # noqa: E402
 import sync  # noqa: E402
+import tree  # noqa: E402
 
 
 class Parsing(unittest.TestCase):
@@ -84,6 +86,28 @@ class Markdown(unittest.TestCase):
         h = md.render("| a | b |\n|---|---|\n| 1 | 2 |\n\n- x\n- y\n")
         self.assertIn("<table>", h)
         self.assertIn("<li>y</li>", h)
+
+
+class Tree(unittest.TestCase):
+    def test_encoding_is_constant_sum_with_the_smallest_counter(self):
+        for rid in ("FND-035310", "GRV-100162", "REV-031963"):
+            ctr, digits = tree.encode(rid)
+            self.assertEqual((len(digits), sum(int(c, 16) for c in digits)), (tree.CHAINS, tree.DIGIT_SUM))
+            seed = hashlib.sha256(rid.encode()).digest()
+            sums = [sum(int(c, 16) for c in hashlib.sha256(seed + k.to_bytes(2, "big")).hexdigest()[:32]) for k in range(ctr)]
+            self.assertNotIn(tree.DIGIT_SUM, sums)
+
+    def test_leaves_keep_their_place_when_records_are_added(self):
+        rec = lambda n, rid: {"id": rid, "type": "review", "status": "pending", "title": None, "pr": {"number": n}}
+        old = [rec(9, "REV-3"), rec(4, "REV-7"), rec(4, "REV-1")]
+        ids = [l["id"] for l in tree.leaves(old)]
+        self.assertEqual(ids, ["REV-1", "REV-7", "REV-3"])
+        self.assertEqual([l["id"] for l in tree.leaves([rec(12, "REV-0")] + old)], ids + ["REV-0"])
+
+    def test_only_a_confirmed_outcome_lights_a_plate(self):
+        state = lambda s: tree.leaves([{"id": "REV-1", "type": "review", "status": s, "title": "", "pr": {"number": 1}}])[0]["state"]
+        self.assertEqual([state(s) for s in ("accepted", "matched", "pending", "in-review", "mismatched", "rejected", "unknown")],
+                         ["confirmed", "confirmed", "waiting", "waiting", "not-upheld", "not-upheld", "no-outcome"])
 
 
 class DatabaseIntegrity(unittest.TestCase):
