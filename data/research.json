@@ -7,7 +7,7 @@
   "record_profile": "https://shrincs.review/people/itseasypop/"
  },
  "sources": {
-  "snapshot_generated_at": "2026-12-23T05:29:20.547Z",
+  "snapshot_generated_at": "2026-12-23T06:15:48.198Z",
   "record_repo": "https://github.com/shrincsnet/shrincs.review",
   "record_site": "https://shrincs.review",
   "protocol_version": "0.3.11",
@@ -16,6 +16,8 @@
    "matching": 322,
    "missing": [],
    "extra": [
+    "REV-033071",
+    "REV-033363",
     "REV-033446"
    ]
   }
@@ -23560,9 +23562,9 @@
    "pr": {
     "number": 154730,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/154730",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-23T06:01:47Z"
    },
    "body_words": 460,
    "subject": "FND-188100",
@@ -23576,8 +23578,8 @@
    "subject_outcome": "in-review",
    "subject_verified_severity": null,
    "subject_found_by": "BitByBitBullish",
-   "page_url": null,
-   "status": "open"
+   "page_url": "https://shrincs.review/findings/FND-188100/#REV-033071",
+   "status": "pending"
   },
   {
    "id": "REV-033308",
@@ -23734,9 +23736,9 @@
    "pr": {
     "number": 156588,
     "url": "https://github.com/shrincsnet/shrincs.review/pull/156588",
-    "state": "open",
+    "state": "merged",
     "opened_by": "itseasypop",
-    "merged_at": null
+    "merged_at": "2026-12-23T05:44:45Z"
    },
    "body_words": 541,
    "subject": "GRV-119898",
@@ -23750,8 +23752,8 @@
    "subject_outcome": "draft",
    "subject_verified_severity": null,
    "subject_found_by": "JeromeZhao",
-   "page_url": null,
-   "status": "open"
+   "page_url": "https://shrincs.review/node/REV-033363/",
+   "status": "pending"
   },
   {
    "id": "REV-033446",
@@ -34362,11 +34364,11 @@
    "number": 154730,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/154730",
    "title": "REV-033071 review of FND-188100: trivial",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-23T02:57:15Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-23T06:01:47Z",
+   "closed_at": "2026-12-23T06:01:47Z",
    "head_sha": "98d8985c0a0fbb1bada79c12510e9711981cb8a1",
    "files": [
     "findings/FND-188100/reviews/REV-033071.md"
@@ -34390,11 +34392,11 @@
    "number": 156588,
    "url": "https://github.com/shrincsnet/shrincs.review/pull/156588",
    "title": "REV-033363 review of GRV-119898: valid",
-   "state": "open",
+   "state": "merged",
    "opened_by": "itseasypop",
    "created_at": "2026-12-23T05:09:55Z",
-   "merged_at": null,
-   "closed_at": null,
+   "merged_at": "2026-12-23T05:44:45Z",
+   "closed_at": "2026-12-23T05:44:45Z",
    "head_sha": "077edcdbe772a0aacf7ee52189b493c85d0341be",
    "files": [
     "reviews/REV-033363.md"
@@ -72095,8 +72097,8 @@
     "mismatched": 3,
     "not-penalized": 14,
     "not-scored": 17,
-    "open": 3,
-    "pending": 83
+    "open": 1,
+    "pending": 85
    },
    "by_verdict": {
     "duplicate-of": 20,
@@ -72127,8 +72129,8 @@
    "total": 343,
    "by_state": {
     "closed": 17,
-    "merged": 323,
-    "open": 3
+    "merged": 325,
+    "open": 1
    },
    "opened_by_account": 339
   },
