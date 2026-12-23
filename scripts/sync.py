@@ -381,6 +381,12 @@ def sync() -> None:
                 "url": f"{API}/misalignments/{mid}",
             })
 
+    # The snapshot drops leases about a week after they close; keep the ones already recorded.
+    current = {l["id"] for l in leases}
+    lease_rows += [l for l in prev.get("leases", []) if l["id"] not in current]
+    lease_rows.sort(key=lambda l: l["id"])
+    checks += [c for c in prev.get("misalignment_checks", []) if c["lease"] not in current]
+
     db = {
         "schema": SCHEMA,
         "subject": {"login": LOGIN, "github_id": SUBJECT_ID, "github": f"https://github.com/{LOGIN}",

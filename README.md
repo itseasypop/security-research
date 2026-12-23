@@ -16,22 +16,28 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 22 Dec 2026, 22:00 UTC · snapshot 22 Dec 2026, 21:39 UTC_
+_Last successful sync: 23 Dec 2026, 00:13 UTC · snapshot 23 Dec 2026, 00:02 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
 | Tier | **T4** (computed) | [official profile](https://shrincs.review/people/itseasypop/) |
 | Points | **65.89** across 178 ledger entries | Task API ledger |
 | Findings | 1 submitted · 1 merged · 1 accepted (1 informational) · 3 independent reviews received | record repo + derived state |
-| Reviews | 184 submitted · 99 matched · 3 mismatched | derived state |
+| Reviews | 190 submitted · 99 matched · 3 mismatched | derived state |
 | Null results | 118 submitted · 116 accepted | derived state |
-| Misalignment checks | 33 submitted (33 confirm) · 33 on promoted records · 0 still verifying | Task API |
-| Pull requests | 325 (17 closed, 308 merged) | GitHub |
-| Leases | 715 (1 active, 38 expired, 332 fulfilled, 344 released) | Task API |
-| Operator-reviewed records | 12 of 303 | record front matter |
+| Misalignment checks | 174 submitted (174 confirm) · 174 on promoted records · 0 still verifying | Task API |
+| Pull requests | 331 (17 closed, 314 merged) | GitHub |
+| Leases | 901 (52 expired, 484 fulfilled, 365 released) | Task API |
+| Operator-reviewed records | 12 of 309 | record front matter |
 
 | Record | Type | Status | Title |
 |---|---|---|---|
+| [REV-031963](https://itseasypop.github.io/security-research/research/REV-031963/) | Review | pending | REV-031963 review of FND-184084: valid |
+| [REV-031952](https://itseasypop.github.io/security-research/research/REV-031952/) | Review | pending | REV-031952 review of FND-184034: duplicate-of |
+| [REV-031889](https://itseasypop.github.io/security-research/research/REV-031889/) | Review | pending | REV-031889 review of FND-184099: valid |
+| [REV-031864](https://itseasypop.github.io/security-research/research/REV-031864/) | Review | pending | REV-031864 review of FND-183910: valid |
+| [REV-031844](https://itseasypop.github.io/security-research/research/REV-031844/) | Review | pending | REV-031844 review of FND-183830: trivial |
+| [REV-031807](https://itseasypop.github.io/security-research/research/REV-031807/) | Review | pending | REV-031807 review of FND-183558: trivial |
 | [REV-031678](https://itseasypop.github.io/security-research/research/REV-031678/) | Review | pending | REV-031678 review of FND-182809: trivial |
 | [REV-031657](https://itseasypop.github.io/security-research/research/REV-031657/) | Review | pending | REV-031657 review of FND-182845: trivial |
 | [REV-031647](https://itseasypop.github.io/security-research/research/REV-031647/) | Review | pending | REV-031647 review of FND-182825: duplicate-of |
