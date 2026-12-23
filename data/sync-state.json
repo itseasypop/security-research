@@ -1,10 +1,12 @@
 {
- "last_attempt_at": "2026-12-23T05:26:00Z",
- "last_success_at": "2026-12-23T05:26:00Z",
+ "last_attempt_at": "2026-12-23T05:37:19Z",
+ "last_success_at": "2026-12-23T05:37:19Z",
  "last_result": "success",
- "snapshot_generated_at": "2026-12-23T05:16:53.100Z",
- "changes_in_last_run": 14,
- "last_change_at": "2026-12-23T05:26:00Z",
- "research_json_sha256": "72108b990a25c6ec2cd5ad8f1188be4de94fcb23642c8d79f5e6933da89981e5",
- "warnings": []
+ "snapshot_generated_at": "2026-12-23T05:29:20.547Z",
+ "changes_in_last_run": 2,
+ "last_change_at": "2026-12-23T05:37:19Z",
+ "research_json_sha256": "451b4d213b9ffa83edad1f86c6642e9fb90f083c1c5315fbdb525409d96ad14a",
+ "warnings": [
+  "merged but not on the official profile yet: REV-033446"
+ ]
 }

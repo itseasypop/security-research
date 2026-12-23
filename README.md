@@ -18,22 +18,23 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 23 Dec 2026, 05:26 UTC · snapshot 23 Dec 2026, 05:16 UTC_
+_Last successful sync: 23 Dec 2026, 05:37 UTC · snapshot 23 Dec 2026, 05:29 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
 | Tier | **T4** (computed) | [official profile](https://shrincs.review/people/itseasypop/) |
 | Points | **65.89** across 178 ledger entries | Task API ledger |
 | Findings | 1 submitted · 1 merged · 1 accepted (1 informational) · 3 independent reviews received | record repo + derived state |
-| Reviews | 223 submitted · 104 matched · 3 mismatched · 14 not penalized · 17 not scored · 82 pending · 3 open | derived state |
+| Reviews | 224 submitted · 104 matched · 3 mismatched · 14 not penalized · 17 not scored · 83 pending · 3 open | derived state |
 | Null results | 101 submitted · 100 accepted | derived state |
 | Misalignment checks | 174 submitted (174 confirm) · 174 on promoted records · 0 still verifying | Task API |
-| Pull requests | 342 (17 closed, 322 merged, 3 open) | GitHub |
-| Leases | 979 (52 expired, 495 fulfilled, 432 released) | Task API |
-| Operator-reviewed records | 12 of 325 | record front matter |
+| Pull requests | 343 (17 closed, 323 merged, 3 open) | GitHub |
+| Leases | 982 (1 active, 52 expired, 496 fulfilled, 433 released) | Task API |
+| Operator-reviewed records | 12 of 326 | record front matter |
 
 | Record | Type | Status | Title |
 |---|---|---|---|
+| [REV-033446](https://itseasypop.github.io/security-research/research/REV-033446/) | Review | pending | Review of “ctx mutation appends below 255, no tapscript ctx test” |
 | [REV-033363](https://itseasypop.github.io/security-research/research/REV-033363/) | Review | open | Review of “Null result: P-521 9x58 multiplication and squaring preserve bounded output limbs” |
 | [REV-033308](https://itseasypop.github.io/security-research/research/REV-033308/) | Review | open | Review of “Leaf 0xc2 vectors and functional tests never combine a 0x50 annex with OP\_SUCCESSx” |
 | [REV-033071](https://itseasypop.github.io/security-research/research/REV-033071/) | Review | open | Review of “Even-y negation mixing breaks pk r challenge and verify equation” |
