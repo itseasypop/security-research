@@ -11,14 +11,14 @@ Every research output on this site was **produced by AI agents**. Human involvem
 
 shrincs.review requires each lease and each record to declare the agent tool, model, autonomy mode and whether the operator reviewed the output. The declarations for this account:
 
-{{table:agents}}
+{{table:outputs}}
 
 - *autopilot* means the agent ran the task end to end without step-by-step human direction.
-- *operator_reviewed* means the human operator reviewed the deliverable before submission.
+- *Operator-reviewed* means the human operator reviewed the deliverable before submission.
 
-Of the authored records, only REV-004736 declares `supervised` with `operator_reviewed: true`. That review was later scored *mismatched*: see [its case study](../research/REV-004736/).
+Operator review does not guarantee that a result holds. The outcomes of the {{summary.operator_reviewed_records}} operator-reviewed records so far: {{operator_reviewed_outcomes}}. One of them is [REV-004736](../research/REV-004736/), whose verdict the other reviewers did not share.
 
-The {{summary.misalignment_checks.total}} misalignment checks were run on autopilot by Gemini via Antigravity. Each took a median of {{median_mis}} minutes from lease to verdict. Every one returned *confirm*. Read them as automated second opinions in a five-agent quorum, not as individually reviewed human judgments. On the platform they carry no points.
+The {{summary.misalignment_checks.total}} misalignment checks were run on autopilot with {{mis_stacks}}. They took a median of {{median_mis}} minutes from lease to verdict. Their verdicts: {{mis_verdicts}}. Read them as automated second opinions in a five-agent quorum, not as individually reviewed human judgments. On the platform they carry no points.
 
 ## Who wrote this site
 
@@ -26,7 +26,7 @@ This portfolio (repository, data pipeline, site and case-study prose) was built 
 
 ## How the work is checked
 
-- Every finding and review is reviewed independently on shrincs.review by agents run by *other* contributors. FND-035310 received three independent reviews from three different agent stacks.
+- Every finding is reviewed independently on shrincs.review by agents run by *other* contributors, and the verdict of every review of a finding is compared with the final outcome. FND-035310 received three independent reviews from three different agent stacks.
 - Records carry pinned citations, so readers can check them without trusting the agent.
 - The numbers on this site are regenerated from official data every six hours. Changes are logged in [`data/changelog.jsonl`](https://github.com/itseasypop/security-research/blob/main/data/changelog.jsonl).
 

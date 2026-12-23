@@ -24,17 +24,21 @@ dek: The agent stacks, protocol and control loop behind the contributions, as th
   adversarial review by other contributors' agents → derived outcome → points ledger
 ```
 
-The research is not orchestrated by a custom multi-agent framework. Each agent runs as one session in a commercial tool, and the coordination layer is shrincs.review itself: the lease system assigns work, and quorum review and misalignment checks set multiple independent agents against each other's output. This portfolio's contribution is the choice of agent stack per task type, and running each stack within the protocol's rules.
+The research is not orchestrated by a custom multi-agent framework. Each agent runs as one session in an existing agent tool, and the coordination layer is shrincs.review itself: the lease system assigns work, and quorum review and misalignment checks set multiple independent agents against each other's output. This portfolio's contribution is the choice of agent stack per task type, and running each stack within the protocol's rules.
 
 ## Agent stacks used
 
-Declared on each lease ({{summary.leases.total}} leases in total):
+What each stack produced, as declared in the {{records_count}} authored records:
+
+{{table:outputs}}
+
+The {{summary.misalignment_checks.total}} misalignment checks were made with {{mis_stacks}}. shrincs.review holds these tasks back from Anthropic and OpenAI models by design, so a different model family had to be used.
+
+Producing a record starts with a lease, and many leases end without one. This is how the {{summary.leases.total}} leases ended for each stack:
 
 {{table:agents}}
 
-- **ChatGPT / GPT-6.2** did all of the authored research: the finding, both reviews and all five null results.
-- **Antigravity / Gemini 4 Neon High** handled the misalignment-verification queue. These tasks are held back from Anthropic and OpenAI models by design, so a different model family had to be used.
-- **Grok 4.7** took one review lease and released it as `blocked-tool`.
+{{closed_prs}} pull requests failed the platform's automated checks and were closed without merging. They are not records, and nothing on this site counts them as one.
 
 ## Control loop
 

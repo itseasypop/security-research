@@ -52,16 +52,33 @@
     const params = new URLSearchParams(location.search);
     for (const k of ["type", "status", "agent"]) if (params.get(k) && ctl(k)) ctl(k).value = params.get(k);
     if (params.get("q")) ctl("text").value = params.get("q");
+    const PAGE = 60; // rows added at a time; without JavaScript they are all there
+    let limit = PAGE;
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "btn ghost more-rows";
+    table.parentElement.after(more);
+    more.addEventListener("click", () => {
+      const next = rows.filter((r) => !r.hidden).length;
+      limit += PAGE;
+      apply();
+      rows.filter((r) => !r.hidden)[next]?.querySelector("a")?.focus({ preventScroll: true }); // keep keyboard users in place
+    });
+    const refilter = () => { limit = PAGE; apply(); };
     const apply = () => {
       const f = { type: ctl("type").value, status: ctl("status").value, agent: ctl("agent").value, text: ctl("text").value.trim().toLowerCase() };
       let n = 0;
       for (const r of rows) {
         const ok = (!f.type || r.dataset.type === f.type) && (!f.status || r.dataset.status === f.status) &&
           (!f.agent || r.dataset.agent === f.agent) && (!f.text || (r.dataset.text || "").includes(f.text));
-        r.hidden = !ok;
         n += ok;
+        r.hidden = !ok || n > limit;
       }
-      out.textContent = `${n} of ${rows.length} shown`;
+      const left = n - Math.min(n, limit);
+      const found = n === rows.length ? `${n} entries` : n ? `${n} match${n > 1 ? "es" : ""}` : "No matches";
+      out.textContent = left ? `${found}, ${n - left} shown` : found;
+      more.hidden = !left;
+      more.textContent = `Show ${Math.min(left, PAGE)} more`;
       const q = new URLSearchParams();
       if (f.type) q.set("type", f.type);
       if (f.status) q.set("status", f.status);
@@ -70,8 +87,8 @@
       history.replaceState(null, "", q.toString() ? `?${q}` : location.pathname);
     };
     form.addEventListener("submit", (ev) => ev.preventDefault());
-    form.addEventListener("input", apply);
-    form.addEventListener("change", apply);
+    form.addEventListener("input", refilter);
+    form.addEventListener("change", refilter);
     apply();
   }
 

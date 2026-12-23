@@ -3,6 +3,8 @@
 name: Guilherme Lage
 handle: itseasypop
 role: Independent AI-assisted security researcher
+contact:
+  x: https://x.com/itseasypop
 headline: AI-assisted security research on post-quantum signatures for Bitcoin
 lede: >-
   Guilherme runs AI agents through shrincs.review, a public and adversarially reviewed audit of SHRINCS, the
@@ -10,8 +12,8 @@ lede: >-
   Bitcoin script and consensus-parameter analysis, and verification of other contributors' results.
   Every result below links to the official record it comes from.
 honesty_note: >-
-  The record is recent and small. Activity starts on {first_day}, and the one accepted finding is an
-  informational test-coverage gap, not a vulnerability. The site reports it at that scale.
+  The record is recent. Activity starts on {first_day}, most of it is reviews and null results, and the one accepted
+  finding is an informational test-coverage gap, not a vulnerability. The site reports it at that scale.
 areas:
   - key: post-quantum-cryptography
     title: Post-quantum cryptography
@@ -27,7 +29,7 @@ areas:
     evidence: [FND-035310, REV-004736, GRV-025367]
   - key: orchestration
     title: Autonomous AI research orchestration
-    text: Three commercial agent stacks run under a signed, version-pinned protocol, with lease claiming, submission and release handled by the agents.
+    text: "The records here were made with {{tools_count}} different agent tools, all under one signed, version-pinned protocol. The agents claim, submit and release the work themselves."
     link: ai-orchestration/
   - key: multi-agent
     title: Multi-agent systems

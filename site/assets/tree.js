@@ -146,7 +146,8 @@ void main(){
   if(m.y==0u){ vLine=uRgb[int(m.x)]*uEmit.x*w; vBead=(.12+.88*uRgb[int(m.x)])*uEmit.y*w; }
   else if(m.y==1u) vBead=uWaitRgb*uEmit.z*w;
   else if(m.y==2u) vBead=uFailRgb*uEmit.w*w;
-  vK=vec3(m.y<3u?1.:0.,fog(O.z-.8),1.-step(.5,abs(aI-uPick)));
+  else if(m.y==3u) vBead=vec3(.3,.34,.42)*uEmit.z*w;
+  vK=vec3(m.y<4u?1.:0.,fog(O.z-.8),1.-step(.5,abs(aI-uPick)));
   gl_Position=uVP*vec4(vW,1.);
 }`;
 
@@ -634,7 +635,7 @@ void main(){
       const l = L[i], b = data.badges[l[5]] || ["neutral", "•", l[5]];
       const href = `research/${l[0]}/`;
       $("id").textContent = l[0];
-      $("kind").textContent = `${data.labels[l[1]]} · ${l[6]}`;
+      $("kind").textContent = `${data.labels[l[1]]} · ${l[8] ? `Verdict: ${l[8]} · ` : ""}${l[6]}`;
       $("title").textContent = l[3];
       $("link").href = href;
       const g = $("badge");
@@ -651,7 +652,11 @@ void main(){
     // ---------------------------------------------------------------- motion
     const last = L.reduce((a, l, i) => (l[2] === 0 ? i : a), 0);
     const wanted = new URLSearchParams(location.search).get("leaf"), asked = L.findIndex((l) => l[0] === wanted);
-    const home = asked >= 0 ? asked : Math.max(0, last - 8);
+    // open on the newest stretch of mostly confirmed plates, so the first view is lit
+    const lit = (i) => L.slice(Math.max(0, i - 9), i + 8).filter((l) => l[2] === 0).length;
+    let home = Math.max(0, last - 8);
+    if (asked >= 0) home = asked;
+    else for (let i = home; i > 8; i--) if (lit(i) >= 15) { home = i; break; }
     const m = { travel: null, vel: 0, drag: null, zoom: asked >= 0 ? 1 : 0, dir: -1, drift: 0, rest: 0, play: !calm.matches, intro: calm.matches ? 1 : 0, px: 0, py: 0, hot: -1 };
     const goal = { type: [1, 1, 1], state: [1, 1, 1, 1] };
     let onscreen = true, raf = 0, before = 0;
