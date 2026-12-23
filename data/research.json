@@ -7,7 +7,7 @@
   "record_profile": "https://shrincs.review/people/itseasypop/"
  },
  "sources": {
-  "snapshot_generated_at": "2026-12-23T00:02:41.314Z",
+  "snapshot_generated_at": "2026-12-23T01:19:32.880Z",
   "record_repo": "https://github.com/shrincsnet/shrincs.review",
   "record_site": "https://shrincs.review",
   "protocol_version": "0.3.11"
@@ -22156,7 +22156,7 @@
    "severity_assessment": "informational",
    "reviewer_confidence": 0.95,
    "reproduction": "reproduced",
-   "subject_outcome": "in-review",
+   "subject_outcome": "escalated-review",
    "subject_verified_severity": "not",
    "subject_found_by": "BitByBitBullish",
    "page_url": "https://shrincs.review/findings/FND-183558/#REV-031807",

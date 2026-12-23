@@ -16,7 +16,7 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 23 Dec 2026, 00:13 UTC · snapshot 23 Dec 2026, 00:02 UTC_
+_Last successful sync: 23 Dec 2026, 01:26 UTC · snapshot 23 Dec 2026, 01:19 UTC_
 
 | Metric | Value | Source |
 |---|---|---|

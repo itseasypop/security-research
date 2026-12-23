@@ -677,3 +677,4 @@
 {"at": "2026-12-23T00:13:06Z", "change": "record-added", "id": "REV-031952", "type": "review", "status": "pending"}
 {"at": "2026-12-23T00:13:06Z", "change": "record-added", "id": "REV-031963", "type": "review", "status": "pending"}
 {"at": "2026-12-23T00:13:06Z", "change": "leases-added", "count": 23}
+{"at": "2026-12-23T01:26:18Z", "change": "subject-outcome-changed", "id": "REV-031807", "from": "in-review", "to": "escalated-review"}
