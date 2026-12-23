@@ -187,6 +187,7 @@ def pins_of(fm: dict) -> list[dict]:
 # --------------------------------------------------------------------------- derived state from the official site
 
 _page_cache: dict[str, str | None] = {}
+FAILED_PAGES: set[str] = set()  # could not be loaded; a 404 is an answer, not a failure
 
 
 def site_page(path: str) -> str | None:
@@ -197,6 +198,8 @@ def site_page(path: str) -> str | None:
         t = html_text(get_text(SITE + path))
     except Exception as e:
         WARNINGS.append(f"page {path}: {e}")
+        if getattr(e, "code", None) not in (404, 410):
+            FAILED_PAGES.add(path)
         t = None
     _page_cache[path] = t
     return t
@@ -299,6 +302,7 @@ def sync() -> None:
 
     # 3. Record files authored by the subject ---------------------------------
     matches = review_matches()
+    prev_records = {r["id"]: r for r in prev.get("records", [])}
     records = []
     seen: set[str] = set()
     for pr in prs:
@@ -321,7 +325,7 @@ def sync() -> None:
             if SUBJECT_ID not in (fm.get("authors") or []) or not rid or rid in seen:
                 continue
             seen.add(rid)
-            records.append(build_record(kind, rid, fm, body, path, pr, matches))
+            records.append(keep_last_known(build_record(kind, rid, fm, body, path, pr, matches), prev_records.get(rid)))
 
     # 4. Lease classification, misalignment checks, timing ------------------------
     checks = []
@@ -455,6 +459,22 @@ def build_record(kind: str, rid: str, fm: dict, body: str, path: str, pr: dict, 
             "reusable_parts": fm.get("reusable_parts"), "page_url": f"{SITE}/node/{rid}/",
             "status": node_status(rid) or "unknown",
         })
+    return rec
+
+
+def keep_last_known(rec: dict, old: dict | None) -> dict:
+    """A page that failed to load says nothing about the record: keep what the previous sync read from it."""
+    if not old:
+        return rec
+    sources = {
+        "finding": [(f"/findings/{rec['id']}/", ("status", "verified_severity"))],
+        "review": [(f"/people/{LOGIN}/", ("status",)),
+                   (f"/findings/{rec.get('subject')}/", ("subject_outcome", "subject_verified_severity", "subject_found_by"))],
+        "null-result": [(f"/node/{rec['id']}/", ("status",))],
+    }
+    for page, fields in sources.get(rec["type"], []):
+        if page in FAILED_PAGES:
+            rec.update({k: old[k] for k in fields if k in old})
     return rec
 
 

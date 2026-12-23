@@ -2,7 +2,9 @@
 import json
 import sys
 import unittest
+import urllib.error
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -41,6 +43,35 @@ class Parsing(unittest.TestCase):
         self.assertEqual(kinds, ["leases-added", "misalignment-state-changed", "record-added", "standing-tier-changed", "status-changed"])
 
 
+class PageOutage(unittest.TestCase):
+    def setUp(self):
+        for p in (mock.patch.object(sync, "PUBLIC_DELAY", 0), mock.patch.object(sync, "WARNINGS", []),
+                  mock.patch.object(sync, "FAILED_PAGES", set()), mock.patch.object(sync, "_page_cache", {})):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def load(self, path, error):
+        with mock.patch.object(sync, "get_text", side_effect=error):
+            self.assertIsNone(sync.site_page(path))
+
+    def test_failed_page_keeps_last_known_status(self):
+        self.load("/node/GRV-1/", RuntimeError("504"))
+        rec = {"id": "GRV-1", "type": "null-result", "status": "unknown"}
+        self.assertEqual(sync.keep_last_known(dict(rec), {"status": "accepted"})["status"], "accepted")
+        self.assertEqual(sync.keep_last_known(dict(rec), None)["status"], "unknown")
+
+    def test_missing_page_is_not_an_outage(self):
+        self.load("/node/GRV-1/", urllib.error.HTTPError("u", 404, "Not Found", {}, None))
+        rec = {"id": "GRV-1", "type": "null-result", "status": "unknown"}
+        self.assertEqual(sync.keep_last_known(rec, {"status": "accepted"})["status"], "unknown")
+
+    def test_review_fields_follow_their_own_page(self):
+        self.load(f"/people/{sync.LOGIN}/", RuntimeError("504"))
+        rec = {"id": "REV-1", "type": "review", "subject": "FND-1", "status": "pending", "subject_outcome": "refuted"}
+        kept = sync.keep_last_known(rec, {"status": "matched", "subject_outcome": "in-review"})
+        self.assertEqual((kept["status"], kept["subject_outcome"]), ("matched", "refuted"))
+
+
 class Markdown(unittest.TestCase):
     def test_escapes_and_formats(self):
         h = md.render("Text with <script> and **bold** and `a<b>` and [l](https://x.y/).")
@@ -74,7 +105,7 @@ class DatabaseIntegrity(unittest.TestCase):
         for r in self.db["records"]:
             self.assertTrue(r["pr"]["url"].startswith("https://github.com/"), r["id"])
             self.assertTrue(r["source_url"].startswith("https://github.com/"), r["id"])
-            self.assertIn(r["status"], {"accepted", "matched", "mismatched", "pending", "in-review", "open", "refuted", "rejected", "duplicate", "contested", "withdrawn", "unknown", "—"}, r["id"])
+            self.assertIn(r["status"], {"accepted", "matched", "mismatched", "pending", "in-review", "escalated-review", "maintainer-decision", "open", "refuted", "rejected", "duplicate", "contested", "withdrawn", "unknown", "—"}, r["id"])
 
     def test_no_private_data(self):
         blob = (ROOT / "data" / "research.json").read_text()
