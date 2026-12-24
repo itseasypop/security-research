@@ -1,10 +1,21 @@
 {
- "last_attempt_at": "2026-12-24T14:20:16Z",
- "last_success_at": "2026-12-24T14:20:16Z",
+ "last_attempt_at": "2026-12-24T23:14:39Z",
+ "last_success_at": "2026-12-24T23:14:39Z",
  "last_result": "success",
- "snapshot_generated_at": "2026-12-24T14:10:19.697Z",
- "changes_in_last_run": 19,
- "last_change_at": "2026-12-24T14:20:16Z",
- "research_json_sha256": "9574a50de387c07da00567d4433bba1e0cd13bafaf69529037e2d7569466a4b4",
- "warnings": []
+ "snapshot_generated_at": "2026-12-24T23:05:04.668Z",
+ "changes_in_last_run": 76,
+ "last_change_at": "2026-12-24T23:14:39Z",
+ "research_json_sha256": "155300c41aef90457fad4125a8705e5b74d3b0a0e4a2613bfd05e3dbda272760",
+ "warnings": [
+  "page /findings/FND-221522/: HTTP Error 404: Not Found",
+  "page /findings/FND-229577/: HTTP Error 404: Not Found",
+  "page /findings/FND-230972/: HTTP Error 404: Not Found",
+  "page /findings/FND-231129/: HTTP Error 404: Not Found",
+  "page /findings/FND-231717/: HTTP Error 404: Not Found",
+  "page /findings/FND-232701/: HTTP Error 404: Not Found",
+  "page /findings/FND-234311/: HTTP Error 404: Not Found",
+  "page /findings/FND-234653/: HTTP Error 404: Not Found",
+  "page /findings/FND-234826/: HTTP Error 404: Not Found",
+  "merged but not on the official profile yet: GRV-139533, GRV-139561, GRV-139596, GRV-139643, GRV-139717, GRV-139719, GRV-139745, GRV-142573, GRV-147464, GRV-147472, GRV-149099, GRV-149140, GRV-149267, GRV-149451, GRV-150133, GRV-150374, GRV-150500, GRV-150674, GRV-150951, GRV-151442, GRV-151853, GRV-153101, REV-036715, REV-036723, REV-036749, REV-036755, REV-036845, REV-036854, REV-036882, REV-036923, REV-036946, REV-036975, REV-037015, REV-037058, REV-037070, REV-037081"
+ ]
 }
