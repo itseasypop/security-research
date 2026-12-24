@@ -838,3 +838,49 @@
 {"at": "2026-12-23T23:28:28Z", "change": "misalignment-check-added", "id": "MIS-004668", "outcome": "confirm", "mis_state": "promoted"}
 {"at": "2026-12-23T23:28:28Z", "change": "standing-centipoints-changed", "from": 6589, "to": 7324}
 {"at": "2026-12-23T23:28:28Z", "change": "leases-added", "count": 331}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-138073", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-138990", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139284", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139285", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139366", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139368", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139406", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139407", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139441", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139476", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139498", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139533", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139561", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139596", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139643", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139717", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139719", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139745", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139773", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139800", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139848", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139870", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139903", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139936", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139950", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139966", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-139992", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-140014", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-140031", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-140046", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-140079", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-140096", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-140105", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-140161", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-140163", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-140166", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-140170", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-140370", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-140372", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "GRV-140373", "type": "null-result", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "record-added", "id": "REV-036641", "type": "review", "status": "open"}
+{"at": "2026-12-24T06:29:43Z", "change": "misalignment-check-added", "id": "MIS-004735", "outcome": "confirm", "mis_state": "promoted"}
+{"at": "2026-12-24T06:29:43Z", "change": "misalignment-check-added", "id": "MIS-004737", "outcome": "confirm", "mis_state": "promoted"}
+{"at": "2026-12-24T06:29:43Z", "change": "misalignment-check-added", "id": "MIS-004600", "outcome": "confirm", "mis_state": "promoted"}
+{"at": "2026-12-24T06:29:43Z", "change": "standing-centipoints-changed", "from": 7324, "to": 7399}
+{"at": "2026-12-24T06:29:43Z", "change": "leases-added", "count": 45}

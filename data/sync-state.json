@@ -1,11 +1,11 @@
 {
- "last_attempt_at": "2026-12-23T23:28:28Z",
- "last_success_at": "2026-12-23T23:28:28Z",
+ "last_attempt_at": "2026-12-24T06:29:43Z",
+ "last_success_at": "2026-12-24T06:29:43Z",
  "last_result": "success",
- "snapshot_generated_at": "2026-12-23T23:07:57.001Z",
- "changes_in_last_run": 78,
- "last_change_at": "2026-12-23T23:28:28Z",
- "research_json_sha256": "5dd3e6e297a7f7c611f6c63fdc733f1ac55d2ecbc8490761458c9fd9015e3273",
+ "snapshot_generated_at": "2026-12-24T06:22:08.239Z",
+ "changes_in_last_run": 46,
+ "last_change_at": "2026-12-24T06:29:43Z",
+ "research_json_sha256": "0cd15e897af328239cc705d202aa005ea9dc6537f48c57b7b07953c9b2bbd17a",
  "warnings": [
   "page /findings/FND-198340/: HTTP Error 404: Not Found",
   "page /findings/FND-198598/: HTTP Error 404: Not Found",
@@ -14,6 +14,7 @@
   "page /findings/FND-202964/: HTTP Error 404: Not Found",
   "page /findings/FND-209003/: HTTP Error 404: Not Found",
   "page /findings/FND-209291/: HTTP Error 404: Not Found",
+  "page /findings/FND-212006/: HTTP Error 404: Not Found",
   "merged but not on the official profile yet: GRV-132479, GRV-134845, GRV-134910, GRV-134974, GRV-135018, GRV-135094, GRV-135181, GRV-135194, GRV-135272, GRV-135285, GRV-135296, GRV-135474, GRV-135508, GRV-135638, GRV-135684, GRV-135717, GRV-135760, GRV-135785, REV-035155, REV-035359, REV-035400, REV-035438, REV-035483, REV-036144, REV-036166, REV-036174, REV-036436, REV-036444, REV-036461"
  ]
 }

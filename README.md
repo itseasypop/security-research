@@ -18,22 +18,63 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 23 Dec 2026, 23:28 UTC · snapshot 23 Dec 2026, 23:07 UTC_
+_Last successful sync: 24 Dec 2026, 06:29 UTC · snapshot 24 Dec 2026, 06:22 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
 | Tier | **T4** (computed) | [official profile](https://shrincs.review/people/itseasypop/) |
-| Points | **73.24** across 215 ledger entries | Task API ledger |
+| Points | **73.99** across 218 ledger entries | Task API ledger |
 | Findings | 1 submitted · 1 merged · 1 accepted (1 informational) · 3 independent reviews received | record repo + derived state |
-| Reviews | 254 submitted · 104 matched · 3 mismatched · 14 not penalized · 18 not scored · 115 pending | derived state |
-| Null results | 120 submitted · 119 accepted | derived state |
-| Misalignment checks | 192 submitted (192 confirm) · 192 on promoted records · 0 still verifying | Task API |
-| Pull requests | 392 (17 closed, 375 merged) | GitHub |
-| Leases | 1313 (2 active, 56 expired, 563 fulfilled, 692 released) | Task API |
-| Operator-reviewed records | 12 of 375 | record front matter |
+| Reviews | 255 submitted · 104 matched · 3 mismatched · 14 not penalized · 18 not scored · 115 pending · 1 open | derived state |
+| Null results | 160 submitted · 119 accepted | derived state |
+| Misalignment checks | 195 submitted (195 confirm) · 195 on promoted records · 0 still verifying | Task API |
+| Pull requests | 433 (17 closed, 375 merged, 41 open) | GitHub |
+| Leases | 1358 (58 expired, 607 fulfilled, 693 released) | Task API |
+| Operator-reviewed records | 12 of 416 | record front matter |
 
 | Record | Type | Status | Title |
 |---|---|---|---|
+| [REV-036641](https://itseasypop.github.io/security-research/research/REV-036641/) | Review | open | Review of “modulus.c promises constant time, but RV64I and HPPA64 lower its 128-bit products to branching helpers” |
+| [GRV-140373](https://itseasypop.github.io/security-research/research/GRV-140373/) | Null result | open | Null result: wots\_c.kat tests non-zero grind counters and endpoint digits 0 and 15; all-zero and all-15 digit vectors violate constant sum 240 |
+| [GRV-140372](https://itseasypop.github.io/security-research/research/GRV-140372/) | Null result | open | Null result: proof/audit/check.sh gates 0-4 scan every modified hgrind proof module for Admitted, declared axioms, and Print Assumptions |
+| [GRV-140370](https://itseasypop.github.io/security-research/research/GRV-140370/) | Null result | open | Null result: proof/theorem.v reduces KOTS to six tweakable-hash games over truncated fixed-length Th without a length-extension assumption |
+| [GRV-140170](https://itseasypop.github.io/security-research/research/GRV-140170/) | Null result | open | Null result: proof/spec.v for\_first and VST lemma wots\_c\_grind\_some formally prove smallest-counter tie-breaking |
+| [GRV-140166](https://itseasypop.github.io/security-research/research/GRV-140166/) | Null result | open | Null result: H\_grind in proof/spec.v concatenates zeros 8 into a 116-byte SHA-256 input, matching src/wots.c and the VST/SSProve proofs |
+| [GRV-140163](https://itseasypop.github.io/security-research/research/GRV-140163/) | Null result | open | Null result: proof/games.v KOTS\_vc\_game is a single-commit one-time game and proof/schemes.v wots\_c\_scheme.sign is purely deterministic |
+| [GRV-140161](https://itseasypop.github.io/security-research/research/GRV-140161/) | Null result | open | Null result: all three WOTS+C VST contracts and proof/spec.v fix pk\_seed and sk\_seed at 16 bytes (Bytes 16), not 32 bytes |
+| [GRV-140105](https://itseasypop.github.io/security-research/research/GRV-140105/) | Null result | open | Null result: libshrincs-hgrind WOTS+C uses bool tree\_balanced across C and Rocq, not a uint8 tree\_shape byte |
+| [GRV-140096](https://itseasypop.github.io/security-research/research/GRV-140096/) | Null result | open | Null result: shrincs\_wots\_c\_chain\_iter returns void; VST models fault-free execution and leaves exhaustion sig unspecified |
+| [GRV-140079](https://itseasypop.github.io/security-research/research/GRV-140079/) | Null result | open | Null result: spec.v wots\_c\_pubkey\_from\_sig recovers from any sum-240 counter with no verify-before-return |
+| [GRV-140046](https://itseasypop.github.io/security-research/research/GRV-140046/) | Null result | open | Null result: test/spec/gen\_vectors.py enforces clean shrincs-bip commit 86cfca6 and refuses any other revision |
+| [GRV-140031](https://itseasypop.github.io/security-research/research/GRV-140031/) | Null result | open | Null result: shipped SHA-256 CAVS .rsp files contain zero non-multiple-of-8 Len rows; Len 1..7 is unexercised |
+| [GRV-140014](https://itseasypop.github.io/security-research/research/GRV-140014/) | Null result | open | Null result: proof/dune generates Clight via clightgen from C source; no binary translation-validation exists |
+| [GRV-139992](https://itseasypop.github.io/security-research/research/GRV-139992/) | Null result | open | Null result: wots\_c.kat includes 4 rejected-counter output=none cases and zero s.Err or malformed-input rows |
+| [GRV-139966](https://itseasypop.github.io/security-research/research/GRV-139966/) | Null result | open | Null result: test/wots/wots.c includes no NULL-pointer, short-buffer, or counter-exhaustion negative tests |
+| [GRV-139950](https://itseasypop.github.io/security-research/research/GRV-139950/) | Null result | open | Null result: VST shrincs\_thash\_spec quantifies over all variable msglen \<= 512, not fixed wrapper lengths |
+| [GRV-139936](https://itseasypop.github.io/security-research/research/GRV-139936/) | Null result | open | Null result: every error return branch in src/wots.c is separately verified in VST for its None path condition |
+| [GRV-139903](https://itseasypop.github.io/security-research/research/GRV-139903/) | Null result | open | Null result: VST body\_shrincs\_adrs\_pack mechanically proves all 22 address byte offsets match proof/spec.v |
+| [GRV-139870](https://itseasypop.github.io/security-research/research/GRV-139870/) | Null result | open | Null result: full-SHRINCS router splits post-PRF by forgery indicator; no pre-exhaustion trace equivalence assumed |
+| [GRV-139848](https://itseasypop.github.io/security-research/research/GRV-139848/) | Null result | open | Null result: DsprClassical.classical holds for all q without min-1 cap; (q+1) \<= 0.3\*N gates only R \<= W |
+| [GRV-139800](https://itseasypop.github.io/security-research/research/GRV-139800/) | Null result | open | Null result: all 14 libshrincs-full theorems end in Qed with zero Admitted or Axiom declarations across 672 files |
+| [GRV-139773](https://itseasypop.github.io/security-research/research/GRV-139773/) | Null result | open | Null result: VST link.v exports the exact three WOTS+C funspecs by identity; spec\_sha256 is exported separately |
+| [GRV-139745](https://itseasypop.github.io/security-research/research/GRV-139745/) | Null result | open | Already known: kat\_to\_v.awk splices grind counter text unvalidated; Rocq checks types only after emission |
+| [GRV-139719](https://itseasypop.github.io/security-research/research/GRV-139719/) | Null result | open | Null result: libshrincs proof/theorem.v states no constant-time property; only ctgrind.c tests sk\_seed taint |
+| [GRV-139717](https://itseasypop.github.io/security-research/research/GRV-139717/) | Null result | open | Null result: VST thash-to-sha256 link keeps the 48 zero domain-separation bytes separate from SHA-256 padding |
+| [GRV-139643](https://itseasypop.github.io/security-research/research/GRV-139643/) | Null result | open | Null result: SLH SM-UD multi-hop reduction proves telescoping transitivity and sums all per-hop bounds |
+| [GRV-139596](https://itseasypop.github.io/security-research/research/GRV-139596/) | Null result | open | Null result: FXMSS EU-CMA proof assumes monotonic single-use leaves; node shrincs::Verify is stateless |
+| [GRV-139561](https://itseasypop.github.io/security-research/research/GRV-139561/) | Null result | open | Null result: FXMSS headline bound retains the loose +q\_s reprogramming term from repro\_query\_budget |
+| [GRV-139533](https://itseasypop.github.io/security-research/research/GRV-139533/) | Null result | open | Null result: libshrincs-full proof/spec.v WOTS+TW checksum width and digit extraction match BIP reference |
+| [GRV-139498](https://itseasypop.github.io/security-research/research/GRV-139498/) | Null result | open | Null result: gate 4 (not gate 6) checks Print Assumptions over compiled proof terms; Rocq forbids Require inside sections |
+| [GRV-139476](https://itseasypop.github.io/security-research/research/GRV-139476/) | Null result | open | Null result: proof/spec.v and proof/schemes.v model partial option signing, neither assuming existence nor bounding grinding |
+| [GRV-139441](https://itseasypop.github.io/security-research/research/GRV-139441/) | Null result | open | Null result: libshrincs has zero epilogue shrincs\_memset wipes; all 3 calls are live preimage pads |
+| [GRV-139407](https://itseasypop.github.io/security-research/research/GRV-139407/) | Null result | open | Null result: VST contracts and theorem.v prove shrincs\_wots\_c\_pubkey\_from\_sig recovers pubkey\_gen |
+| [GRV-139406](https://itseasypop.github.io/security-research/research/GRV-139406/) | Null result | open | Null result: shrincs\_sha256 pads empty input as one 64-byte block (0x80, 55 zeros, 8-byte zero length) |
+| [GRV-139368](https://itseasypop.github.io/security-research/research/GRV-139368/) | Null result | open | Null result: src/thash.c uses only per-call stack buffers with no shared state across calls |
+| [GRV-139366](https://itseasypop.github.io/security-research/research/GRV-139366/) | Null result | open | Null result: proof/sha256.v schedule uses exact FIPS 180-4 offsets and small sigmas at t=16 and t=63 |
+| [GRV-139285](https://itseasypop.github.io/security-research/research/GRV-139285/) | Null result | open | Null result: proof/spec.v to\_bytes encodes 32-bit address words 0 and 2^32-1 big-endian |
+| [GRV-139284](https://itseasypop.github.io/security-research/research/GRV-139284/) | Null result | open | Null result: wots\_c\_sign and wots\_c\_pubkey\_from\_sig match byte-for-byte on fixed 514-byte layout |
+| [GRV-138990](https://itseasypop.github.io/security-research/research/GRV-138990/) | Null result | open | Null result: hardware-wallet Rationale makes no stateful-budget fit claim and states no per-signature counter-storage width |
+| [GRV-138073](https://itseasypop.github.io/security-research/research/GRV-138073/) | Null result | open | Null result: WOTS+C grinders scan upward and return the lowest valid counter; no cache or parallel path |
 | [REV-036461](https://itseasypop.github.io/security-research/research/REV-036461/) | Review | pending | Review of “hashsig.cpp signs a counter its verifier does not read when sum is 0 and the digit width does not divide 128” |
 | [REV-036444](https://itseasypop.github.io/security-research/research/REV-036444/) | Review | pending | Review of “AppliedPQC/shrincs-rs stateless XMSS and FORS wrap u32 in release, corrupting ADRS and aliasing trees” |
 | [REV-036436](https://itseasypop.github.io/security-research/research/REV-036436/) | Review | pending | Review of “tweak d plus t valid for Q, no tacc or negation” |
