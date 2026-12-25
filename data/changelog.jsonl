@@ -1077,3 +1077,6 @@
 {"at": "2026-12-25T06:37:59Z", "change": "misalignment-check-added", "id": "MIS-005516", "outcome": "confirm", "mis_state": "promoted"}
 {"at": "2026-12-25T06:37:59Z", "change": "standing-centipoints-changed", "from": 8470, "to": 9240}
 {"at": "2026-12-25T06:37:59Z", "change": "leases-added", "count": 77}
+{"at": "2026-12-25T18:58:49Z", "change": "status-changed", "id": "GRV-140370", "from": "open", "to": "accepted"}
+{"at": "2026-12-25T18:58:49Z", "change": "status-changed", "id": "GRV-140372", "from": "open", "to": "accepted"}
+{"at": "2026-12-25T18:58:49Z", "change": "status-changed", "id": "GRV-140373", "from": "open", "to": "accepted"}

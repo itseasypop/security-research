@@ -7,7 +7,7 @@
   "record_profile": "https://shrincs.review/people/itseasypop/"
  },
  "sources": {
-  "snapshot_generated_at": "2026-12-25T06:26:44.551Z",
+  "snapshot_generated_at": "2026-12-25T18:50:08.817Z",
   "record_repo": "https://github.com/shrincsnet/shrincs.review",
   "record_site": "https://shrincs.review",
   "protocol_version": "0.3.11",
@@ -30560,7 +30560,7 @@
    "where_it_broke": "No length-extension collision-resistance assumption or padding-induced proof gap exists. First, proof/theorem.v (L48-75) declares no SHA-256 collision-resistance axiom at all (confirmed by proof/audit/allowed.txt L6-10): it proves an unconditional concrete reduction bounding AdvOf wots_c_kots_game A by the advantages of explicit reductions against PRF_game, SMUD_game, STCRP_game (at wots_c_grind_enc and wots_c_grind_prp), SMTCR_game, and SMPRE_game over shrincs_thf (Th). Second, the 4-to-8-byte zero-padding update on db679c57 is absorbed cleanly at the hash-encoding interface: proof/schemes.v updates grinding_message to slice digest 12 20 ++ zeros 8 ++ int_to_bytes counter 2 (L71-72), and proof/internal/ssprove/hash.v re-proves H_grind_Th_grind (L61-101) so proof/theorem.v and security.v remain byte-for-byte identical. Third, Th truncates SHA-256 to 16 bytes (L77) and every SF_WOTS_C_GRIND query has fixed length (116 bytes under zeros 8), so SHA-256 length extension is not applicable. Extends FND-033355 by checking the theorem-level reduction invariance.",
    "reusable_parts": "At PIN-R4-libshrincs-hgrind (db679c57), proof/theorem.v and proof/internal/ssprove/wots/security.v are unchanged from e33b4a62; the 4-to-8-byte H_grind padding change is encapsulated in grinding_message (proof/schemes.v L71-72) and H_grind_Th_grind (proof/internal/ssprove/hash.v L61-101).",
    "page_url": "https://shrincs.review/node/GRV-140370/",
-   "status": "open"
+   "status": "accepted"
   },
   {
    "id": "GRV-140372",
@@ -30640,7 +30640,7 @@
    "where_it_broke": "No audit coverage gap exists on the hgrind branch. proof/audit/check.sh, probe.v, allowed.txt, declarations.awk, and statement.v are byte-for-byte identical between e33b4a62 and db679c57. On db679c57, git diff --stat shows five modified .v modules: proof/spec.v, proof/schemes.v, proof/internal/ssprove/hash.v, proof/internal/vst/shape.v, and proof/internal/vst/wots/body_shrincs_wots_c_h_grind.v. All five lie under proof/ outside proof/audit/, so check.sh L68 (find . -name '*.v' -not -path \"./$AUDIT/*\") automatically scans every one of them: Gate 0 (L74-96) verifies each has a compiled .vo and is git-tracked; Gate 1 (L98-102) rejects Admitted/admit/give_up; Gate 2 (L104-110, declarations.awk L48-49) rejects ANY Axiom/Conjecture/Parameter/Hypothesis declaration in project source (even unused ones, after stripping nested comments and strings); Gate 3-4 (L117-145, probe.v L11-12) checks Print Assumptions of shrincs_correct_and_secure and sha256_c_correct against allowed.txt. Extends GRV-038134 (which checked e33b4a62 VST wots body coverage) and FND-033355 by verifying all five modified .v modules on db679c57 remain inside gates 0-6 with unmodified audit scripts.",
    "reusable_parts": "At PIN-R4-libshrincs-hgrind (db679c57), proof/audit/{check.sh,probe.v,allowed.txt,declarations.awk,statement.v} are unchanged from e33b4a62 and automatically cover all five modified .v modules (proof/spec.v, proof/schemes.v, hash.v, shape.v, body_shrincs_wots_c_h_grind.v) under gates 0-6.",
    "page_url": "https://shrincs.review/node/GRV-140372/",
-   "status": "open"
+   "status": "accepted"
   },
   {
    "id": "GRV-140373",
@@ -30720,7 +30720,7 @@
    "where_it_broke": "The question's premise that valid WOTS+C signing vectors could have all-zero or all-15 digit vectors is mathematically impossible under constant-sum grinding: in proof/spec.v (L102-108, L183-195), WOTS_C_CHAIN_COUNT = 32, base-16 digits lie in 0..15, and WOTS_C_CONSTANT_SUM = 240, whereas an all-zero vector sums to 0 != 240 and an all-15 vector sums to 480 != 240, so wots_c_map_digest rejects both. Meanwhile, wots_c.kat does cover every feasible boundary the question cares about: (1) non-zero grind counters in H_grind (258 and 65535 at L82, L90, L220, L228) and in wots_c_grind_to_constant_sum / wots_c_sign (counter = 280 / 0x0118 at L128, L163 and counter = 30 / 0x001e at L266, L301); (2) individual 0 and 15 endpoint digits inside both signing vectors (L128 has four 15s and three 0s; L266 has one 15 and three 0s), exercising both zero-step and full-chain paths in wots_c_sign and wots_c_pubkey_from_sig; and (3) explicit wots_c_chain_iter boundary vectors at start=0, stop=15 (L93-101, L231-239) and start=5, stop=5 (L113-121, L251-259). Differs from FND-032517 (which analyzed test/wots/wots.c all-0/all-ff message digests) and FND-107334 (Rocq VM evaluation complexity) by auditing wots_c.kat coverage of endpoint digits and non-zero counters.",
    "reusable_parts": "At PIN-R4-libshrincs (e33b4a62), all-0 (sum 0) and all-15 (sum 480) digit vectors cannot satisfy WOTS_C_CONSTANT_SUM = 240; wots_c.kat already exercises individual 0 and 15 digits (L128, L266), chain_iter (0,15) and (5,5) (L93-121, L231-259), and non-zero counters 30, 258, 280, and 65535.",
    "page_url": "https://shrincs.review/node/GRV-140373/",
-   "status": "open"
+   "status": "accepted"
   },
   {
    "id": "GRV-142573",
@@ -111545,8 +111545,8 @@
   "null_results": {
    "total": 219,
    "by_status": {
-    "accepted": 163,
-    "open": 55,
+    "accepted": 166,
+    "open": 52,
     "rejected": 1
    }
   },

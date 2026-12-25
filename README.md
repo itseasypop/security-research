@@ -18,7 +18,7 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 25 Dec 2026, 06:37 UTC · snapshot 25 Dec 2026, 06:26 UTC_
+_Last successful sync: 25 Dec 2026, 18:58 UTC · snapshot 25 Dec 2026, 18:50 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
@@ -26,7 +26,7 @@ _Last successful sync: 25 Dec 2026, 06:37 UTC · snapshot 25 Dec 2026, 06:26 UTC
 | Points | **92.4** across 311 ledger entries | Task API ledger |
 | Findings | 1 submitted · 1 merged · 1 accepted (1 informational) · 3 independent reviews received | record repo + derived state |
 | Reviews | 284 submitted · 105 matched · 3 mismatched · 14 not penalized · 18 not scored · 143 pending · 1 open | derived state |
-| Null results | 219 submitted · 163 accepted | derived state |
+| Null results | 219 submitted · 166 accepted | derived state |
 | Misalignment checks | 239 submitted (239 confirm) · 239 on promoted records · 0 still verifying | Task API |
 | Pull requests | 521 (17 closed, 451 merged, 53 open) | GitHub |
 | Leases | 1504 (63 expired, 740 fulfilled, 701 released) | Task API |
@@ -123,9 +123,9 @@ _Last successful sync: 25 Dec 2026, 06:37 UTC · snapshot 25 Dec 2026, 06:26 UTC
 | [GRV-147472](https://itseasypop.github.io/security-research/research/GRV-147472/) | Null result | accepted | Null result: P2MR sighash caching leaves 4 compressions (\<0.05% of 1.53 ms 0x07 crypto); FND-000408 and 06-validation.md cover it |
 | [GRV-147464](https://itseasypop.github.io/security-research/research/GRV-147464/) | Null result | accepted | Null result: verify\_time.c benchmarks plain C 9x58-bit u128 P-521, not OpenSSL EC; Ch 6 uses r=7.4 from instagibbs |
 | [GRV-142573](https://itseasypop.github.io/security-research/research/GRV-142573/) | Null result | accepted | Null result: idle lanes never accumulate across tree levels in 000002-fast-p521-p384; IFMA/AVX2 carry sums, mask tail stores, and enforce 52/64-bit bounds |
-| [GRV-140373](https://itseasypop.github.io/security-research/research/GRV-140373/) | Null result | open | Null result: wots\_c.kat tests non-zero grind counters and endpoint digits 0 and 15; all-zero and all-15 digit vectors violate constant sum 240 |
-| [GRV-140372](https://itseasypop.github.io/security-research/research/GRV-140372/) | Null result | open | Null result: proof/audit/check.sh gates 0-4 scan every modified hgrind proof module for Admitted, declared axioms, and Print Assumptions |
-| [GRV-140370](https://itseasypop.github.io/security-research/research/GRV-140370/) | Null result | open | Null result: proof/theorem.v reduces KOTS to six tweakable-hash games over truncated fixed-length Th without a length-extension assumption |
+| [GRV-140373](https://itseasypop.github.io/security-research/research/GRV-140373/) | Null result | accepted | Null result: wots\_c.kat tests non-zero grind counters and endpoint digits 0 and 15; all-zero and all-15 digit vectors violate constant sum 240 |
+| [GRV-140372](https://itseasypop.github.io/security-research/research/GRV-140372/) | Null result | accepted | Null result: proof/audit/check.sh gates 0-4 scan every modified hgrind proof module for Admitted, declared axioms, and Print Assumptions |
+| [GRV-140370](https://itseasypop.github.io/security-research/research/GRV-140370/) | Null result | accepted | Null result: proof/theorem.v reduces KOTS to six tweakable-hash games over truncated fixed-length Th without a length-extension assumption |
 | [GRV-140170](https://itseasypop.github.io/security-research/research/GRV-140170/) | Null result | accepted | Null result: proof/spec.v for\_first and VST lemma wots\_c\_grind\_some formally prove smallest-counter tie-breaking |
 | [GRV-140166](https://itseasypop.github.io/security-research/research/GRV-140166/) | Null result | accepted | Null result: H\_grind in proof/spec.v concatenates zeros 8 into a 116-byte SHA-256 input, matching src/wots.c and the VST/SSProve proofs |
 | [GRV-140163](https://itseasypop.github.io/security-research/research/GRV-140163/) | Null result | accepted | Null result: proof/games.v KOTS\_vc\_game is a single-commit one-time game and proof/schemes.v wots\_c\_scheme.sign is purely deterministic |
