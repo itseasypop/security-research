@@ -18,26 +18,77 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 24 Dec 2026, 23:14 UTC · snapshot 24 Dec 2026, 23:05 UTC_
+_Last successful sync: 25 Dec 2026, 06:37 UTC · snapshot 25 Dec 2026, 06:26 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
 | Tier | **T4** (computed) | [official profile](https://shrincs.review/people/itseasypop/) |
-| Points | **84.7** across 273 ledger entries | Task API ledger |
+| Points | **92.4** across 311 ledger entries | Task API ledger |
 | Findings | 1 submitted · 1 merged · 1 accepted (1 informational) · 3 independent reviews received | record repo + derived state |
-| Reviews | 275 submitted · 104 matched · 3 mismatched · 14 not penalized · 18 not scored · 133 pending · 3 open | derived state |
-| Null results | 177 submitted · 148 accepted | derived state |
-| Misalignment checks | 220 submitted (220 confirm) · 220 on promoted records · 0 still verifying | Task API |
-| Pull requests | 470 (17 closed, 422 merged, 31 open) | GitHub |
-| Leases | 1427 (59 expired, 670 fulfilled, 698 released) | Task API |
-| Operator-reviewed records | 12 of 453 | record front matter |
+| Reviews | 284 submitted · 105 matched · 3 mismatched · 14 not penalized · 18 not scored · 143 pending · 1 open | derived state |
+| Null results | 219 submitted · 163 accepted | derived state |
+| Misalignment checks | 239 submitted (239 confirm) · 239 on promoted records · 0 still verifying | Task API |
+| Pull requests | 521 (17 closed, 451 merged, 53 open) | GitHub |
+| Leases | 1504 (63 expired, 740 fulfilled, 701 released) | Task API |
+| Operator-reviewed records | 12 of 504 | record front matter |
 
 | Record | Type | Status | Title |
 |---|---|---|---|
-| [REV-037121](https://itseasypop.github.io/security-research/research/REV-037121/) | Review | open | Review of “Failed refutation: the Go and C P-521 ECDSA paths both truncate the digest to 66 bytes, shift right and then reduce mod n, so e is equal at 64, 66 and 72 bytes” |
+| [REV-037393](https://itseasypop.github.io/security-research/research/REV-037393/) | Review | open | Review of “PowerPC 603e/e300c1/750 early-exit multiply makes p521\_scalar\_inverse and p521\_mul64 time follow secrets” |
+| [REV-037323](https://itseasypop.github.io/security-research/research/REV-037323/) | Review | pending | Review of “RV64I hardened-stream reduction branches on hi in libgcc \_\_multi3” |
+| [REV-037287](https://itseasypop.github.io/security-research/research/REV-037287/) | Review | pending | Review of “SSBD section names only the prctl mechanism and never says what a caller does when the call fails” |
+| [REV-037215](https://itseasypop.github.io/security-research/research/REV-037215/) | Review | pending | Review of “No-std docs omit the pointer-width atomic requirement” |
+| [REV-037211](https://itseasypop.github.io/security-research/research/REV-037211/) | Review | pending | Review of “TAPSCRIPT\_C2 alone never runs a P2MR 0xc2 leaf” |
+| [REV-037174](https://itseasypop.github.io/security-research/research/REV-037174/) | Review | pending | Review of “Nios II GCC without mulx: SafeGCD and scalar products call libgcc \_\_muldi3, whose bgeu carry skip leaks” |
+| [REV-037162](https://itseasypop.github.io/security-research/research/REV-037162/) | Review | pending | Review of “No node test checks that P2SH-wrapped or bare scripts embedding the Tripwire program do not trip it” |
+| [GRV-157339](https://itseasypop.github.io/security-research/research/GRV-157339/) | Null result | open | Null result: Witness/Sharing.lean instantiates an abstract EUF-CMA reduction uncomposed with Appendix G; RECORD and REFERENCE share the post-Presents checkHashed/supplied collision boundary |
+| [GRV-156851](https://itseasypop.github.io/security-research/research/GRV-156851/) | Null result | open | Null result: P-521 signing comb tables (34-101 KiB) plus stack and scratchpad exceed 32 KiB L1D by design with fixed-order scans |
+| [GRV-156570](https://itseasypop.github.io/security-research/research/GRV-156570/) | Null result | open | Null result: proof/audit gate 4 diffs Print Assumptions against allowed.txt, which permits functional and prop extensionality |
+| [GRV-156569](https://itseasypop.github.io/security-research/research/GRV-156569/) | Null result | open | Null result: VST proofs for base\_2b and map\_digest hold universally over all 16-byte inputs, nibble order, and digit sums |
+| [GRV-156550](https://itseasypop.github.io/security-research/research/GRV-156550/) | Null result | open | Null result: shrincs\_correct\_and\_secure quantifies node\_index universally over all UInt64 values with no boundary omission |
+| [GRV-156549](https://itseasypop.github.io/security-research/research/GRV-156549/) | Null result | open | Null result: C99 restrict and VST SEP agree on output/input disjointness and read-only input aliasing across all four functions |
+| [GRV-156436](https://itseasypop.github.io/security-research/research/GRV-156436/) | Null result | open | Null result: src/wots.c casts loop offsets to size\_t and uses enum constants, excluding signed overflow in VST proofs |
+| [GRV-156435](https://itseasypop.github.io/security-research/research/GRV-156435/) | Null result | open | Null result: proof/sha256.v proves 512-bit pad congruence and defines msg prefix; VST proves 64-byte block split |
+| [GRV-156407](https://itseasypop.github.io/security-research/research/GRV-156407/) | Null result | open | Null result: proof/sha256.v contains zero axioms, zero Admitted lemmas, and zero Shrincs.internal imports; enforced by audit/check.sh gates 1, 2, 4, and 6 |
+| [GRV-156405](https://itseasypop.github.io/security-research/research/GRV-156405/) | Null result | open | Null result: shrincs\_wots\_c\_pubkey\_from\_sig exits early only on non-constant-sum counters; all sum-240 inputs process all 32 chains (240 total F calls) and T\_sf once |
+| [GRV-156387](https://itseasypop.github.io/security-research/research/GRV-156387/) | Null result | open | Null result: proof/contracts.v fixes exact constant output array extents (32, 16, 514 bytes) in SEP so shorter buffers fail PRE rather than truncating |
+| [GRV-156374](https://itseasypop.github.io/security-research/research/GRV-156374/) | Null result | open | Null result: spec\_sha256 in proof/contracts.v enforces 0 \<= Zlength msg \< 2^61, compensating for the unbounded wrapper in proof/spec.v |
+| [GRV-156354](https://itseasypop.github.io/security-research/research/GRV-156354/) | Null result | open | Null result: proof/sha256.v defines all 64 SHA-256 rounds, logical functions, and FIPS K constants constructively with zero axioms, proved end to end by Sha256VSU |
+| [GRV-156345](https://itseasypop.github.io/security-research/research/GRV-156345/) | Null result | open | Null result: spec\_sha256 uses parametric readable\_share sh\_in in PRE and explicitly returns the unchanged data\_at in POST |
+| [GRV-156302](https://itseasypop.github.io/security-research/research/GRV-156302/) | Null result | open | Null result: F in proof/spec.v hashes 102 bytes (16-byte pk\_seed + 48 zero bytes + 22-byte ADRS + 16-byte M\_1), not 86 bytes |
+| [GRV-156301](https://itseasypop.github.io/security-research/research/GRV-156301/) | Null result | open | Null result: wots\_c\_pubkey\_from\_sig in proof/spec.v matches src/wots.c on start index, strict \< 15 stop bound, and address construction |
+| [GRV-156250](https://itseasypop.github.io/security-research/research/GRV-156250/) | Null result | open | Null result: Sail x86-64 models AVX2 binary64 FMA/add/sub/mul constructively in X86Ext.lean via Lean Float.Model for finite inputs at MXCSR 0x1fbf, not SoftFloat axioms |
+| [GRV-156248](https://itseasypop.github.io/security-research/research/GRV-156248/) | Null result | open | Null result: CPUID dispatch cannot route secret calls to Zen 2/3 FP verification because fastp\_run\_open384 is segregated by entry point, CHOICE byte 6, and reachability check |
+| [GRV-156224](https://itseasypop.github.io/security-research/research/GRV-156224/) | Null result | open | Null result: wots\_c\_pubkey\_gen in proof/spec.v matches src/wots.c on 32 chains (not 67), 15 steps, and per-chain address updates |
+| [GRV-156223](https://itseasypop.github.io/security-research/research/GRV-156223/) | Null result | open | Null result: F in proof/spec.v matches impl/shrincs.py on pk\_seed // zeros(48) // ADRS // M\_1 input order and SHA-256 output |
+| [GRV-156134](https://itseasypop.github.io/security-research/research/GRV-156134/) | Null result | open | shrincs\_sha256 size\_t inlen and split bit-length encoding match FIPS 180-4 and VST 2^61 domain without widening drift |
+| [GRV-156133](https://itseasypop.github.io/security-research/research/GRV-156133/) | Null result | open | src/sha256.c padding matches proof/sha256.v pad across all 64 residue classes mod 64 (including 54, 55, 56, 63) |
+| [GRV-156098](https://itseasypop.github.io/security-research/research/GRV-156098/) | Null result | open | shrincs\_verify rejects non-48-byte keys before slicing 16-byte sl\_root; slh\_dsa\_verify rejects 15/17-byte sl\_root without padding |
+| [GRV-156097](https://itseasypop.github.io/security-research/research/GRV-156097/) | Null result | open | slh\_dsa\_sign replaces opt\_rand=None with pk\_seed (deterministic mode), distinct from 16 zero bytes when pk\_seed != 0 |
+| [GRV-156042](https://itseasypop.github.io/security-research/research/GRV-156042/) | Null result | open | H\_grind hashes only the first 10 ADRS bytes in BIP, shrincs.py, bitcoin-dev, and libshrincs; 22 bytes breaks parity |
+| [GRV-156041](https://itseasypop.github.io/security-research/research/GRV-156041/) | Null result | open | wots\_c\_pubkey\_from\_sig in proof/spec.v and src/wots.c is purely stateless with zero globals or cache |
+| [GRV-155984](https://itseasypop.github.io/security-research/research/GRV-155984/) | Null result | open | body\_shrincs\_wots\_c\_pubkey\_from\_sig VST proof binds src/wots.c exactly to spec wots\_c\_pubkey\_from\_sig |
+| [GRV-155983](https://itseasypop.github.io/security-research/research/GRV-155983/) | Null result | open | ctgrind.c passes unchanged Valgrind-undefined sk\_seed from pubkey\_gen to sign; no branch masking |
+| [GRV-155925](https://itseasypop.github.io/security-research/research/GRV-155925/) | Null result | open | Motivation 13.23x/6.26x minimum ratios match Overview, Performance C/B, and shrincs.py serialization; max 4619-byte ratio is 1.69x |
+| [GRV-155841](https://itseasypop.github.io/security-research/research/GRV-155841/) | Null result | open | Null result: code/small/gen (34.4k Go) and c/modulus.c (5k C) handwrite scalar mod-n separately; only enum constants are shared |
+| [GRV-155840](https://itseasypop.github.io/security-research/research/GRV-155840/) | Null result | open | Null result: bip-XXXX.md has no 1,080-byte proof; FND-000249 proves unique depth counts (60,76,120) without requiring a unique tree or order |
+| [GRV-155776](https://itseasypop.github.io/security-research/research/GRV-155776/) | Null result | open | Null result: libshrincs proofs encode single-use KOTS structurally without a freshness axiom; C API leaves counter durability to callers |
+| [GRV-155726](https://itseasypop.github.io/security-research/research/GRV-155726/) | Null result | open | Null result: all nine x86-64 shared assembly entry points converge on Lleave512\_out and restore full caller MXCSR verbatim |
+| [GRV-155684](https://itseasypop.github.io/security-research/research/GRV-155684/) | Null result | open | Null result: sha256/correct.v proves Spec.spec\_sha256 for any non-overlapping input \< 2^61 bytes, not only wots.c's call pattern |
+| [GRV-155256](https://itseasypop.github.io/security-research/research/GRV-155256/) | Null result | open | Null result: the no-scratch fallback also maps a zero globalz to zero silently, and no conforming point reaches it |
+| [GRV-154460](https://itseasypop.github.io/security-research/research/GRV-154460/) | Null result | accepted | Null result: 000002 has no blame identification for a failed batch; fastp\_check\_claims returns only pass or fail, and its per-claim checks run only when a group is inconclusive |
+| [GRV-154381](https://itseasypop.github.io/security-research/research/GRV-154381/) | Null result | accepted | Null result: called directly with balanced depth 0, fxmss\_node returns one WOTS+C leaf at height 255 as the root and asserts on anything deeper; keygen and sign reject depth 0 first, and height 255 is the stateless indicator |
+| [GRV-154225](https://itseasypop.github.io/security-research/research/GRV-154225/) | Null result | accepted | Null result: stateless SHRINCS does not rely on a unique leaf index per message; repeated (tree, leaf) pairs reuse one fixed FORS key, whose few-time risk sigma counts, and every WOTS-TW key signs one fixed value |
+| [GRV-154184](https://itseasypop.github.io/security-research/research/GRV-154184/) | Null result | accepted | Already known (GRV-116839): compute\_sigma's 232-digit context is ample for 10 FORS trees of height 13; the alternating sum cancels about 42 digits and sigma is about 2^-130.2 |
+| [GRV-154157](https://itseasypop.github.io/security-research/research/GRV-154157/) | Null result | accepted | Null result: shrincs\_keygen accepts UXMSS depth 255, depth 256 cannot be encoded, and the depth-255 tree's node indexes stay 0 or 1, so no 64-bit index field overflows |
+| [GRV-154100](https://itseasypop.github.io/security-research/research/GRV-154100/) | Null result | accepted | Null result: neither implementation enforces the keygen-equality import check; libshrincs has no keygen or secret-key API, and the Python reference has no import function |
+| [GRV-153993](https://itseasypop.github.io/security-research/research/GRV-153993/) | Null result | accepted | Null result: the Rust crate fastp has no build.rs; it includes the assembly with global\_asm! and picks a backend at run time by CPUID |
+| [REV-037155](https://itseasypop.github.io/security-research/research/REV-037155/) | Review | pending | Review of “fastp.h allows a peer point to alias its M2 blinding seed, making the scale predictable” |
+| [REV-037129](https://itseasypop.github.io/security-research/research/REV-037129/) | Review | pending | Review of “Chapter 9's nine-saturated words need an AArch64 qualification” |
+| [REV-037121](https://itseasypop.github.io/security-research/research/REV-037121/) | Review | matched | Review of “Failed refutation: the Go and C P-521 ECDSA paths both truncate the digest to 66 bytes, shift right and then reduce mod n, so e is equal at 64, 66 and 72 bytes” |
 | [REV-037081](https://itseasypop.github.io/security-research/research/REV-037081/) | Review | pending | Review of “p521\_jacobi64\_maybe\_var ORs signed62 limbs without M62 bound and negates Jacobi on v\[0\] at or above 2^62” |
 | [REV-037070](https://itseasypop.github.io/security-research/research/REV-037070/) | Review | pending | Review of “Portable divsteps on RV64I calls a branching compiler-rt multiply helper under the documented Clang build” |
-| [REV-037065](https://itseasypop.github.io/security-research/research/REV-037065/) | Review | open | Review of “Portable P-521 C lowers 128-bit products to branching \_\_multi3 on RV64I and HPPA64” |
+| [REV-037065](https://itseasypop.github.io/security-research/research/REV-037065/) | Review | pending | Review of “Portable P-521 C lowers 128-bit products to branching \_\_multi3 on RV64I and HPPA64” |
 | [REV-037058](https://itseasypop.github.io/security-research/research/REV-037058/) | Review | pending | Review of “Backup wallet ec\_tweak turns unliftable 66-byte EC keys into publicly spendable tweak\*G” |
 | [REV-037015](https://itseasypop.github.io/security-research/research/REV-037015/) | Review | pending | Review of “mutants.toml hashes only the -O1 binary for same, so same mutants never reach the sanitizer stage” |
 | [REV-036975](https://itseasypop.github.io/security-research/research/REV-036975/) | Review | pending | Review of “C.md and three other pages cite sign.c's store-bypass call as the model, but it sets SSBD on every x86-64 core” |
@@ -54,7 +105,7 @@ _Last successful sync: 24 Dec 2026, 23:14 UTC · snapshot 24 Dec 2026, 23:05 UTC
 | [REV-036708](https://itseasypop.github.io/security-research/research/REV-036708/) | Review | pending | Review of “Portable C burn() wraps unsigned pointer difference on upward-growing stacks, passing ~2^64 bytes to memset” |
 | [REV-036707](https://itseasypop.github.io/security-research/research/REV-036707/) | Review | pending | Review of “bounds.py labels 240 FAEST pairs as compare.py's search; compare.py searches 222” |
 | [REV-036703](https://itseasypop.github.io/security-research/research/REV-036703/) | Review | pending | Review of “No pinned hex vector for the 20-field channel template or its derived E' key” |
-| [REV-036641](https://itseasypop.github.io/security-research/research/REV-036641/) | Review | open | Review of “modulus.c promises constant time, but RV64I and HPPA64 lower its 128-bit products to branching helpers” |
+| [REV-036641](https://itseasypop.github.io/security-research/research/REV-036641/) | Review | pending | Review of “modulus.c promises constant time, but RV64I and HPPA64 lower its 128-bit products to branching helpers” |
 | [GRV-153101](https://itseasypop.github.io/security-research/research/GRV-153101/) | Null result | accepted | Null result: the catalogue's bytecode test feeds zaddu-5m2s equal and opposite points on every curve and judges them against its Z' = 0 case |
 | [GRV-151853](https://itseasypop.github.io/security-research/research/GRV-151853/) | Null result | accepted | Null result: 000002's P-521 claim check already runs as bytecode with no routine; on Cascade Lake its r is 4.8 (mulx) and 7.3 (portable) |
 | [GRV-151442](https://itseasypop.github.io/security-research/research/GRV-151442/) | Null result | accepted | Null result: yes, sign\_with\_limit builds Hasher::new before check\_tree\_size, unlike keygen\_with\_limit; the cost is one SHA-256 compression of the public seed, and the stateless path needs the hasher anyway |
@@ -75,14 +126,14 @@ _Last successful sync: 24 Dec 2026, 23:14 UTC · snapshot 24 Dec 2026, 23:05 UTC
 | [GRV-140373](https://itseasypop.github.io/security-research/research/GRV-140373/) | Null result | open | Null result: wots\_c.kat tests non-zero grind counters and endpoint digits 0 and 15; all-zero and all-15 digit vectors violate constant sum 240 |
 | [GRV-140372](https://itseasypop.github.io/security-research/research/GRV-140372/) | Null result | open | Null result: proof/audit/check.sh gates 0-4 scan every modified hgrind proof module for Admitted, declared axioms, and Print Assumptions |
 | [GRV-140370](https://itseasypop.github.io/security-research/research/GRV-140370/) | Null result | open | Null result: proof/theorem.v reduces KOTS to six tweakable-hash games over truncated fixed-length Th without a length-extension assumption |
-| [GRV-140170](https://itseasypop.github.io/security-research/research/GRV-140170/) | Null result | open | Null result: proof/spec.v for\_first and VST lemma wots\_c\_grind\_some formally prove smallest-counter tie-breaking |
-| [GRV-140166](https://itseasypop.github.io/security-research/research/GRV-140166/) | Null result | open | Null result: H\_grind in proof/spec.v concatenates zeros 8 into a 116-byte SHA-256 input, matching src/wots.c and the VST/SSProve proofs |
-| [GRV-140163](https://itseasypop.github.io/security-research/research/GRV-140163/) | Null result | open | Null result: proof/games.v KOTS\_vc\_game is a single-commit one-time game and proof/schemes.v wots\_c\_scheme.sign is purely deterministic |
-| [GRV-140161](https://itseasypop.github.io/security-research/research/GRV-140161/) | Null result | open | Null result: all three WOTS+C VST contracts and proof/spec.v fix pk\_seed and sk\_seed at 16 bytes (Bytes 16), not 32 bytes |
-| [GRV-140105](https://itseasypop.github.io/security-research/research/GRV-140105/) | Null result | open | Null result: libshrincs-hgrind WOTS+C uses bool tree\_balanced across C and Rocq, not a uint8 tree\_shape byte |
-| [GRV-140096](https://itseasypop.github.io/security-research/research/GRV-140096/) | Null result | open | Null result: shrincs\_wots\_c\_chain\_iter returns void; VST models fault-free execution and leaves exhaustion sig unspecified |
-| [GRV-140079](https://itseasypop.github.io/security-research/research/GRV-140079/) | Null result | open | Null result: spec.v wots\_c\_pubkey\_from\_sig recovers from any sum-240 counter with no verify-before-return |
-| [GRV-140046](https://itseasypop.github.io/security-research/research/GRV-140046/) | Null result | open | Null result: test/spec/gen\_vectors.py enforces clean shrincs-bip commit 86cfca6 and refuses any other revision |
+| [GRV-140170](https://itseasypop.github.io/security-research/research/GRV-140170/) | Null result | accepted | Null result: proof/spec.v for\_first and VST lemma wots\_c\_grind\_some formally prove smallest-counter tie-breaking |
+| [GRV-140166](https://itseasypop.github.io/security-research/research/GRV-140166/) | Null result | accepted | Null result: H\_grind in proof/spec.v concatenates zeros 8 into a 116-byte SHA-256 input, matching src/wots.c and the VST/SSProve proofs |
+| [GRV-140163](https://itseasypop.github.io/security-research/research/GRV-140163/) | Null result | accepted | Null result: proof/games.v KOTS\_vc\_game is a single-commit one-time game and proof/schemes.v wots\_c\_scheme.sign is purely deterministic |
+| [GRV-140161](https://itseasypop.github.io/security-research/research/GRV-140161/) | Null result | accepted | Null result: all three WOTS+C VST contracts and proof/spec.v fix pk\_seed and sk\_seed at 16 bytes (Bytes 16), not 32 bytes |
+| [GRV-140105](https://itseasypop.github.io/security-research/research/GRV-140105/) | Null result | accepted | Null result: libshrincs-hgrind WOTS+C uses bool tree\_balanced across C and Rocq, not a uint8 tree\_shape byte |
+| [GRV-140096](https://itseasypop.github.io/security-research/research/GRV-140096/) | Null result | accepted | Null result: shrincs\_wots\_c\_chain\_iter returns void; VST models fault-free execution and leaves exhaustion sig unspecified |
+| [GRV-140079](https://itseasypop.github.io/security-research/research/GRV-140079/) | Null result | accepted | Null result: spec.v wots\_c\_pubkey\_from\_sig recovers from any sum-240 counter with no verify-before-return |
+| [GRV-140046](https://itseasypop.github.io/security-research/research/GRV-140046/) | Null result | accepted | Null result: test/spec/gen\_vectors.py enforces clean shrincs-bip commit 86cfca6 and refuses any other revision |
 | [GRV-140031](https://itseasypop.github.io/security-research/research/GRV-140031/) | Null result | open | Null result: shipped SHA-256 CAVS .rsp files contain zero non-multiple-of-8 Len rows; Len 1..7 is unexercised |
 | [GRV-140014](https://itseasypop.github.io/security-research/research/GRV-140014/) | Null result | open | Null result: proof/dune generates Clight via clightgen from C source; no binary translation-validation exists |
 | [GRV-139992](https://itseasypop.github.io/security-research/research/GRV-139992/) | Null result | open | Null result: wots\_c.kat includes 4 rejected-counter output=none cases and zero s.Err or malformed-input rows |

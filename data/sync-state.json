@@ -1,21 +1,19 @@
 {
- "last_attempt_at": "2026-12-24T23:14:39Z",
- "last_success_at": "2026-12-24T23:14:39Z",
+ "last_attempt_at": "2026-12-25T06:37:59Z",
+ "last_success_at": "2026-12-25T06:37:59Z",
  "last_result": "success",
- "snapshot_generated_at": "2026-12-24T23:05:04.668Z",
- "changes_in_last_run": 76,
- "last_change_at": "2026-12-24T23:14:39Z",
- "research_json_sha256": "155300c41aef90457fad4125a8705e5b74d3b0a0e4a2613bfd05e3dbda272760",
+ "snapshot_generated_at": "2026-12-25T06:26:44.551Z",
+ "changes_in_last_run": 98,
+ "last_change_at": "2026-12-25T06:37:59Z",
+ "research_json_sha256": "649fa44893f9af3cf5fe00227a920c8d75841d78619f0c73d6653aca3021a8ce",
  "warnings": [
-  "page /findings/FND-221522/: HTTP Error 404: Not Found",
-  "page /findings/FND-229577/: HTTP Error 404: Not Found",
-  "page /findings/FND-230972/: HTTP Error 404: Not Found",
-  "page /findings/FND-231129/: HTTP Error 404: Not Found",
-  "page /findings/FND-231717/: HTTP Error 404: Not Found",
-  "page /findings/FND-232701/: HTTP Error 404: Not Found",
-  "page /findings/FND-234311/: HTTP Error 404: Not Found",
-  "page /findings/FND-234653/: HTTP Error 404: Not Found",
-  "page /findings/FND-234826/: HTTP Error 404: Not Found",
-  "merged but not on the official profile yet: GRV-139533, GRV-139561, GRV-139596, GRV-139643, GRV-139717, GRV-139719, GRV-139745, GRV-142573, GRV-147464, GRV-147472, GRV-149099, GRV-149140, GRV-149267, GRV-149451, GRV-150133, GRV-150374, GRV-150500, GRV-150674, GRV-150951, GRV-151442, GRV-151853, GRV-153101, REV-036715, REV-036723, REV-036749, REV-036755, REV-036845, REV-036854, REV-036882, REV-036923, REV-036946, REV-036975, REV-037015, REV-037058, REV-037070, REV-037081"
+  "page /node/GRV-140370/: GET https://shrincs.review/node/GRV-140370/ failed after 4 attempts: <HTTPError 504: 'Gateway Time-out'>",
+  "page /node/GRV-140372/: GET https://shrincs.review/node/GRV-140372/ failed after 4 attempts: <HTTPError 504: 'Gateway Time-out'>",
+  "page /node/GRV-140373/: GET https://shrincs.review/node/GRV-140373/ failed after 4 attempts: <HTTPError 504: 'Gateway Time-out'>",
+  "page /node/GRV-142573/: GET https://shrincs.review/node/GRV-142573/ failed after 4 attempts: <HTTPError 504: 'Gateway Time-out'>",
+  "page /node/GRV-147464/: GET https://shrincs.review/node/GRV-147464/ failed after 4 attempts: <HTTPError 504: 'Gateway Time-out'>",
+  "page /node/GRV-147472/: GET https://shrincs.review/node/GRV-147472/ failed after 4 attempts: <HTTPError 504: 'Gateway Time-out'>",
+  "page /node/GRV-147766/: GET https://shrincs.review/node/GRV-147766/ failed after 4 attempts: <HTTPError 504: 'Gateway Time-out'>",
+  "page /node/GRV-148905/: GET https://shrincs.review/node/GRV-148905/ failed after 4 attempts: <HTTPError 504: 'Gateway Time-out'>"
  ]
 }
