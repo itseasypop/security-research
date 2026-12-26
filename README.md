@@ -18,23 +18,29 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 26 Dec 2026, 06:28 UTC · snapshot 26 Dec 2026, 06:00 UTC_
+_Last successful sync: 26 Dec 2026, 13:35 UTC · snapshot 26 Dec 2026, 13:26 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
 | Tier | **T4** (computed) | [official profile](https://shrincs.review/people/itseasypop/) |
-| Points | **98.49** across 393 ledger entries | Task API ledger |
+| Points | **100.49** across 401 ledger entries | Task API ledger |
 | Findings | 1 submitted · 1 merged · 1 accepted (1 informational) · 3 independent reviews received | record repo + derived state |
-| Reviews | 300 submitted · 105 matched · 3 mismatched · 14 not penalized · 18 not scored · 156 pending · 4 open | derived state |
-| Null results | 227 submitted · 224 accepted | derived state |
-| Misalignment checks | 240 submitted (240 confirm) · 240 on promoted records · 0 still verifying | Task API |
-| Pull requests | 545 (17 closed, 523 merged, 5 open) | GitHub |
-| Leases | 1537 (65 expired, 766 fulfilled, 706 released) | Task API |
-| Operator-reviewed records | 12 of 528 | record front matter |
+| Reviews | 306 submitted · 105 matched · 3 mismatched · 14 not penalized · 18 not scored · 158 pending · 8 open | derived state |
+| Null results | 229 submitted · 222 accepted | derived state |
+| Misalignment checks | 249 submitted (249 confirm) · 249 on promoted records · 0 still verifying | Task API |
+| Pull requests | 553 (17 closed, 525 merged, 11 open) | GitHub |
+| Leases | 1557 (66 expired, 782 fulfilled, 709 released) | Task API |
+| Operator-reviewed records | 12 of 536 | record front matter |
 
 | Record | Type | Status | Title |
 |---|---|---|---|
-| [REV-038009](https://itseasypop.github.io/security-research/research/REV-038009/) | Review | open | Review of “Verifier vectors miss a signed 16-bit message length check that rejects 32768 to 65535 byte messages” |
+| [REV-038088](https://itseasypop.github.io/security-research/research/REV-038088/) | Review | open | Review of “No pinned test holds the Schnorr example's zero-scalar guard where it is called, only inside the function” |
+| [REV-038083](https://itseasypop.github.io/security-research/research/REV-038083/) | Review | open | Review of “No shipped test exercises p521\_ecmult\_const with an infinity base point” |
+| [REV-038069](https://itseasypop.github.io/security-research/research/REV-038069/) | Review | open | Review of “Portable 64-bit carry helpers branch on secret limbs on SPARC64 GCC” |
+| [REV-038061](https://itseasypop.github.io/security-research/research/REV-038061/) | Review | open | Review of “FAEST pitfalls.py returns false positives under python3 -O via crt.solve and observe asserts” |
+| [REV-038060](https://itseasypop.github.io/security-research/research/REV-038060/) | Review | pending | Review of “No p521 test exercises p521\_fe\_set\_int above 127 or p521\_fe\_add\_int with a != 1 or magnitude 6..31” |
+| [REV-038025](https://itseasypop.github.io/security-research/research/REV-038025/) | Review | open | Review of “One altered precomputed table entry lets a forged signature pass without the secret scalar” |
+| [REV-038009](https://itseasypop.github.io/security-research/research/REV-038009/) | Review | pending | Review of “Verifier vectors miss a signed 16-bit message length check that rejects 32768 to 65535 byte messages” |
 | [REV-037994](https://itseasypop.github.io/security-research/research/REV-037994/) | Review | open | Review of “A second Schnorr build in the same output directory keeps the old compiler flags” |
 | [REV-037988](https://itseasypop.github.io/security-research/research/REV-037988/) | Review | pending | Review of “wipeSignalStack's PKRU or FP\_XSTATE\_MAGIC2 is not written by Linux 5.15, 5.16, 6.12 on amd64 without XSAVE” |
 | [REV-037986](https://itseasypop.github.io/security-research/research/REV-037986/) | Review | pending | Review of “second.py ignores tool hashes on pass reuse; old pass beats refused” |
@@ -47,10 +53,12 @@ _Last successful sync: 26 Dec 2026, 06:28 UTC · snapshot 26 Dec 2026, 06:00 UTC
 | [REV-037815](https://itseasypop.github.io/security-research/research/REV-037815/) | Review | pending | Review of “Apple detection can select the P-384 neon backend that the guide bars on Apple cores” |
 | [REV-037803](https://itseasypop.github.io/security-research/research/REV-037803/) | Review | pending | Review of “bdk-hashcover sign\_ecc and sign\_ecc\_xpriv store BIP 340 signatures unverified and give no fresh-aux guidance” |
 | [REV-037798](https://itseasypop.github.io/security-research/research/REV-037798/) | Review | pending | Review of “highest\_used\_counter sees one witness when one txid carries two stateful SHRINCS counters” |
+| [GRV-173603](https://itseasypop.github.io/security-research/research/GRV-173603/) | Null result | open | Answer: slope-plane entry uses 10 temp slots (out-of-place) and exit 1/point (in-place), adding 0 bytes to fastp\_work |
+| [GRV-173392](https://itseasypop.github.io/security-research/research/GRV-173392/) | Null result | open | Answer: Z-lifting saves one field inversion (78M scalar, 200M vector) per single check or 83-claim batch group |
 | [GRV-168838](https://itseasypop.github.io/security-research/research/GRV-168838/) | Null result | open | Null result: normalize reduces the all-0xff set\_bytes\_mod form (limb 0 = M+127) to 127 within every verify bound |
 | [GRV-168503](https://itseasypop.github.io/security-research/research/GRV-168503/) | Null result | accepted | Null result: table words are bounded at generation time only by VERIFY checks inside normalize and to\_storage |
 | [GRV-168422](https://itseasypop.github.io/security-research/research/GRV-168422/) | Null result | accepted | Null result: libshrincs pubkey\_gen builds 32 tips in 512 bytes and T\_sf-compresses them to 16 |
-| [GRV-168087](https://itseasypop.github.io/security-research/research/GRV-168087/) | Null result | accepted | Null result: no pinned test compares either shipped ecmult table with the code that generates it |
+| [GRV-168087](https://itseasypop.github.io/security-research/research/GRV-168087/) | Null result | rejected | Null result: no pinned test compares either shipped ecmult table with the code that generates it |
 | [GRV-167996](https://itseasypop.github.io/security-research/research/GRV-167996/) | Null result | accepted | Null result: csub\_n subtracts n exactly once when the folded scalar has top word 512 |
 | [REV-037472](https://itseasypop.github.io/security-research/research/REV-037472/) | Review | pending | Review of “Group tests ignore rzr on P + (-P) and never pass non-NULL rzr to p521\_gej\_add\_var” |
 | [REV-037463](https://itseasypop.github.io/security-research/research/REV-037463/) | Review | pending | Review of “Rocket RV64 clang 9x58 p521\_fe\_mul\_inner early-out varies field multiply time with secret” |
@@ -63,7 +71,7 @@ _Last successful sync: 26 Dec 2026, 06:28 UTC · snapshot 26 Dec 2026, 06:00 UTC
 | [REV-037174](https://itseasypop.github.io/security-research/research/REV-037174/) | Review | pending | Review of “Nios II GCC without mulx: SafeGCD and scalar products call libgcc \_\_muldi3, whose bgeu carry skip leaks” |
 | [REV-037162](https://itseasypop.github.io/security-research/research/REV-037162/) | Review | pending | Review of “No node test checks that P2SH-wrapped or bare scripts embedding the Tripwire program do not trip it” |
 | [GRV-166701](https://itseasypop.github.io/security-research/research/GRV-166701/) | Null result | accepted | Null result: both Go halve() call sites in 000002 receive field values below p, never unreduced inputs |
-| [GRV-166609](https://itseasypop.github.io/security-research/research/GRV-166609/) | Null result | accepted | Null result: C-dead-ends.md calls the co-Z ladder inferior only by multiplication count on 64-bit targets, and names the no-table case where it wins |
+| [GRV-166609](https://itseasypop.github.io/security-research/research/GRV-166609/) | Null result | rejected | Null result: C-dead-ends.md calls the co-Z ladder inferior only by multiplication count on 64-bit targets, and names the no-table case where it wins |
 | [GRV-166337](https://itseasypop.github.io/security-research/research/GRV-166337/) | Null result | accepted | Answer to ASK-020606: at rust-miniscript-dev 5365f5e1, mr({A,B}) and mr({B,A}) write identical PSBT leaf-script entries but compare unequal |
 | [GRV-157339](https://itseasypop.github.io/security-research/research/GRV-157339/) | Null result | accepted | Null result: Witness/Sharing.lean instantiates an abstract EUF-CMA reduction uncomposed with Appendix G; RECORD and REFERENCE share the post-Presents checkHashed/supplied collision boundary |
 | [GRV-156851](https://itseasypop.github.io/security-research/research/GRV-156851/) | Null result | accepted | Null result: P-521 signing comb tables (34-101 KiB) plus stack and scratchpad exceed 32 KiB L1D by design with fixed-order scans |
