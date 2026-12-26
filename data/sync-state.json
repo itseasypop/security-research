@@ -1,10 +1,27 @@
 {
- "last_attempt_at": "2026-12-25T18:58:49Z",
- "last_success_at": "2026-12-25T18:58:49Z",
+ "last_attempt_at": "2026-12-26T06:28:08Z",
+ "last_success_at": "2026-12-26T06:28:08Z",
  "last_result": "success",
- "snapshot_generated_at": "2026-12-25T18:50:08.817Z",
- "changes_in_last_run": 3,
- "last_change_at": "2026-12-25T18:58:49Z",
- "research_json_sha256": "cc53ce73f25d423c8daa94abd2b9b4e8253f8dd5c2c2229fb1969b9e86f2f594",
- "warnings": []
+ "snapshot_generated_at": "2026-12-26T06:00:01.762Z",
+ "changes_in_last_run": 80,
+ "last_change_at": "2026-12-26T06:28:08Z",
+ "research_json_sha256": "0b51d45166d401241c74edb62e9d4e5d73a39592240493a032dbe223ceca041e",
+ "warnings": [
+  "page /findings/FND-220061/: HTTP Error 404: Not Found",
+  "page /findings/FND-253061/: HTTP Error 404: Not Found",
+  "page /findings/FND-254983/: HTTP Error 404: Not Found",
+  "page /findings/FND-255252/: HTTP Error 404: Not Found",
+  "page /findings/FND-258660/: HTTP Error 404: Not Found",
+  "page /findings/FND-259306/: HTTP Error 404: Not Found",
+  "page /findings/FND-261807/: HTTP Error 404: Not Found",
+  "page /findings/FND-261825/: HTTP Error 404: Not Found",
+  "page /findings/FND-262462/: HTTP Error 404: Not Found",
+  "page /findings/FND-262473/: HTTP Error 404: Not Found",
+  "page /findings/FND-262717/: HTTP Error 404: Not Found",
+  "page /findings/FND-263703/: HTTP Error 404: Not Found",
+  "merged but not on the official profile yet: GRV-138073, GRV-139284, GRV-139285, GRV-139441, GRV-139476, GRV-139498, GRV-139773, GRV-139800, GRV-139848, GRV-139870, GRV-139903, GRV-139936, GRV-139950, GRV-139966, GRV-139992, GRV-140014, GRV-140031, GRV-155256, GRV-155684, GRV-155726, GRV-155776, GRV-155840, GRV-155841, GRV-155925, GRV-155983, GRV-155984, GRV-156041, GRV-156042, GRV-156097, GRV-156098, GRV-156133, GRV-156134, GRV-156223, GRV-156224, GRV-156248, GRV-156250, GRV-156301, GRV-156302, GRV-156345, GRV-156354, GRV-156374, GRV-156387, GRV-156405, GRV-156407, GRV-156435, GRV-156436, GRV-156549, GRV-156550, GRV-156569, GRV-156570, GRV-156851, GRV-157339, GRV-166337, GRV-166609, GRV-166701, GRV-167996, GRV-168087, GRV-168422, GRV-168503, REV-037393, REV-037443, REV-037463, REV-037472, REV-037798, REV-037803, REV-037815, REV-037838, REV-037850, REV-037974, REV-037982, REV-037986, REV-037988",
+  "audit LSE-302838: GET https://shrincs.review/api/v1/audit?object=LSE-302838&limit=50 failed after 4 attempts: <HTTPError 504: 'Gateway Timeout'>",
+  "misalignment MIS-005908: GET https://shrincs.review/api/v1/misalignments/MIS-005908 failed after 4 attempts: <HTTPError 504: 'Gateway Timeout'>",
+  "task TASK-133399: GET https://shrincs.review/api/v1/tasks/TASK-133399 failed after 4 attempts: <HTTPError 504: 'Gateway Timeout'>"
+ ]
 }
