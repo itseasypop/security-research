@@ -1225,3 +1225,53 @@
 {"at": "2026-12-26T22:12:11Z", "change": "misalignment-check-added", "id": "MIS-006378", "outcome": "confirm", "mis_state": "promoted"}
 {"at": "2026-12-26T22:12:11Z", "change": "standing-centipoints-changed", "from": 10049, "to": 10824}
 {"at": "2026-12-26T22:12:11Z", "change": "leases-added", "count": 22}
+{"at": "2026-12-27T06:10:48Z", "change": "status-changed", "id": "GRV-168838", "from": "unknown", "to": "accepted"}
+{"at": "2026-12-27T06:10:48Z", "change": "status-changed", "id": "GRV-173603", "from": "open", "to": "unknown"}
+{"at": "2026-12-27T06:10:48Z", "change": "status-changed", "id": "GRV-174744", "from": "unknown", "to": "accepted"}
+{"at": "2026-12-27T06:10:48Z", "change": "status-changed", "id": "GRV-175123", "from": "open", "to": "accepted"}
+{"at": "2026-12-27T06:10:48Z", "change": "status-changed", "id": "GRV-176353", "from": "open", "to": "unknown"}
+{"at": "2026-12-27T06:10:48Z", "change": "status-changed", "id": "GRV-176461", "from": "unknown", "to": "accepted"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-179528", "type": "null-result", "status": "open"}
+{"at": "2026-12-27T06:10:48Z", "change": "status-changed", "id": "REV-038061", "from": "open", "to": "pending"}
+{"at": "2026-12-27T06:10:48Z", "change": "status-changed", "id": "REV-038069", "from": "open", "to": "pending"}
+{"at": "2026-12-27T06:10:48Z", "change": "status-changed", "id": "REV-038083", "from": "open", "to": "pending"}
+{"at": "2026-12-27T06:10:48Z", "change": "status-changed", "id": "REV-038088", "from": "open", "to": "pending"}
+{"at": "2026-12-27T06:10:48Z", "change": "status-changed", "id": "REV-038098", "from": "open", "to": "pending"}
+{"at": "2026-12-27T06:10:48Z", "change": "status-changed", "id": "REV-038207", "from": "open", "to": "pending"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-180059", "type": "null-result", "status": "open"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-181313", "type": "null-result", "status": "open"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-181670", "type": "null-result", "status": "open"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-181752", "type": "null-result", "status": "unknown"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-181784", "type": "null-result", "status": "open"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-181828", "type": "null-result", "status": "open"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182043", "type": "null-result", "status": "unknown"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182071", "type": "null-result", "status": "unknown"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182127", "type": "null-result", "status": "open"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182182", "type": "null-result", "status": "unknown"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182199", "type": "null-result", "status": "unknown"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182222", "type": "null-result", "status": "unknown"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182238", "type": "null-result", "status": "unknown"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182271", "type": "null-result", "status": "unknown"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182311", "type": "null-result", "status": "unknown"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182338", "type": "null-result", "status": "unknown"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182346", "type": "null-result", "status": "unknown"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182374", "type": "null-result", "status": "unknown"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182390", "type": "null-result", "status": "open"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182437", "type": "null-result", "status": "unknown"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182457", "type": "null-result", "status": "unknown"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182467", "type": "null-result", "status": "unknown"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182485", "type": "null-result", "status": "unknown"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182499", "type": "null-result", "status": "unknown"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182547", "type": "null-result", "status": "unknown"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182570", "type": "null-result", "status": "unknown"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182580", "type": "null-result", "status": "unknown"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182604", "type": "null-result", "status": "open"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182631", "type": "null-result", "status": "open"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182680", "type": "null-result", "status": "open"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182715", "type": "null-result", "status": "open"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182747", "type": "null-result", "status": "open"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-added", "id": "GRV-182802", "type": "null-result", "status": "open"}
+{"at": "2026-12-27T06:10:48Z", "change": "record-missing", "id": "REV-038201"}
+{"at": "2026-12-27T06:10:48Z", "change": "misalignment-check-added", "id": "MIS-006480", "outcome": "confirm", "mis_state": "promoted"}
+{"at": "2026-12-27T06:10:48Z", "change": "standing-centipoints-changed", "from": 10824, "to": 10849}
+{"at": "2026-12-27T06:10:48Z", "change": "leases-added", "count": 63}

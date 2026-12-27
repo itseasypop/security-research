@@ -18,32 +18,64 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 26 Dec 2026, 22:12 UTC · snapshot 26 Dec 2026, 22:00 UTC_
+_Last successful sync: 27 Dec 2026, 06:10 UTC · snapshot 27 Dec 2026, 05:57 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
 | Tier | **T4** (computed) | [official profile](https://shrincs.review/people/itseasypop/) |
-| Points | **108.24** across 412 ledger entries | Task API ledger |
+| Points | **108.49** across 413 ledger entries | Task API ledger |
 | Findings | 1 submitted · 1 merged · 1 accepted (1 informational) · 3 independent reviews received | record repo + derived state |
-| Reviews | 312 submitted · 105 matched · 3 mismatched · 14 not penalized · 18 not scored · 164 pending · 8 open | derived state |
-| Null results | 234 submitted · 224 accepted | derived state |
-| Misalignment checks | 251 submitted (251 confirm) · 251 on promoted records · 0 still verifying | Task API |
-| Pull requests | 564 (17 closed, 536 merged, 11 open) | GitHub |
-| Leases | 1579 (68 expired, 801 fulfilled, 710 released) | Task API |
-| Operator-reviewed records | 12 of 547 | record front matter |
+| Reviews | 311 submitted · 105 matched · 3 mismatched · 14 not penalized · 18 not scored · 170 pending · 1 open | derived state |
+| Null results | 268 submitted · 228 accepted | derived state |
+| Misalignment checks | 252 submitted (252 confirm) · 252 on promoted records · 0 still verifying | Task API |
+| Pull requests | 598 (18 closed, 565 merged, 15 open) | GitHub |
+| Leases | 1642 (1 active, 71 expired, 835 fulfilled, 735 released) | Task API |
+| Operator-reviewed records | 12 of 580 | record front matter |
 
 | Record | Type | Status | Title |
 |---|---|---|---|
-| [REV-038207](https://itseasypop.github.io/security-research/research/REV-038207/) | Review | open | Review of “The glossary has no entry for "operands scaled by 8", unlike its other chapter-9 terms” |
-| [REV-038201](https://itseasypop.github.io/security-research/research/REV-038201/) | Review | open | Review of “Silent Payments tests check only round-trip self-consistency, leaving sp/\* SHAKE256 tags unpinned” |
+| [GRV-182802](https://itseasypop.github.io/security-research/research/GRV-182802/) | Null result | open | For feature\_p2mr.py cases whose mempool error is bad-witness-nonstandard, the mempool never runs the script and only generateblock checks the script error; p2mr\_tests checks the standard-flag result for them |
+| [GRV-182747](https://itseasypop.github.io/security-research/research/GRV-182747/) | Null result | open | A Qt CSV export filtered by the full P2MR address gives one row, that output's bech32m address with the bare txid; filtered by txid it gives both recipient rows with the same ID |
+| [GRV-182715](https://itseasypop.github.io/security-research/research/GRV-182715/) | Null result | open | shrincs::Verify rejects a 100,000-byte signature on both paths with one length comparison, after a fixed amount of work that does not depend on the signature's length |
+| [GRV-182680](https://itseasypop.github.io/security-research/research/GRV-182680/) | Null result | open | The asset row 'c2/add2: invalid second signature of the right length' passes the SHRINCS size check, since SignatureSize(0xfe) is 548, and fails in verification with 'Invalid SHRINCS signature' |
+| [GRV-182631](https://itseasypop.github.io/security-research/research/GRV-182631/) | Null result | open | In a 0xc2 leaf OP\_3DUP on a 1,000-item stack briefly holds 1,003 items, all sharing their bytes, before SCRIPT\_ERR\_STACK\_SIZE; no opcode can go past 1,003 |
+| [GRV-182604](https://itseasypop.github.io/security-research/research/GRV-182604/) | Null result | open | No P2MR test shortens or lengthens the P-521 part of a hybrid key, but the node classifies keys by type byte and total size only, so such a key takes the same path as the existing short and long keys |
+| [GRV-182580](https://itseasypop.github.io/security-research/research/GRV-182580/) | Null result | unknown | In the asset row 'one key checked 4 times exhausts the budget' the third P-521 check fails: 421 - 201 - 201 leaves 19, the third charge goes negative before its verification, and the fourth check never runs |
+| [GRV-182570](https://itseasypop.github.io/security-research/research/GRV-182570/) | Null result | unknown | The send RPC refuses a preselected P2MR coin during funding as 'Not solvable pre-selected input'; only with a caller-given input weight does it proceed and return an incomplete PSBT |
+| [GRV-182547](https://itseasypop.github.io/security-research/research/GRV-182547/) | Null result | unknown | SharedStackItem::operator== returns true on shared data for items of any size, 520 bytes or fewer included; the memo plays no part in equality |
+| [GRV-182499](https://itseasypop.github.io/security-research/research/GRV-182499/) | Null result | unknown | No test spends a P2MR 0xc2 leaf with an annex: P2MR annex cases use only the 0xc0 and 0xc4 leaves, and the 0xc2 annex cases are P-521 Taproot spends |
+| [GRV-182485](https://itseasypop.github.io/security-research/research/GRV-182485/) | Null result | unknown | IsWitnessStandard passes a one-element P2MR witness through its key-path branch with no size rules, and the script check then rejects it before or after Hashstone activation |
+| [GRV-182467](https://itseasypop.github.io/security-research/research/GRV-182467/) | Null result | unknown | ValidateInputsStandardness returns a valid state for a coinbase before CheckSigopsBIP54 and its Assert; IsStandardTx has no coinbase branch but the mempool rejects coinbases before calling it |
+| [GRV-182457](https://itseasypop.github.io/security-research/research/GRV-182457/) | Null result | unknown | When a transaction both exceeds the BIP54 legacy-sigop limit and spends a NONSTANDARD prevout, ValidateInputsStandardness reports the BIP54 failure, because CheckSigopsBIP54 runs before the per-input loop |
+| [GRV-182437](https://itseasypop.github.io/security-research/research/GRV-182437/) | Null result | unknown | pq\_script\_assets.json has no row with an even control byte for leaf version 0xc4; its only cleared-bit row uses 0xc0, so the order of the bit check and the unknown-version success is unpinned there |
+| [GRV-182390](https://itseasypop.github.io/security-research/research/GRV-182390/) | Null result | open | A caching checker built with a null transaction works for direct P-521 and SHRINCS Verify calls; the transaction is first needed in CheckP521Signature and CheckShrincsSignature, which pass \*txTo to SignatureHashSchnorr |
+| [GRV-182374](https://itseasypop.github.io/security-research/research/GRV-182374/) | Null result | unknown | No non-test caller writes the signature cache except the four CachingTransactionSignatureChecker overrides; two unit tests call Set on an invalid signature on purpose, and Set itself checks nothing |
+| [GRV-182346](https://itseasypop.github.io/security-research/research/GRV-182346/) | Null result | unknown | The package limits sit 39 transactions and 0 weight units inside the default cluster limits: 64 - 25 = 39, and 101,000 vB x 4 = 404,000 WU = MAX\_PACKAGE\_WEIGHT |
+| [GRV-182338](https://itseasypop.github.io/security-research/research/GRV-182338/) | Null result | unknown | Yes: a version 2 child with a 5,778-byte stateless SHRINCS item can spend a zero-fee version 2 parent's ephemeral dust P2MR output, because the 1,000-vbyte TRUC child cap applies only to version 3 |
+| [GRV-182311](https://itseasypop.github.io/security-research/research/GRV-182311/) | Null result | unknown | -signetblocktime does not touch the signet challenge: ReadSigNetArgs takes the challenge only from -signetchallenge, and SigNetParams sets the challenge, the message start and the spacing separately |
+| [GRV-182271](https://itseasypop.github.io/security-research/research/GRV-182271/) | Null result | unknown | EstimateFeeRate is max(floor(1000 x old fee / vsize) + 1 + max(node increment, 5,000), wallet minimum) sat/kvB; at the default node increment the wallet's 5,000 is added and the minimum is only compared |
+| [GRV-182238](https://itseasypop.github.io/security-research/research/GRV-182238/) | Null result | unknown | No: every witness v2 output in pq\_script\_assets.json is a 32-byte program, so no row checks that a 20 or 33-byte v2 program stays upgradable |
+| [GRV-182222](https://itseasypop.github.io/security-research/research/GRV-182222/) | Null result | unknown | A bitcoin.conf line -signetblocktime=150 is a parse error that stops startup; the leading dash is refused before the option name is looked up |
+| [GRV-182199](https://itseasypop.github.io/security-research/research/GRV-182199/) | Null result | unknown | Raising block\_reserved\_weight from 8,000 to 12,000 raises m\_last\_block\_weight by exactly 4,000 and leaves the logged block weight unchanged |
+| [GRV-182182](https://itseasypop.github.io/security-research/research/GRV-182182/) | Null result | unknown | Yes: a mined P2MR 0xc2 SHRINCS spend with an annex is valid when signed over it, and a changed annex byte fails the signature |
+| [GRV-182127](https://itseasypop.github.io/security-research/research/GRV-182127/) | Null result | open | Yes: a package child spending an unconfirmed P2MR parent through 0xc2 with a 5,779-byte item gets bad-witness-nonstandard |
+| [GRV-182071](https://itseasypop.github.io/security-research/research/GRV-182071/) | Null result | unknown | Yes: a P2MR spend runs its 0xc2 leaf as TAPSCRIPT\_C2 with P2MR and TAPSCRIPT\_C2 set and TAPROOT clear |
+| [GRV-182043](https://itseasypop.github.io/security-research/research/GRV-182043/) | Null result | unknown | 40 more script verify flags fit; bit 63 is kept as the spare bit and can never hold a named flag |
+| [GRV-181828](https://itseasypop.github.io/security-research/research/GRV-181828/) | Null result | open | No: pq\_script\_assets.json has only rows 21-23 as signature-opcode underflows; no zero-item case, no one-item OP\_CHECKSIGADD |
+| [GRV-181784](https://itseasypop.github.io/security-research/research/GRV-181784/) | Null result | open | Yes: the pubkey\_from\_sig VST proof bounds every signature read, 2 + 16i + 16 \<= 514 for each of the 32 chains |
+| [GRV-181752](https://itseasypop.github.io/security-research/research/GRV-181752/) | Null result | unknown | The KAT rows check proof/spec.v against the Python reference only; libshrincs extracts no code from Rocq |
+| [GRV-181670](https://itseasypop.github.io/security-research/research/GRV-181670/) | Null result | open | Grinding keeps no per-message state: each H\_grind call rebuilds its 112-byte preimage and rereads the digest |
+| [GRV-181313](https://itseasypop.github.io/security-research/research/GRV-181313/) | Null result | open | Full-scheme FXMSS theorem uses concrete games, not the uncharged \_rom leaf targets |
+| [GRV-180059](https://itseasypop.github.io/security-research/research/GRV-180059/) | Null result | open | Null result: grinding\_message states no injectivity hypothesis; tree height, index and address type stay in the tweak |
+| [REV-038207](https://itseasypop.github.io/security-research/research/REV-038207/) | Review | pending | Review of “The glossary has no entry for "operands scaled by 8", unlike its other chapter-9 terms” |
 | [REV-038131](https://itseasypop.github.io/security-research/research/REV-038131/) | Review | pending | Review of “Node wallet keeps evicted ECC witness canonical after same-txid PQC backup spend enters mempool” |
 | [REV-038127](https://itseasypop.github.io/security-research/research/REV-038127/) | Review | open | Review of “Message PRF allocation failure skips key scrubbing and has no fallible variant” |
 | [REV-038115](https://itseasypop.github.io/security-research/research/REV-038115/) | Review | pending | Review of “pqc\_shrincs\_pubkey omits the 48-byte SHRINCS key length check its siblings make” |
-| [REV-038098](https://itseasypop.github.io/security-research/research/REV-038098/) | Review | open | Review of “few\_time\_options() drops valid smaller and faster-verifying sets” |
-| [REV-038088](https://itseasypop.github.io/security-research/research/REV-038088/) | Review | open | Review of “No pinned test holds the Schnorr example's zero-scalar guard where it is called, only inside the function” |
-| [REV-038083](https://itseasypop.github.io/security-research/research/REV-038083/) | Review | open | Review of “No shipped test exercises p521\_ecmult\_const with an infinity base point” |
-| [REV-038069](https://itseasypop.github.io/security-research/research/REV-038069/) | Review | open | Review of “Portable 64-bit carry helpers branch on secret limbs on SPARC64 GCC” |
-| [REV-038061](https://itseasypop.github.io/security-research/research/REV-038061/) | Review | open | Review of “FAEST pitfalls.py returns false positives under python3 -O via crt.solve and observe asserts” |
+| [REV-038098](https://itseasypop.github.io/security-research/research/REV-038098/) | Review | pending | Review of “few\_time\_options() drops valid smaller and faster-verifying sets” |
+| [REV-038088](https://itseasypop.github.io/security-research/research/REV-038088/) | Review | pending | Review of “No pinned test holds the Schnorr example's zero-scalar guard where it is called, only inside the function” |
+| [REV-038083](https://itseasypop.github.io/security-research/research/REV-038083/) | Review | pending | Review of “No shipped test exercises p521\_ecmult\_const with an infinity base point” |
+| [REV-038069](https://itseasypop.github.io/security-research/research/REV-038069/) | Review | pending | Review of “Portable 64-bit carry helpers branch on secret limbs on SPARC64 GCC” |
+| [REV-038061](https://itseasypop.github.io/security-research/research/REV-038061/) | Review | pending | Review of “FAEST pitfalls.py returns false positives under python3 -O via crt.solve and observe asserts” |
 | [REV-038060](https://itseasypop.github.io/security-research/research/REV-038060/) | Review | pending | Review of “No p521 test exercises p521\_fe\_set\_int above 127 or p521\_fe\_add\_int with a != 1 or magnitude 6..31” |
 | [REV-038025](https://itseasypop.github.io/security-research/research/REV-038025/) | Review | pending | Review of “One altered precomputed table entry lets a forged signature pass without the secret scalar” |
 | [REV-038009](https://itseasypop.github.io/security-research/research/REV-038009/) | Review | pending | Review of “Verifier vectors miss a signed 16-bit message length check that rejects 32768 to 65535 byte messages” |
@@ -59,14 +91,15 @@ _Last successful sync: 26 Dec 2026, 22:12 UTC · snapshot 26 Dec 2026, 22:00 UTC
 | [REV-037815](https://itseasypop.github.io/security-research/research/REV-037815/) | Review | pending | Review of “Apple detection can select the P-384 neon backend that the guide bars on Apple cores” |
 | [REV-037803](https://itseasypop.github.io/security-research/research/REV-037803/) | Review | pending | Review of “bdk-hashcover sign\_ecc and sign\_ecc\_xpriv store BIP 340 signatures unverified and give no fresh-aux guidance” |
 | [REV-037798](https://itseasypop.github.io/security-research/research/REV-037798/) | Review | pending | Review of “highest\_used\_counter sees one witness when one txid carries two stateful SHRINCS counters” |
-| [GRV-176461](https://itseasypop.github.io/security-research/research/GRV-176461/) | Null result | unknown | sigcache.h:76 stores nInIn unchecked; P-521/SHRINCS assert at L1620, locktime/sequence index unchecked (upstream Core) |
-| [GRV-176353](https://itseasypop.github.io/security-research/research/GRV-176353/) | Null result | open | 200-check 1-byte key row is CheckShrincs-only (229c3c2b); b469e9c9 removes it and charges 50 on 33-byte unknown keys |
+| [GRV-179528](https://itseasypop.github.io/security-research/research/GRV-179528/) | Null result | open | Null result: hash type 0 makes sign\_ecc return only the P-521 signature |
+| [GRV-176461](https://itseasypop.github.io/security-research/research/GRV-176461/) | Null result | accepted | sigcache.h:76 stores nInIn unchecked; P-521/SHRINCS assert at L1620, locktime/sequence index unchecked (upstream Core) |
+| [GRV-176353](https://itseasypop.github.io/security-research/research/GRV-176353/) | Null result | unknown | 200-check 1-byte key row is CheckShrincs-only (229c3c2b); b469e9c9 removes it and charges 50 on 33-byte unknown keys |
 | [GRV-176352](https://itseasypop.github.io/security-research/research/GRV-176352/) | Null result | accepted | AddressDescriptor::ScriptSize returns 34 for P2MR WitnessUnknown, matching RawDescriptor::ScriptSize |
-| [GRV-175123](https://itseasypop.github.io/security-research/research/GRV-175123/) | Null result | open | Divstep inversion is unfenced on Granite Rapids, and IFMA uses period-three rather than 10-instruction half-delta |
-| [GRV-174744](https://itseasypop.github.io/security-research/research/GRV-174744/) | Null result | unknown | Null result: tangent entry/exit is 0.05-0.20% on P-384 and 0.04-0.15% on P-521 across w = 4..7 |
-| [GRV-173603](https://itseasypop.github.io/security-research/research/GRV-173603/) | Null result | open | Answer: slope-plane entry uses 10 temp slots (out-of-place) and exit 1/point (in-place), adding 0 bytes to fastp\_work |
+| [GRV-175123](https://itseasypop.github.io/security-research/research/GRV-175123/) | Null result | accepted | Divstep inversion is unfenced on Granite Rapids, and IFMA uses period-three rather than 10-instruction half-delta |
+| [GRV-174744](https://itseasypop.github.io/security-research/research/GRV-174744/) | Null result | accepted | Null result: tangent entry/exit is 0.05-0.20% on P-384 and 0.04-0.15% on P-521 across w = 4..7 |
+| [GRV-173603](https://itseasypop.github.io/security-research/research/GRV-173603/) | Null result | unknown | Answer: slope-plane entry uses 10 temp slots (out-of-place) and exit 1/point (in-place), adding 0 bytes to fastp\_work |
 | [GRV-173392](https://itseasypop.github.io/security-research/research/GRV-173392/) | Null result | accepted | Answer: Z-lifting saves one field inversion (78M scalar, 200M vector) per single check or 83-claim batch group |
-| [GRV-168838](https://itseasypop.github.io/security-research/research/GRV-168838/) | Null result | unknown | Null result: normalize reduces the all-0xff set\_bytes\_mod form (limb 0 = M+127) to 127 within every verify bound |
+| [GRV-168838](https://itseasypop.github.io/security-research/research/GRV-168838/) | Null result | accepted | Null result: normalize reduces the all-0xff set\_bytes\_mod form (limb 0 = M+127) to 127 within every verify bound |
 | [GRV-168503](https://itseasypop.github.io/security-research/research/GRV-168503/) | Null result | accepted | Null result: table words are bounded at generation time only by VERIFY checks inside normalize and to\_storage |
 | [GRV-168422](https://itseasypop.github.io/security-research/research/GRV-168422/) | Null result | accepted | Null result: libshrincs pubkey\_gen builds 32 tips in 512 bytes and T\_sf-compresses them to 16 |
 | [GRV-168087](https://itseasypop.github.io/security-research/research/GRV-168087/) | Null result | rejected | Null result: no pinned test compares either shipped ecmult table with the code that generates it |
