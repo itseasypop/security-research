@@ -1562,3 +1562,8 @@
 {"at": "2026-12-28T07:05:11Z", "change": "standing-tier-changed", "from": "T4", "to": "T5"}
 {"at": "2026-12-28T07:05:11Z", "change": "standing-centipoints-changed", "from": 16652, "to": 17202}
 {"at": "2026-12-28T07:05:11Z", "change": "leases-added", "count": 4}
+{"at": "2026-12-28T22:51:11Z", "change": "status-changed", "id": "GRV-182485", "from": "accepted", "to": "rejected"}
+{"at": "2026-12-28T22:51:11Z", "change": "record-added", "id": "GRV-197238", "type": "null-result", "status": "accepted"}
+{"at": "2026-12-28T22:51:11Z", "change": "record-added", "id": "GRV-197239", "type": "null-result", "status": "open"}
+{"at": "2026-12-28T22:51:11Z", "change": "standing-centipoints-changed", "from": 17202, "to": 17409}
+{"at": "2026-12-28T22:51:11Z", "change": "leases-added", "count": 3}

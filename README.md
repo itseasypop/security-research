@@ -18,23 +18,25 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 28 Dec 2026, 07:05 UTC · snapshot 28 Dec 2026, 06:31 UTC_
+_Last successful sync: 28 Dec 2026, 22:51 UTC · snapshot 28 Dec 2026, 22:42 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
 | Tier | **T5** (computed) | [official profile](https://shrincs.review/people/itseasypop/) |
-| Points | **172.02** across 523 ledger entries | Task API ledger |
+| Points | **174.09** across 525 ledger entries | Task API ledger |
 | Findings | 1 submitted · 1 merged · 1 accepted (1 informational) · 3 independent reviews received | record repo + derived state |
 | Reviews | 312 submitted · 212 matched · 6 mismatched · 17 not penalized · 15 not scored · 62 pending | derived state |
-| Null results | 272 submitted · 268 accepted | derived state |
+| Null results | 274 submitted · 268 accepted | derived state |
 | Misalignment checks | 253 submitted (253 confirm) · 253 on promoted records · 0 still verifying | Task API |
-| Pull requests | 603 (18 closed, 585 merged) | GitHub |
-| Leases | 1650 (73 expired, 842 fulfilled, 735 released) | Task API |
-| Operator-reviewed records | 12 of 585 | record front matter |
+| Pull requests | 605 (18 closed, 586 merged, 1 open) | GitHub |
+| Leases | 1653 (73 expired, 844 fulfilled, 736 released) | Task API |
+| Operator-reviewed records | 12 of 587 | record front matter |
 
 | Record | Type | Status | Title |
 |---|---|---|---|
 | [REV-039219](https://itseasypop.github.io/security-research/research/REV-039219/) | Review | matched | Review of “No rust-miniscript-dev test exercises Descriptor::satisfy, get\_satisfaction, or get\_satisfaction\_mall on mr()” |
+| [GRV-197239](https://itseasypop.github.io/security-research/research/GRV-197239/) | Null result | open | Already known, now run: with sk\_seed at signature + 2, shrincs\_wots\_c\_sign overwrites sk\_seed with chain 0, so chains 1 to 31 are keyed by a value printed in the signature |
+| [GRV-197238](https://itseasypop.github.io/security-research/research/GRV-197238/) | Null result | accepted | Already known (FND-008475): with bool kept, (tree\_balanced ? 1u : 0u) still compiles to the unmasked shift at -O1 to -O3; run on the whole library, with one limit of the uint8\_t fix |
 | [GRV-184236](https://itseasypop.github.io/security-research/research/GRV-184236/) | Null result | accepted | Null result: no shrincs-bip reference test calls wots\_tw\_chain\_iter directly or exercises inverted, negative, or stop \>= 16 ranges |
 | [GRV-184213](https://itseasypop.github.io/security-research/research/GRV-184213/) | Null result | accepted | Null result: body\_shrincs\_wots\_c\_pubkey\_from\_sig proves C-to-spec refinement for all UInt64 node\_index; recovery equality with pubkey\_gen is proved separately in wots\_c\_verify\_sign |
 | [GRV-183532](https://itseasypop.github.io/security-research/research/GRV-183532/) | Null result | accepted | ParseScript reads the 98-byte ECC example's leaf as the same 101 bytes in all three spellings, and FormatScript prints it as 0x4c62 0x\<pubkey\> CHECKSIG |
@@ -49,7 +51,7 @@ _Last successful sync: 28 Dec 2026, 07:05 UTC · snapshot 28 Dec 2026, 06:31 UTC
 | [GRV-182570](https://itseasypop.github.io/security-research/research/GRV-182570/) | Null result | accepted | The send RPC refuses a preselected P2MR coin during funding as 'Not solvable pre-selected input'; only with a caller-given input weight does it proceed and return an incomplete PSBT |
 | [GRV-182547](https://itseasypop.github.io/security-research/research/GRV-182547/) | Null result | accepted | SharedStackItem::operator== returns true on shared data for items of any size, 520 bytes or fewer included; the memo plays no part in equality |
 | [GRV-182499](https://itseasypop.github.io/security-research/research/GRV-182499/) | Null result | accepted | No test spends a P2MR 0xc2 leaf with an annex: P2MR annex cases use only the 0xc0 and 0xc4 leaves, and the 0xc2 annex cases are P-521 Taproot spends |
-| [GRV-182485](https://itseasypop.github.io/security-research/research/GRV-182485/) | Null result | accepted | IsWitnessStandard passes a one-element P2MR witness through its key-path branch with no size rules, and the script check then rejects it before or after Hashstone activation |
+| [GRV-182485](https://itseasypop.github.io/security-research/research/GRV-182485/) | Null result | rejected | IsWitnessStandard passes a one-element P2MR witness through its key-path branch with no size rules, and the script check then rejects it before or after Hashstone activation |
 | [GRV-182467](https://itseasypop.github.io/security-research/research/GRV-182467/) | Null result | accepted | ValidateInputsStandardness returns a valid state for a coinbase before CheckSigopsBIP54 and its Assert; IsStandardTx has no coinbase branch but the mempool rejects coinbases before calling it |
 | [GRV-182457](https://itseasypop.github.io/security-research/research/GRV-182457/) | Null result | accepted | When a transaction both exceeds the BIP54 legacy-sigop limit and spends a NONSTANDARD prevout, ValidateInputsStandardness reports the BIP54 failure, because CheckSigopsBIP54 runs before the per-input loop |
 | [GRV-182437](https://itseasypop.github.io/security-research/research/GRV-182437/) | Null result | accepted | pq\_script\_assets.json has no row with an even control byte for leaf version 0xc4; its only cleared-bit row uses 0xc0, so the order of the bit check and the unknown-version success is unpinned there |
