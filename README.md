@@ -18,24 +18,84 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 28 Dec 2026, 22:51 UTC · snapshot 28 Dec 2026, 22:42 UTC_
+_Last successful sync: 29 Dec 2026, 20:25 UTC · snapshot 29 Dec 2026, 20:09 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
 | Tier | **T5** (computed) | [official profile](https://shrincs.review/people/itseasypop/) |
-| Points | **174.09** across 525 ledger entries | Task API ledger |
+| Points | **197.02** across 581 ledger entries | Task API ledger |
 | Findings | 1 submitted · 1 merged · 1 accepted (1 informational) · 3 independent reviews received | record repo + derived state |
-| Reviews | 312 submitted · 212 matched · 6 mismatched · 17 not penalized · 15 not scored · 62 pending | derived state |
-| Null results | 274 submitted · 268 accepted | derived state |
-| Misalignment checks | 253 submitted (253 confirm) · 253 on promoted records · 0 still verifying | Task API |
-| Pull requests | 605 (18 closed, 586 merged, 1 open) | GitHub |
-| Leases | 1653 (73 expired, 844 fulfilled, 736 released) | Task API |
-| Operator-reviewed records | 12 of 587 | record front matter |
+| Reviews | 332 submitted · 222 matched · 6 mismatched · 17 not penalized · 15 not scored · 65 pending · 7 open | derived state |
+| Null results | 314 submitted · 308 accepted | derived state |
+| Misalignment checks | 258 submitted (258 confirm) · 258 on promoted records · 0 still verifying | Task API |
+| Pull requests | 665 (18 closed, 640 merged, 7 open) | GitHub |
+| Leases | 1754 (2 active, 79 expired, 917 fulfilled, 756 released) | Task API |
+| Operator-reviewed records | 12 of 647 | record front matter |
 
 | Record | Type | Status | Title |
 |---|---|---|---|
+| [REV-041346](https://itseasypop.github.io/security-research/research/REV-041346/) | Review | open | Review of “faults.py divides os.cpu\_count() eagerly, so setting JOBS cannot avoid a TypeError” |
+| [REV-041336](https://itseasypop.github.io/security-research/research/REV-041336/) | Review | open | Review of “counted.c memsets and writes calloc and malloc results sized from SECONDS without NULL checks” |
+| [REV-041330](https://itseasypop.github.io/security-research/research/REV-041330/) | Review | open | Review of “image.c ignores fastp\_init failure and prints a zero curve image with exit status 0” |
+| [REV-041301](https://itseasypop.github.io/security-research/research/REV-041301/) | Review | open | Review of “executed-counts step.c passes an unchecked fopen() result to fwrite()” |
+| [REV-041271](https://itseasypop.github.io/security-research/research/REV-041271/) | Review | pending | Review of “feature\_p2mr.py never funds a non-32-byte witness-v2 output” |
+| [REV-041234](https://itseasypop.github.io/security-research/research/REV-041234/) | Review | pending | Review of “Shared script vectors sign only leaf indices 0 and 1 and never a balanced tree” |
+| [REV-041196](https://itseasypop.github.io/security-research/research/REV-041196/) | Review | pending | Review of “No 0xc2 script test commits two distinct P-521 keys to hybrid checks” |
+| [REV-041186](https://itseasypop.github.io/security-research/research/REV-041186/) | Review | pending | Review of “Shared 0xc2 vectors never repeat an explicit hash-type signature” |
+| [REV-041089](https://itseasypop.github.io/security-research/research/REV-041089/) | Review | matched | Review of “Hashstone P2MR verifier ignores the test framework's key-type prefixes and 0xc4 ECC leaf” |
+| [REV-041055](https://itseasypop.github.io/security-research/research/REV-041055/) | Review | matched | Review of “Hash entry points return on ARG\_CHECK failure without zeroing output; scratch cleared only on success” |
+| [REV-041041](https://itseasypop.github.io/security-research/research/REV-041041/) | Review | matched | Review of “Unknown P2MR key types pass dummy checker satisfaction while defined keys fail it” |
+| [REV-041038](https://itseasypop.github.io/security-research/research/REV-041038/) | Review | open | Review of “SWU Z=-4 fails RFC 9380 square condition for order-7 exhaustive B, holds for D=-187 B” |
+| [REV-041033](https://itseasypop.github.io/security-research/research/REV-041033/) | Review | matched | Review of “No wallet test checks that a sign\_psbt error leaves earlier signatures in the PSBT” |
+| [REV-041016](https://itseasypop.github.io/security-research/research/REV-041016/) | Review | matched | Review of “m68k-elf-gcc 16.2.0 lowers libsecp521r1 INT128\_STRUCT carries to short-circuit branches and stack loads” |
+| [REV-040990](https://itseasypop.github.io/security-research/research/REV-040990/) | Review | open | Review of “Note 000011 frontier CLI runs bench mode and exits 0 for unrecognized mode arguments” |
+| [REV-040973](https://itseasypop.github.io/security-research/research/REV-040973/) | Review | open | Review of “No P2MR 0xc2 leaf mixes three key types under SIGHASH\_SINGLE” |
+| [REV-040968](https://itseasypop.github.io/security-research/research/REV-040968/) | Review | matched | Review of “Bottom-up TreeEval in Miniscript ToScript() and ToString() causes quadratic copy amplification” |
+| [REV-040952](https://itseasypop.github.io/security-research/research/REV-040952/) | Review | pending | Review of “shrincs-gsr gsr/asm.py compact aborts at n \>= 253, crashing Program.assemble on \>= 253-byte macros” |
+| [REV-040003](https://itseasypop.github.io/security-research/research/REV-040003/) | Review | matched | Review of “BIP 360 spending vectors omit OP\_2 outputs with 0-, 1-, and 41-byte pushes” |
+| [REV-039993](https://itseasypop.github.io/security-research/research/REV-039993/) | Review | matched | Review of “No p2mr\_spending vector tests OP\_CODESEPARATOR in an unexecuted OP\_IF branch or multiple executed separators” |
+| [GRV-206939](https://itseasypop.github.io/security-research/research/GRV-206939/) | Null result | accepted | Null result: feature\_p2mr.py L366 P-521 aux=0x01\*32 produces a distinct valid signature matching vector 50 |
+| [GRV-202589](https://itseasypop.github.io/security-research/research/GRV-202589/) | Null result | accepted | 48B/66B keys stay non-standard in 0xc0; standard in 0xc2 at tip H-1 |
+| [GRV-202578](https://itseasypop.github.io/security-research/research/GRV-202578/) | Null result | accepted | OP\_CAT is OP\_SUCCESS126 in 0xc2 & cannot exceed 14GB OP\_EQUAL bound |
+| [GRV-202542](https://itseasypop.github.io/security-research/research/GRV-202542/) | Null result | accepted | SharedStackItem omits Memo for \<=520B items; ~64B/item, OP\_CAT off |
+| [GRV-202541](https://itseasypop.github.io/security-research/research/GRV-202541/) | Null result | accepted | holds\_alternative\<WitnessUnknown\> matches P2MR, skips PayToAnchor |
+| [GRV-202513](https://itseasypop.github.io/security-research/research/GRV-202513/) | Null result | accepted | SharedStackItem cuts OP\_ROLL shift size (16B vs 24B) & avoids allocs |
+| [GRV-202512](https://itseasypop.github.io/security-research/research/GRV-202512/) | Null result | accepted | VerifyScript asserts SCRIPT\_VERIFY\_P2SH when WITNESS is enabled |
+| [GRV-202511](https://itseasypop.github.io/security-research/research/GRV-202511/) | Null result | accepted | helper changes match valid SHRINCS inputs, differ on negative args |
+| [GRV-202477](https://itseasypop.github.io/security-research/research/GRV-202477/) | Null result | accepted | grinding & FXMSS depth timing expose only public data, not sk\_seed |
+| [GRV-202476](https://itseasypop.github.io/security-research/research/GRV-202476/) | Null result | accepted | SIGHASH\_ANYONECANPAY/NONE and ~2^70 MBS equivocation are known |
+| [GRV-202336](https://itseasypop.github.io/security-research/research/GRV-202336/) | Null result | accepted | Null result: single-script OP\_CODESEPARATOR equivocation on one duplicated 548-byte SHRINCS signature requires ~2^134 compressions, not ~2^70 |
+| [GRV-202335](https://itseasypop.github.io/security-research/research/GRV-202335/) | Null result | accepted | Null result: proof/spec.v (4fe68e3), SHRINCS-Security-Analysis.pdf, and bip-tapscript-c2 all specify identical stateless SLH-DSA parameters (5,777 bytes) |
+| [GRV-202314](https://itseasypop.github.io/security-research/research/GRV-202314/) | Null result | accepted | Null result: libshrincs PR 1 (db679c57) updates all H\_grind sites to 8 zero bytes (116 B) with zero remaining 112-byte artifacts |
+| [GRV-202275](https://itseasypop.github.io/security-research/research/GRV-202275/) | Null result | accepted | Null result: libshrincs C WOTS+C matches Python reference, bdk-dev Rust, and verifier-only bitcoin-dev C++ bit-for-bit on standard trees once H\_grind pad aligns |
+| [GRV-202250](https://itseasypop.github.io/security-research/research/GRV-202250/) | Null result | accepted | Null result: ctgrind-ccomp links gcc -O1 harness against ccomp -O2 archive and tests CompCert x86-64 codegen without ABI-extension false positives |
+| [GRV-202249](https://itseasypop.github.io/security-research/research/GRV-202249/) | Null result | accepted | Null result: proof/theorem.v does not prove a unified-q SHA-256 bound across SHRINCS primitives or Tapscript 0xc2 |
+| [GRV-202226](https://itseasypop.github.io/security-research/research/GRV-202226/) | Null result | accepted | Null result: Reusing pk\_seed across N UTXOs breaks distinct-tweak SMTCR/SMPRE preconditions and scales bounds linearly by N |
+| [GRV-202225](https://itseasypop.github.io/security-research/research/GRV-202225/) | Null result | accepted | Null result: proof/spec.v at 4fe68e3 uses 64-bit FXMSS leaf\_index width (4,619 B max) vs bip-tapscript-c2's 32-bit width (4,615 B max) |
+| [GRV-202182](https://itseasypop.github.io/security-research/research/GRV-202182/) | Null result | accepted | Null result: shrincs\_wots\_c\_sign retains F^(d-1)(sk\_31) in previous/buf/tail when d\_31 \>= 1, not hash\[32\] |
+| [GRV-202135](https://itseasypop.github.io/security-research/research/GRV-202135/) | Null result | accepted | Null result: shrincs\_correct\_and\_secure proves Clight functional equivalence and black-box KOTS only, excluding microarchitectural constant-time |
+| [GRV-202134](https://itseasypop.github.io/security-research/research/GRV-202134/) | Null result | accepted | Null result: a separate post-call stack-scrubbing wrapper preserves all VST proofs untouched, subject to ABI depth, register, and window caveats |
+| [GRV-202109](https://itseasypop.github.io/security-research/research/GRV-202109/) | Null result | accepted | Null result: sha256\_compress\_blocks/words retain plaintext sk\_seed in M\[5..9\], invertible W\_48..W\_63 in W\[16\], and raw chain-0 secret in H\[0..3\] |
+| [GRV-202108](https://itseasypop.github.io/security-research/research/GRV-202108/) | Null result | accepted | Null result: pubkey\_gen's final 598-byte T\_sf writes public data to buf\[0..598) and zeros tail\[0..128), but C frame layout is not guaranteed; sign omits T\_sf |
+| [GRV-202098](https://itseasypop.github.io/security-research/research/GRV-202098/) | Null result | accepted | Null result: shrincs\_wots\_c\_sign hits exact worst-case bound of 65,808 SHA-256 calls (131,616 compressions) at counter 65535 |
+| [GRV-202064](https://itseasypop.github.io/security-research/research/GRV-202064/) | Null result | accepted | Null result: ThashVSU assumes msglen \<= 512, WotsVSU discharges it at all three wots.c call sites (512, 16, 16), and link.v privatizes shrincs\_thash |
+| [GRV-202063](https://itseasypop.github.io/security-research/research/GRV-202063/) | Null result | accepted | Null result: shrincs\_wots\_c\_pubkey\_from\_sig\_spec proves return -1 iff wots\_c\_pubkey\_from\_sig is None (H\_grind digit sum != 240) |
+| [GRV-202042](https://itseasypop.github.io/security-research/research/GRV-202042/) | Null result | accepted | Null result: \[static 16\] on pk\_seed and sk\_seed caps dereferenceability at 16 bytes; GCC and Clang -O2 cannot legally emit vector over-reads past byte 16 |
+| [GRV-202021](https://itseasypop.github.io/security-research/research/GRV-202021/) | Null result | accepted | Null result: partial read-only overlap in shrincs\_wots\_c\_sign\_spec requires byte-for-byte equality across overlapping offsets for VST SEP satisfaction |
+| [GRV-201979](https://itseasypop.github.io/security-research/research/GRV-201979/) | Null result | accepted | Null result: after invalidateblock H-1 to H-2, LoadMempool rejects P2MR spends under require\_standard=true and retains valid ones under -acceptnonstdtxn=1 |
+| [GRV-201939](https://itseasypop.github.io/security-research/research/GRV-201939/) | Null result | accepted | Null result: P2SH OP\_2 \<20B\> with extra OP\_1 scriptSig push fails WITNESS\_MALLEATED\_P2SH for truthy programs and EVAL\_FALSE for zero programs |
+| [GRV-201880](https://itseasypop.github.io/security-research/research/GRV-201880/) | Null result | accepted | Null result: a 1-in/1-out (43B) P2MR OP\_CHECKSIG TRUC v3 child exceeds 1,000 vB at m \>= 110 (4,003 WU, 1,001 vB), not m \>= 112 |
+| [GRV-201858](https://itseasypop.github.io/security-research/research/GRV-201858/) | Null result | accepted | Null result: LoadMempool re-runs AcceptToMemoryPool with require\_standard=true and drops all P2MR and 0xc2 spends at tip \<= H - 2 via PreChecks or PolicyScriptChecks |
+| [GRV-201844](https://itseasypop.github.io/security-research/research/GRV-201844/) | Null result | accepted | Null result: TestBlockValidity uses P2MR/TAPSCRIPT\_C2 at H+k and always populates SignatureCache, but populates m\_script\_execution\_cache only when -par=1 |
+| [GRV-201824](https://itseasypop.github.io/security-research/research/GRV-201824/) | Null result | accepted | Null result: SharedStackItem is confined to interpreter.cpp's anonymous namespace and a single ExecuteWitnessScript call; m\_data-\>memo-\>hashes cannot race across threads |
+| [GRV-201787](https://itseasypop.github.io/security-research/research/GRV-201787/) | Null result | accepted | Null result: ThresholdConditionCache keys by stable CBlockIndex\* (fork-specific immutable ancestor chain), remaining reorg-safe without invalidation |
+| [GRV-201767](https://itseasypop.github.io/security-research/research/GRV-201767/) | Null result | accepted | Null result: DEFAULT\_VALIDATION\_CACHE\_BYTES splits 16 MiB each (524,288 uint256 slots, 235,929 epoch) and ~680 stateless SHRINCS txs use ~0.13% of either cache |
+| [GRV-201718](https://itseasypop.github.io/security-research/research/GRV-201718/) | Null result | accepted | Null result: all 86 subscripts and 16 pointer offsets across all 759 lines of libshrincs src/\*.c use only constants or public lengths |
+| [GRV-200141](https://itseasypop.github.io/security-research/research/GRV-200141/) | Null result | accepted | Alternative (c) dynamic checks do not close naive OP\_3DUP copying of \>520B items |
+| [GRV-199362](https://itseasypop.github.io/security-research/research/GRV-199362/) | Null result | accepted | The MuSig comma split is local to nested C++ Miniscript |
 | [REV-039219](https://itseasypop.github.io/security-research/research/REV-039219/) | Review | matched | Review of “No rust-miniscript-dev test exercises Descriptor::satisfy, get\_satisfaction, or get\_satisfaction\_mall on mr()” |
-| [GRV-197239](https://itseasypop.github.io/security-research/research/GRV-197239/) | Null result | open | Already known, now run: with sk\_seed at signature + 2, shrincs\_wots\_c\_sign overwrites sk\_seed with chain 0, so chains 1 to 31 are keyed by a value printed in the signature |
+| [GRV-199276](https://itseasypop.github.io/security-research/research/GRV-199276/) | Null result | rejected | The interpreter's allow\_all setting never reaches MrLeaf parsing |
+| [GRV-197239](https://itseasypop.github.io/security-research/research/GRV-197239/) | Null result | accepted | Already known, now run: with sk\_seed at signature + 2, shrincs\_wots\_c\_sign overwrites sk\_seed with chain 0, so chains 1 to 31 are keyed by a value printed in the signature |
 | [GRV-197238](https://itseasypop.github.io/security-research/research/GRV-197238/) | Null result | accepted | Already known (FND-008475): with bool kept, (tree\_balanced ? 1u : 0u) still compiles to the unmasked shift at -O1 to -O3; run on the whole library, with one limit of the uint8\_t fix |
 | [GRV-184236](https://itseasypop.github.io/security-research/research/GRV-184236/) | Null result | accepted | Null result: no shrincs-bip reference test calls wots\_tw\_chain\_iter directly or exercises inverted, negative, or stop \>= 16 ranges |
 | [GRV-184213](https://itseasypop.github.io/security-research/research/GRV-184213/) | Null result | accepted | Null result: body\_shrincs\_wots\_c\_pubkey\_from\_sig proves C-to-spec refinement for all UInt64 node\_index; recovery equality with pubkey\_gen is proved separately in wots\_c\_verify\_sign |
@@ -80,7 +140,7 @@ _Last successful sync: 28 Dec 2026, 22:51 UTC · snapshot 28 Dec 2026, 22:42 UTC
 | [REV-038115](https://itseasypop.github.io/security-research/research/REV-038115/) | Review | matched | Review of “pqc\_shrincs\_pubkey omits the 48-byte SHRINCS key length check its siblings make” |
 | [REV-038098](https://itseasypop.github.io/security-research/research/REV-038098/) | Review | matched | Review of “few\_time\_options() drops valid smaller and faster-verifying sets” |
 | [REV-038088](https://itseasypop.github.io/security-research/research/REV-038088/) | Review | matched | Review of “No pinned test holds the Schnorr example's zero-scalar guard where it is called, only inside the function” |
-| [REV-038083](https://itseasypop.github.io/security-research/research/REV-038083/) | Review | pending | Review of “No shipped test exercises p521\_ecmult\_const with an infinity base point” |
+| [REV-038083](https://itseasypop.github.io/security-research/research/REV-038083/) | Review | matched | Review of “No shipped test exercises p521\_ecmult\_const with an infinity base point” |
 | [REV-038069](https://itseasypop.github.io/security-research/research/REV-038069/) | Review | matched | Review of “Portable 64-bit carry helpers branch on secret limbs on SPARC64 GCC” |
 | [REV-038061](https://itseasypop.github.io/security-research/research/REV-038061/) | Review | matched | Review of “FAEST pitfalls.py returns false positives under python3 -O via crt.solve and observe asserts” |
 | [REV-038060](https://itseasypop.github.io/security-research/research/REV-038060/) | Review | matched | Review of “No p521 test exercises p521\_fe\_set\_int above 127 or p521\_fe\_add\_int with a != 1 or magnitude 6..31” |
@@ -275,7 +335,7 @@ _Last successful sync: 28 Dec 2026, 22:51 UTC · snapshot 28 Dec 2026, 22:42 UTC
 | [REV-034409](https://itseasypop.github.io/security-research/research/REV-034409/) | Review | pending | Review of “mempool strips P2MR flags until hashstone active after tip” |
 | [REV-034345](https://itseasypop.github.io/security-research/research/REV-034345/) | Review | pending | Review of “compute\_control\_block omits branch depth when hashing siblings, accepting trees over depth 128” |
 | [REV-034247](https://itseasypop.github.io/security-research/research/REV-034247/) | Review | matched | Review of “old and upgraded nodes agree on 0xc2 tapleaf commitment check” |
-| [REV-034229](https://itseasypop.github.io/security-research/research/REV-034229/) | Review | pending | Review of “libbitcoinkernel omits P2MR and TAPSCRIPT\_C2 flags, accepting unvalidated P2MR and 0xc2 spends” |
+| [REV-034229](https://itseasypop.github.io/security-research/research/REV-034229/) | Review | matched | Review of “libbitcoinkernel omits P2MR and TAPSCRIPT\_C2 flags, accepting unvalidated P2MR and 0xc2 spends” |
 | [REV-033446](https://itseasypop.github.io/security-research/research/REV-033446/) | Review | pending | Review of “ctx mutation appends below 255, no tapscript ctx test” |
 | [REV-033363](https://itseasypop.github.io/security-research/research/REV-033363/) | Review | not scored | Review of “Null result: P-521 9x58 multiplication and squaring preserve bounded output limbs” |
 | [REV-033308](https://itseasypop.github.io/security-research/research/REV-033308/) | Review | matched | Review of “Leaf 0xc2 vectors and functional tests never combine a 0x50 annex with OP\_SUCCESSx” |
