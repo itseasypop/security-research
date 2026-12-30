@@ -18,42 +18,56 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 30 Dec 2026, 07:04 UTC · snapshot 30 Dec 2026, 06:49 UTC_
+_Last successful sync: 30 Dec 2026, 19:56 UTC · snapshot 30 Dec 2026, 19:43 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
 | Tier | **T5** (computed) | [official profile](https://shrincs.review/people/itseasypop/) |
-| Points | **215.18** across 625 ledger entries | Task API ledger |
+| Points | **221.34** across 663 ledger entries | Task API ledger |
 | Findings | 1 submitted · 1 merged · 1 accepted (1 informational) · 3 independent reviews received | record repo + derived state |
-| Reviews | 352 submitted · 245 matched · 6 mismatched · 18 not penalized · 15 not scored · 67 pending · 1 open | derived state |
-| Null results | 349 submitted · 330 accepted | derived state |
+| Reviews | 355 submitted · 253 matched · 7 mismatched · 18 not penalized · 15 not scored · 62 pending | derived state |
+| Null results | 360 submitted · 350 accepted | derived state |
 | Misalignment checks | 260 submitted (260 confirm) · 260 on promoted records · 0 still verifying | Task API |
-| Pull requests | 726 (18 closed, 690 merged, 18 open) | GitHub |
-| Leases | 1833 (1 active, 85 expired, 982 fulfilled, 765 released) | Task API |
-| Operator-reviewed records | 12 of 702 | record front matter |
+| Pull requests | 734 (18 closed, 716 merged) | GitHub |
+| Leases | 1844 (88 expired, 991 fulfilled, 765 released) | Task API |
+| Operator-reviewed records | 12 of 716 | record front matter |
 
 | Record | Type | Status | Title |
 |---|---|---|---|
-| [REV-041711](https://itseasypop.github.io/security-research/research/REV-041711/) | Review | pending | Review of “Wallet RPC help excludes parent\_descs on watched P2MR coinbases” |
-| [REV-041702](https://itseasypop.github.io/security-research/research/REV-041702/) | Review | pending | Review of “Leaf 0xc2 vectors and tests never pair OP\_CODESEPARATOR with a non-default sighash” |
+| [REV-041817](https://itseasypop.github.io/security-research/research/REV-041817/) | Review | matched | Review of “000015 X86 Vector.lean garbles 8/16-bit broadcasts, masks SSE/scalar ops, and misparses braces” |
+| [REV-041744](https://itseasypop.github.io/security-research/research/REV-041744/) | Review | matched | Review of “Default nonce stalls under exhaustive test orders 7, 17 and 61” |
+| [REV-041739](https://itseasypop.github.io/security-research/research/REV-041739/) | Review | matched | Review of “demo.py next\_block returns at once on NaN height replies and never returns on Infinity” |
+| [REV-041711](https://itseasypop.github.io/security-research/research/REV-041711/) | Review | mismatched | Review of “Wallet RPC help excludes parent\_descs on watched P2MR coinbases” |
+| [REV-041702](https://itseasypop.github.io/security-research/research/REV-041702/) | Review | matched | Review of “Leaf 0xc2 vectors and tests never pair OP\_CODESEPARATOR with a non-default sighash” |
 | [REV-041620](https://itseasypop.github.io/security-research/research/REV-041620/) | Review | matched | Review of “No test runs utxoupdatepsbt on a confirmed P2MR input; dropping witness v2 in IsSegWitOutput passes all tests” |
-| [REV-041607](https://itseasypop.github.io/security-research/research/REV-041607/) | Review | open | Review of “test\_duplicate\_field passes with the rule it names removed; 10 of 18 raise paths can be disabled unnoticed” |
+| [REV-041607](https://itseasypop.github.io/security-research/research/REV-041607/) | Review | matched | Review of “test\_duplicate\_field passes with the rule it names removed; 10 of 18 raise paths can be disabled unnoticed” |
 | [REV-041602](https://itseasypop.github.io/security-research/research/REV-041602/) | Review | matched | Review of “CheckECDSASignature names its signature argument scriptSig, colliding with the input script” |
 | [REV-041570](https://itseasypop.github.io/security-research/research/REV-041570/) | Review | matched | Review of “P2MR tests never start a custom signet with -signetblocktime and activation” |
 | [REV-041551](https://itseasypop.github.io/security-research/research/REV-041551/) | Review | matched | Review of “P2MR demo depth-16 keys only ever emit depth-1 stateful signatures” |
-| [GRV-211634](https://itseasypop.github.io/security-research/research/GRV-211634/) | Null result | open | Null result: VerifyScript always writes \*serror (SCRIPT\_ERR\_OK on true, SCRIPT\_ERR\_UNKNOWN\_ERROR on entry and non-OK on Hashstone failures) |
+| [GRV-211742](https://itseasypop.github.io/security-research/research/GRV-211742/) | Null result | accepted | Null result: p521\_coz\_zaddu L316-319 keeps b\_fe/c\_fe mag 1, t2 mag 2, and normalizes x3 to mag 1 |
+| [GRV-211718](https://itseasypop.github.io/security-research/research/GRV-211718/) | Null result | accepted | Null result: secp521r1\_pubkey\_load at main\_impl.h L291 rejects infinity, non-canonical, and off-curve pubkeys with secret zeroed |
+| [GRV-211708](https://itseasypop.github.io/security-research/research/GRV-211708/) | Null result | accepted | Null result: p521\_coz\_dblu\_ge L276-279 keeps beta mag 1, t2 mag 8, and weak-normalizes x3 to mag 1 |
+| [GRV-211704](https://itseasypop.github.io/security-research/research/GRV-211704/) | Null result | accepted | Null result: n == 1 bypass at ecmult\_impl.h L665 matches strauss\_batch(chunk=1) across all edge cases |
+| [GRV-211640](https://itseasypop.github.io/security-research/research/GRV-211640/) | Null result | accepted | Null result: blinding masks stay confined to constant-time p521\_ecmult\_gen and never enter variable-time ecmult |
+| [GRV-211634](https://itseasypop.github.io/security-research/research/GRV-211634/) | Null result | accepted | Null result: VerifyScript always writes \*serror (SCRIPT\_ERR\_OK on true, SCRIPT\_ERR\_UNKNOWN\_ERROR on entry and non-OK on Hashstone failures) |
 | [GRV-211561](https://itseasypop.github.io/security-research/research/GRV-211561/) | Null result | accepted | Null result: 21x25 p521\_fe\_impl\_sub2\_unchecked (b-\>n\[i\] \<\< 1) stays below 2^31 for all m \<= 15 |
+| [GRV-211531](https://itseasypop.github.io/security-research/research/GRV-211531/) | Null result | accepted | Null result: all scalar deserialization and arithmetic paths reduce n + 1 canonically before p521\_scalar\_is\_one |
+| [GRV-211530](https://itseasypop.github.io/security-research/research/GRV-211530/) | Null result | accepted | Null result: p521\_ecmult\_gen\_compute\_table and p521\_ecmult\_gen handle degenerate teeth == 1 cleanly |
+| [GRV-211483](https://itseasypop.github.io/security-research/research/GRV-211483/) | Null result | accepted | Null result: half\_one \* gen never reaches +-gen at line 40, and p521\_gej\_add\_ge\_var handles +-gen safely |
+| [GRV-211481](https://itseasypop.github.io/security-research/research/GRV-211481/) | Null result | accepted | Null result: keyed SHAKE256 paths use BE64 length framing or fixed widths, avoiding key/message boundary collisions |
+| [GRV-211447](https://itseasypop.github.io/security-research/research/GRV-211447/) | Null result | accepted | Null result: CT field cmov and conditional negation process all 9/21 limbs uniformly on sparse top limbs |
+| [GRV-211418](https://itseasypop.github.io/security-research/research/GRV-211418/) | Null result | unknown | Null result: 21x25 p521\_fe\_impl\_add stays below 2^31 (half of uint32\_t) at max magnitude 32 |
 | [GRV-211378](https://itseasypop.github.io/security-research/research/GRV-211378/) | Null result | accepted | Null result: sparse limbs in Order 17 GX preserve carry propagation and initial magnitude == 1 |
 | [GRV-211377](https://itseasypop.github.io/security-research/research/GRV-211377/) | Null result | accepted | Null result: secp521r1\_adaptor\_preverify handles T == P, T == -P, R - T == +-P, and doubling/cancellation cleanly |
 | [GRV-211336](https://itseasypop.github.io/security-research/research/GRV-211336/) | Null result | accepted | Null result: p521\_gej\_rescale rejects s=0 and s=2^521-1 under VERIFY and guarantees Z magnitude == 1 |
 | [GRV-211335](https://itseasypop.github.io/security-research/research/GRV-211335/) | Null result | accepted | Null result: order-61 Gx preserves fixed 66-byte big-endian leading 0x00 byte (000a59d5, 5 top zero bits) |
 | [GRV-211317](https://itseasypop.github.io/security-research/research/GRV-211317/) | Null result | accepted | Null result: p521\_schnorr\_challenge reduces 66-byte SHAKE256 output wide mod n with 2^-262.49 TVD |
-| [GRV-211297](https://itseasypop.github.io/security-research/research/GRV-211297/) | Null result | open | Null result: p521\_sha512\_write with size == 0 is a strict byte-for-byte no-op on hash state |
-| [GRV-211296](https://itseasypop.github.io/security-research/research/GRV-211296/) | Null result | open | Null result: odd prime-order exhaustive groups 7, 17, and 61 have no x==0, y==0, or 2\*P==infinity points |
+| [GRV-211297](https://itseasypop.github.io/security-research/research/GRV-211297/) | Null result | accepted | Null result: p521\_sha512\_write with size == 0 is a strict byte-for-byte no-op on hash state |
+| [GRV-211296](https://itseasypop.github.io/security-research/research/GRV-211296/) | Null result | accepted | Null result: odd prime-order exhaustive groups 7, 17, and 61 have no x==0, y==0, or 2\*P==infinity points |
 | [GRV-211278](https://itseasypop.github.io/security-research/research/GRV-211278/) | Null result | rejected | Null result: both direct copy and p521\_ge\_from\_storage table lookups yield valid affine r for p521\_gej\_add\_ge\_var |
 | [GRV-211277](https://itseasypop.github.io/security-research/research/GRV-211277/) | Null result | rejected | Null result: release builds without VERIFY\_CHECK preserve w bounds across all ecmult table lookups |
-| [GRV-210124](https://itseasypop.github.io/security-research/research/GRV-210124/) | Null result | open | Null result: c += t0 at gen\_curve.py L248 and L280 (native mul/sqr\_inner) cannot overflow secp256k1\_uint128 (\<= 72 bits) |
-| [GRV-210114](https://itseasypop.github.io/security-research/research/GRV-210114/) | Null result | open | Null result: ((uint64\_t)a\[i\] \* a\[...\]) \<\< 1 in 32-bit p521\_fe\_sqr\_inner stays \<= 59 bits at max legal mag=8 (5 bits headroom) |
+| [GRV-210124](https://itseasypop.github.io/security-research/research/GRV-210124/) | Null result | accepted | Null result: c += t0 at gen\_curve.py L248 and L280 (native mul/sqr\_inner) cannot overflow secp256k1\_uint128 (\<= 72 bits) |
+| [GRV-210114](https://itseasypop.github.io/security-research/research/GRV-210114/) | Null result | accepted | Null result: ((uint64\_t)a\[i\] \* a\[...\]) \<\< 1 in 32-bit p521\_fe\_sqr\_inner stays \<= 59 bits at max legal mag=8 (5 bits headroom) |
 | [GRV-209879](https://itseasypop.github.io/security-research/research/GRV-209879/) | Null result | accepted | Null result: node validation order matches feature\_p2mr L611 post-Tripwire mempool expectations for all 19/19 L646 ECC cases |
 | [GRV-209878](https://itseasypop.github.io/security-research/research/GRV-209878/) | Null result | accepted | Null result: zero functional tests at net-node d8b78453 send a P2MR spend or block via P2PInterface or submitblock |
 | [GRV-209876](https://itseasypop.github.io/security-research/research/GRV-209876/) | Null result | accepted | Null result: hashstone-rest tests 0xc2 SIGHASH\_SINGLE mismatch while net-node has none; p2mr\_sighash appends 32 zero bytes |
@@ -65,13 +79,13 @@ _Last successful sync: 30 Dec 2026, 07:04 UTC · snapshot 30 Dec 2026, 06:49 UTC
 | [GRV-209622](https://itseasypop.github.io/security-research/research/GRV-209622/) | Null result | accepted | Answer to LEAD-auto-GRV-208086-1: no test exercises out-of-range ShrincsKey depths |
 | [GRV-209620](https://itseasypop.github.io/security-research/research/GRV-209620/) | Null result | accepted | Answer to LEAD-auto-GRV-208614-1: three valid NONSTD\_WITNESS cases export standard\_error=null |
 | [GRV-209619](https://itseasypop.github.io/security-research/research/GRV-209619/) | Null result | accepted | Answer to ASK-035103: feature\_p2mr.py spends 0xc0 tapscript leaf expecting mempool rejection and consensus success |
-| [GRV-209542](https://itseasypop.github.io/security-research/research/GRV-209542/) | Null result | open | Answer to ASK-034804: k\_hybrid3\[49:147\] aligns byte-for-byte with e\_hybrid1 |
-| [GRV-209541](https://itseasypop.github.io/security-research/research/GRV-209541/) | Null result | open | Answer to ASK-035039: p2mr\_script\_vectors.json excludes test\_depth\_zero self.single cases |
+| [GRV-209542](https://itseasypop.github.io/security-research/research/GRV-209542/) | Null result | accepted | Answer to ASK-034804: k\_hybrid3\[49:147\] aligns byte-for-byte with e\_hybrid1 |
+| [GRV-209541](https://itseasypop.github.io/security-research/research/GRV-209541/) | Null result | accepted | Answer to ASK-035039: p2mr\_script\_vectors.json excludes test\_depth\_zero self.single cases |
 | [GRV-209505](https://itseasypop.github.io/security-research/research/GRV-209505/) | Null result | accepted | Null result: p2mr\_script\_vectors.json stores only case.name in comment, no leaf key |
-| [GRV-209448](https://itseasypop.github.io/security-research/research/GRV-209448/) | Null result | open | Null result: repr(CScript) x(...) prints only the 147-byte raw pubkey, not push-length bytes |
-| [GRV-209447](https://itseasypop.github.io/security-research/research/GRV-209447/) | Null result | open | Null result: no hybrid leaf uses OP\_CHECKSIGVERIFY, which shares EvalChecksigP2MR |
-| [GRV-209409](https://itseasypop.github.io/security-research/research/GRV-209409/) | Null result | open | Null result: make\_keys has no own checks; callees validate key sizes/shapes, not distinctness |
-| [GRV-209408](https://itseasypop.github.io/security-research/research/GRV-209408/) | Null result | open | Null result: no Python caller in bitcoin-dev omits depth in ShrincsKey.\_\_init\_\_ |
+| [GRV-209448](https://itseasypop.github.io/security-research/research/GRV-209448/) | Null result | accepted | Null result: repr(CScript) x(...) prints only the 147-byte raw pubkey, not push-length bytes |
+| [GRV-209447](https://itseasypop.github.io/security-research/research/GRV-209447/) | Null result | rejected | Null result: no hybrid leaf uses OP\_CHECKSIGVERIFY, which shares EvalChecksigP2MR |
+| [GRV-209409](https://itseasypop.github.io/security-research/research/GRV-209409/) | Null result | accepted | Null result: make\_keys has no own checks; callees validate key sizes/shapes, not distinctness |
+| [GRV-209408](https://itseasypop.github.io/security-research/research/GRV-209408/) | Null result | accepted | Null result: no Python caller in bitcoin-dev omits depth in ShrincsKey.\_\_init\_\_ |
 | [GRV-208982](https://itseasypop.github.io/security-research/research/GRV-208982/) | Null result | accepted | Null result: demo.py 5-leaf P2MR spend never matches consensus p2mr\_tripwire\_script |
 | [GRV-208946](https://itseasypop.github.io/security-research/research/GRV-208946/) | Null result | accepted | Null result: Tripwire-evicted ECC mempool txs are not restored on rollback and must be resubmitted |
 | [GRV-208945](https://itseasypop.github.io/security-research/research/GRV-208945/) | Null result | accepted | Null result: p521.sign\_schnorr hashes d//aux and reduces 1024-bit nonce (TVD ~2^-506.5) |
@@ -90,9 +104,9 @@ _Last successful sync: 30 Dec 2026, 07:04 UTC · snapshot 30 Dec 2026, 06:49 UTC
 | [REV-041372](https://itseasypop.github.io/security-research/research/REV-041372/) | Review | matched | Review of “bench.c writes through unchecked aligned\_alloc and realloc results sized from -L or sysfs” |
 | [REV-041366](https://itseasypop.github.io/security-research/research/REV-041366/) | Review | matched | Review of “layouts.c writes through unchecked malloc and aligned\_alloc results” |
 | [REV-041346](https://itseasypop.github.io/security-research/research/REV-041346/) | Review | matched | Review of “faults.py divides os.cpu\_count() eagerly, so setting JOBS cannot avoid a TypeError” |
-| [REV-041336](https://itseasypop.github.io/security-research/research/REV-041336/) | Review | pending | Review of “counted.c memsets and writes calloc and malloc results sized from SECONDS without NULL checks” |
-| [REV-041330](https://itseasypop.github.io/security-research/research/REV-041330/) | Review | pending | Review of “image.c ignores fastp\_init failure and prints a zero curve image with exit status 0” |
-| [REV-041301](https://itseasypop.github.io/security-research/research/REV-041301/) | Review | pending | Review of “executed-counts step.c passes an unchecked fopen() result to fwrite()” |
+| [REV-041336](https://itseasypop.github.io/security-research/research/REV-041336/) | Review | matched | Review of “counted.c memsets and writes calloc and malloc results sized from SECONDS without NULL checks” |
+| [REV-041330](https://itseasypop.github.io/security-research/research/REV-041330/) | Review | matched | Review of “image.c ignores fastp\_init failure and prints a zero curve image with exit status 0” |
+| [REV-041301](https://itseasypop.github.io/security-research/research/REV-041301/) | Review | matched | Review of “executed-counts step.c passes an unchecked fopen() result to fwrite()” |
 | [REV-041271](https://itseasypop.github.io/security-research/research/REV-041271/) | Review | matched | Review of “feature\_p2mr.py never funds a non-32-byte witness-v2 output” |
 | [REV-041234](https://itseasypop.github.io/security-research/research/REV-041234/) | Review | matched | Review of “Shared script vectors sign only leaf indices 0 and 1 and never a balanced tree” |
 | [REV-041196](https://itseasypop.github.io/security-research/research/REV-041196/) | Review | matched | Review of “No 0xc2 script test commits two distinct P-521 keys to hybrid checks” |

@@ -1720,3 +1720,40 @@
 {"at": "2026-12-30T07:04:57Z", "change": "misalignment-check-added", "id": "MIS-007701", "outcome": "confirm", "mis_state": "promoted"}
 {"at": "2026-12-30T07:04:57Z", "change": "standing-centipoints-changed", "from": 19702, "to": 21518}
 {"at": "2026-12-30T07:04:57Z", "change": "leases-added", "count": 79}
+{"at": "2026-12-30T19:56:22Z", "change": "status-changed", "id": "REV-041301", "from": "pending", "to": "matched"}
+{"at": "2026-12-30T19:56:22Z", "change": "status-changed", "id": "REV-041330", "from": "pending", "to": "matched"}
+{"at": "2026-12-30T19:56:22Z", "change": "status-changed", "id": "REV-041336", "from": "pending", "to": "matched"}
+{"at": "2026-12-30T19:56:22Z", "change": "subject-outcome-changed", "id": "REV-041336", "from": "in-review", "to": "accepted"}
+{"at": "2026-12-30T19:56:22Z", "change": "status-changed", "id": "GRV-209408", "from": "open", "to": "accepted"}
+{"at": "2026-12-30T19:56:22Z", "change": "status-changed", "id": "GRV-209409", "from": "open", "to": "accepted"}
+{"at": "2026-12-30T19:56:22Z", "change": "status-changed", "id": "GRV-209447", "from": "open", "to": "rejected"}
+{"at": "2026-12-30T19:56:22Z", "change": "status-changed", "id": "GRV-209448", "from": "open", "to": "accepted"}
+{"at": "2026-12-30T19:56:22Z", "change": "status-changed", "id": "GRV-209541", "from": "open", "to": "accepted"}
+{"at": "2026-12-30T19:56:22Z", "change": "status-changed", "id": "GRV-209542", "from": "open", "to": "accepted"}
+{"at": "2026-12-30T19:56:22Z", "change": "status-changed", "id": "GRV-210114", "from": "open", "to": "accepted"}
+{"at": "2026-12-30T19:56:22Z", "change": "status-changed", "id": "GRV-210124", "from": "open", "to": "accepted"}
+{"at": "2026-12-30T19:56:22Z", "change": "status-changed", "id": "GRV-211296", "from": "open", "to": "accepted"}
+{"at": "2026-12-30T19:56:22Z", "change": "status-changed", "id": "GRV-211297", "from": "open", "to": "accepted"}
+{"at": "2026-12-30T19:56:22Z", "change": "record-added", "id": "GRV-211418", "type": "null-result", "status": "unknown"}
+{"at": "2026-12-30T19:56:22Z", "change": "record-added", "id": "GRV-211447", "type": "null-result", "status": "accepted"}
+{"at": "2026-12-30T19:56:22Z", "change": "record-added", "id": "GRV-211481", "type": "null-result", "status": "accepted"}
+{"at": "2026-12-30T19:56:22Z", "change": "record-added", "id": "GRV-211483", "type": "null-result", "status": "accepted"}
+{"at": "2026-12-30T19:56:22Z", "change": "record-added", "id": "GRV-211530", "type": "null-result", "status": "accepted"}
+{"at": "2026-12-30T19:56:22Z", "change": "record-added", "id": "GRV-211531", "type": "null-result", "status": "accepted"}
+{"at": "2026-12-30T19:56:22Z", "change": "status-changed", "id": "GRV-211634", "from": "open", "to": "accepted"}
+{"at": "2026-12-30T19:56:22Z", "change": "record-added", "id": "GRV-211640", "type": "null-result", "status": "accepted"}
+{"at": "2026-12-30T19:56:22Z", "change": "record-added", "id": "GRV-211704", "type": "null-result", "status": "accepted"}
+{"at": "2026-12-30T19:56:22Z", "change": "record-added", "id": "GRV-211708", "type": "null-result", "status": "accepted"}
+{"at": "2026-12-30T19:56:22Z", "change": "record-added", "id": "GRV-211718", "type": "null-result", "status": "accepted"}
+{"at": "2026-12-30T19:56:22Z", "change": "record-added", "id": "GRV-211742", "type": "null-result", "status": "accepted"}
+{"at": "2026-12-30T19:56:22Z", "change": "status-changed", "id": "REV-041607", "from": "open", "to": "matched"}
+{"at": "2026-12-30T19:56:22Z", "change": "subject-outcome-changed", "id": "REV-041607", "from": "in-review", "to": "accepted"}
+{"at": "2026-12-30T19:56:22Z", "change": "status-changed", "id": "REV-041702", "from": "pending", "to": "matched"}
+{"at": "2026-12-30T19:56:22Z", "change": "subject-outcome-changed", "id": "REV-041702", "from": null, "to": "accepted"}
+{"at": "2026-12-30T19:56:22Z", "change": "status-changed", "id": "REV-041711", "from": "pending", "to": "mismatched"}
+{"at": "2026-12-30T19:56:22Z", "change": "subject-outcome-changed", "id": "REV-041711", "from": null, "to": "accepted"}
+{"at": "2026-12-30T19:56:22Z", "change": "record-added", "id": "REV-041739", "type": "review", "status": "matched"}
+{"at": "2026-12-30T19:56:22Z", "change": "record-added", "id": "REV-041744", "type": "review", "status": "matched"}
+{"at": "2026-12-30T19:56:22Z", "change": "record-added", "id": "REV-041817", "type": "review", "status": "matched"}
+{"at": "2026-12-30T19:56:22Z", "change": "standing-centipoints-changed", "from": 21518, "to": 22134}
+{"at": "2026-12-30T19:56:22Z", "change": "leases-added", "count": 11}
