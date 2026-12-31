@@ -18,22 +18,23 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 30 Dec 2026, 19:56 UTC · snapshot 30 Dec 2026, 19:43 UTC_
+_Last successful sync: 31 Dec 2026, 07:03 UTC · snapshot 31 Dec 2026, 06:49 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
 | Tier | **T5** (computed) | [official profile](https://shrincs.review/people/itseasypop/) |
 | Points | **221.34** across 663 ledger entries | Task API ledger |
-| Findings | 1 submitted · 1 merged · 1 accepted (1 informational) · 3 independent reviews received | record repo + derived state |
-| Reviews | 355 submitted · 253 matched · 7 mismatched · 18 not penalized · 15 not scored · 62 pending | derived state |
-| Null results | 360 submitted · 350 accepted | derived state |
+| Findings | 2 submitted · 1 merged · 1 accepted (1 informational, 1 none) · 3 independent reviews received | record repo + derived state |
+| Reviews | 355 submitted · 254 matched · 7 mismatched · 18 not penalized · 15 not scored · 61 pending | derived state |
+| Null results | 360 submitted · 351 accepted | derived state |
 | Misalignment checks | 260 submitted (260 confirm) · 260 on promoted records · 0 still verifying | Task API |
-| Pull requests | 734 (18 closed, 716 merged) | GitHub |
-| Leases | 1844 (88 expired, 991 fulfilled, 765 released) | Task API |
-| Operator-reviewed records | 12 of 716 | record front matter |
+| Pull requests | 735 (18 closed, 716 merged, 1 open) | GitHub |
+| Leases | 1848 (1 active, 90 expired, 992 fulfilled, 765 released) | Task API |
+| Operator-reviewed records | 12 of 717 | record front matter |
 
 | Record | Type | Status | Title |
 |---|---|---|---|
+| [FND-359178](https://itseasypop.github.io/security-research/research/FND-359178/) | Finding | open | reference.py sig\_from\_bytes accepts wrong-length buffers under python3 -O |
 | [REV-041817](https://itseasypop.github.io/security-research/research/REV-041817/) | Review | matched | Review of “000015 X86 Vector.lean garbles 8/16-bit broadcasts, masks SSE/scalar ops, and misparses braces” |
 | [REV-041744](https://itseasypop.github.io/security-research/research/REV-041744/) | Review | matched | Review of “Default nonce stalls under exhaustive test orders 7, 17 and 61” |
 | [REV-041739](https://itseasypop.github.io/security-research/research/REV-041739/) | Review | matched | Review of “demo.py next\_block returns at once on NaN height replies and never returns on Infinity” |
@@ -56,7 +57,7 @@ _Last successful sync: 30 Dec 2026, 19:56 UTC · snapshot 30 Dec 2026, 19:43 UTC
 | [GRV-211483](https://itseasypop.github.io/security-research/research/GRV-211483/) | Null result | accepted | Null result: half\_one \* gen never reaches +-gen at line 40, and p521\_gej\_add\_ge\_var handles +-gen safely |
 | [GRV-211481](https://itseasypop.github.io/security-research/research/GRV-211481/) | Null result | accepted | Null result: keyed SHAKE256 paths use BE64 length framing or fixed widths, avoiding key/message boundary collisions |
 | [GRV-211447](https://itseasypop.github.io/security-research/research/GRV-211447/) | Null result | accepted | Null result: CT field cmov and conditional negation process all 9/21 limbs uniformly on sparse top limbs |
-| [GRV-211418](https://itseasypop.github.io/security-research/research/GRV-211418/) | Null result | unknown | Null result: 21x25 p521\_fe\_impl\_add stays below 2^31 (half of uint32\_t) at max magnitude 32 |
+| [GRV-211418](https://itseasypop.github.io/security-research/research/GRV-211418/) | Null result | accepted | Null result: 21x25 p521\_fe\_impl\_add stays below 2^31 (half of uint32\_t) at max magnitude 32 |
 | [GRV-211378](https://itseasypop.github.io/security-research/research/GRV-211378/) | Null result | accepted | Null result: sparse limbs in Order 17 GX preserve carry propagation and initial magnitude == 1 |
 | [GRV-211377](https://itseasypop.github.io/security-research/research/GRV-211377/) | Null result | accepted | Null result: secp521r1\_adaptor\_preverify handles T == P, T == -P, R - T == +-P, and doubling/cancellation cleanly |
 | [GRV-211336](https://itseasypop.github.io/security-research/research/GRV-211336/) | Null result | accepted | Null result: p521\_gej\_rescale rejects s=0 and s=2^521-1 under VERIFY and guarantees Z magnitude == 1 |
@@ -97,7 +98,7 @@ _Last successful sync: 30 Dec 2026, 19:56 UTC · snapshot 30 Dec 2026, 19:43 UTC
 | [REV-041439](https://itseasypop.github.io/security-research/research/REV-041439/) | Review | matched | Review of “No P-521 Schnorr vector rejects (r, n-s), so a verifier accepting both s forms passes all 23” |
 | [REV-041429](https://itseasypop.github.io/security-research/research/REV-041429/) | Review | matched | Review of “goldilocks spongerng.hxx and secure\_buffer.hxx fail standalone C++11 build and move-assign is ill-formed” |
 | [REV-041423](https://itseasypop.github.io/security-research/research/REV-041423/) | Review | not penalized | Review of “No positive test reaches the 4619-byte SHRINCS stateful maximum” |
-| [REV-041408](https://itseasypop.github.io/security-research/research/REV-041408/) | Review | pending | Review of “make\_tree omits witness-supplied negative, non-minimal and five-byte OP\_CHECKSIGADD counters” |
+| [REV-041408](https://itseasypop.github.io/security-research/research/REV-041408/) | Review | matched | Review of “make\_tree omits witness-supplied negative, non-minimal and five-byte OP\_CHECKSIGADD counters” |
 | [REV-041404](https://itseasypop.github.io/security-research/research/REV-041404/) | Review | matched | Review of “P2MR tests never pair OP\_SUCCESSx with 1001 initial witness items” |
 | [REV-041398](https://itseasypop.github.io/security-research/research/REV-041398/) | Review | matched | Review of “No P2MR spend tests a SHRINCS leaf index with a nonzero high byte” |
 | [REV-041375](https://itseasypop.github.io/security-research/research/REV-041375/) | Review | matched | Review of “feature\_p2mr.py never checks the signature form of its stateful cases” |

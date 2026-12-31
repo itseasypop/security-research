@@ -1757,3 +1757,8 @@
 {"at": "2026-12-30T19:56:22Z", "change": "record-added", "id": "REV-041817", "type": "review", "status": "matched"}
 {"at": "2026-12-30T19:56:22Z", "change": "standing-centipoints-changed", "from": 21518, "to": 22134}
 {"at": "2026-12-30T19:56:22Z", "change": "leases-added", "count": 11}
+{"at": "2026-12-31T07:03:27Z", "change": "status-changed", "id": "REV-041408", "from": "pending", "to": "matched"}
+{"at": "2026-12-31T07:03:27Z", "change": "subject-outcome-changed", "id": "REV-041408", "from": "in-review", "to": "accepted"}
+{"at": "2026-12-31T07:03:27Z", "change": "status-changed", "id": "GRV-211418", "from": "unknown", "to": "accepted"}
+{"at": "2026-12-31T07:03:27Z", "change": "record-added", "id": "FND-359178", "type": "finding", "status": "open"}
+{"at": "2026-12-31T07:03:27Z", "change": "leases-added", "count": 4}

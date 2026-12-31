@@ -1,15 +1,16 @@
 {
- "last_attempt_at": "2026-12-30T19:56:22Z",
- "last_success_at": "2026-12-30T19:56:22Z",
+ "last_attempt_at": "2026-12-31T07:03:27Z",
+ "last_success_at": "2026-12-31T07:03:27Z",
  "last_result": "success",
- "snapshot_generated_at": "2026-12-30T19:43:15.294Z",
- "changes_in_last_run": 37,
- "last_change_at": "2026-12-30T19:56:22Z",
- "research_json_sha256": "318fd23f7280b89a2d047edb065003e069f3c1d45cd7cff81132d2d056b55516",
+ "snapshot_generated_at": "2026-12-31T06:49:46.979Z",
+ "changes_in_last_run": 5,
+ "last_change_at": "2026-12-31T07:03:27Z",
+ "research_json_sha256": "a767e2180674f6d8a4cdfecf7aa7ad996c834cd6f70c796b40cd68f72f27191d",
  "warnings": [
-  "page /node/GRV-211336/: GET https://shrincs.review/node/GRV-211336/ failed after 4 attempts: <HTTPError 403: 'Forbidden'>",
-  "page /node/GRV-211377/: GET https://shrincs.review/node/GRV-211377/ failed after 4 attempts: <HTTPError 403: 'Forbidden'>",
-  "page /node/GRV-211378/: GET https://shrincs.review/node/GRV-211378/ failed after 4 attempts: <HTTPError 403: 'Forbidden'>",
-  "page /node/GRV-211418/: GET https://shrincs.review/node/GRV-211418/ failed after 4 attempts: <HTTPError 403: 'Forbidden'>"
+  "page /node/GRV-211277/: GET https://shrincs.review/node/GRV-211277/ failed after 4 attempts: <HTTPError 403: 'Forbidden'>",
+  "page /node/GRV-211278/: GET https://shrincs.review/node/GRV-211278/ failed after 4 attempts: <HTTPError 403: 'Forbidden'>",
+  "page /node/GRV-211296/: GET https://shrincs.review/node/GRV-211296/ failed after 4 attempts: <HTTPError 403: 'Forbidden'>",
+  "page /node/GRV-211297/: GET https://shrincs.review/node/GRV-211297/ failed after 4 attempts: <HTTPError 403: 'Forbidden'>",
+  "on the official profile but not here: FND-359178"
  ]
 }
