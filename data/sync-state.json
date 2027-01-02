@@ -1,20 +1,21 @@
 {
- "last_attempt_at": "2027-01-01T07:31:42Z",
- "last_success_at": "2027-01-01T07:31:42Z",
+ "last_attempt_at": "2027-01-02T18:54:35Z",
+ "last_success_at": "2027-01-02T18:54:35Z",
  "last_result": "success",
- "snapshot_generated_at": "2027-01-01T07:14:49.252Z",
- "changes_in_last_run": 31,
- "last_change_at": "2027-01-01T07:31:42Z",
- "research_json_sha256": "e5062f36f07276907fe3f3e25185e7f5ccff6c0688346d6b42ad649335ae4977",
+ "snapshot_generated_at": "2027-01-02T18:32:17.214Z",
+ "changes_in_last_run": 93,
+ "last_change_at": "2027-01-02T18:54:35Z",
+ "research_json_sha256": "a8b30c7db58104e454fcd84d9d5e841a6905f5892de1c06df0d3f4f009b4db2f",
  "warnings": [
-  "page /node/GRV-211481/: GET https://shrincs.review/node/GRV-211481/ failed after 4 attempts: <HTTPError 403: 'Forbidden'>",
-  "page /node/GRV-211483/: GET https://shrincs.review/node/GRV-211483/ failed after 4 attempts: <HTTPError 403: 'Forbidden'>",
-  "page /node/GRV-211530/: GET https://shrincs.review/node/GRV-211530/ failed after 4 attempts: <HTTPError 403: 'Forbidden'>",
-  "page /node/GRV-211531/: GET https://shrincs.review/node/GRV-211531/ failed after 4 attempts: <HTTPError 403: 'Forbidden'>",
-  "page /node/GRV-211561/: GET https://shrincs.review/node/GRV-211561/ failed after 4 attempts: <HTTPError 403: 'Forbidden'>",
-  "page /node/GRV-211634/: GET https://shrincs.review/node/GRV-211634/ failed after 4 attempts: <HTTPError 403: 'Forbidden'>",
-  "page /node/GRV-211640/: GET https://shrincs.review/node/GRV-211640/ failed after 4 attempts: <HTTPError 403: 'Forbidden'>",
-  "page /node/GRV-211704/: GET https://shrincs.review/node/GRV-211704/ failed after 4 attempts: <HTTPError 403: 'Forbidden'>",
-  "on the official profile but not here: FND-359178"
+  "page /node/GRV-209706/: GET https://shrincs.review/node/GRV-209706/ failed after 4 attempts: <HTTPError 403: 'Forbidden'>",
+  "page /node/GRV-209735/: GET https://shrincs.review/node/GRV-209735/ failed after 4 attempts: <HTTPError 403: 'Forbidden'>",
+  "page /node/GRV-209736/: GET https://shrincs.review/node/GRV-209736/ failed after 4 attempts: <HTTPError 403: 'Forbidden'>",
+  "page /node/GRV-209737/: GET https://shrincs.review/node/GRV-209737/ failed after 4 attempts: <HTTPError 403: 'Forbidden'>",
+  "page /node/GRV-209876/: GET https://shrincs.review/node/GRV-209876/ failed after 4 attempts: <HTTPError 504: 'Gateway Time-out'>",
+  "page /node/GRV-209878/: GET https://shrincs.review/node/GRV-209878/ failed after 4 attempts: <HTTPError 504: 'Gateway Time-out'>",
+  "page /node/GRV-209879/: GET https://shrincs.review/node/GRV-209879/ failed after 4 attempts: <HTTPError 504: 'Gateway Time-out'>",
+  "page /node/GRV-210114/: GET https://shrincs.review/node/GRV-210114/ failed after 4 attempts: <HTTPError 504: 'Gateway Time-out'>",
+  "on the official profile but not here: FND-359178, FND-408471",
+  "merged but not on the official profile yet: REV-046669"
  ]
 }

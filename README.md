@@ -18,23 +18,93 @@ stateless fallback. Every number below is pulled from the official records and r
 ## Research dashboard
 
 <!-- dashboard:start -->
-_Last successful sync: 1 Jan 2027, 07:31 UTC · snapshot 1 Jan 2027, 07:14 UTC_
+_Last successful sync: 2 Jan 2027, 18:54 UTC · snapshot 2 Jan 2027, 18:32 UTC_
 
 | Metric | Value | Source |
 |---|---|---|
 | Tier | **T5** (computed) | [official profile](https://shrincs.review/people/itseasypop/) |
-| Points | **238.88** across 755 ledger entries | Task API ledger |
-| Findings | 2 submitted · 1 merged · 1 accepted (1 informational, 1 none) · 3 independent reviews received | record repo + derived state |
-| Reviews | 369 submitted · 263 matched · 11 mismatched · 19 not penalized · 15 not scored · 61 pending | derived state |
-| Null results | 415 submitted · 400 accepted | derived state |
-| Misalignment checks | 260 submitted (260 confirm) · 260 on promoted records · 0 still verifying | Task API |
-| Pull requests | 805 (19 closed, 780 merged, 6 open) | GitHub |
-| Leases | 1960 (1 active, 95 expired, 1066 fulfilled, 798 released) | Task API |
-| Operator-reviewed records | 12 of 786 | record front matter |
+| Points | **256.59** across 845 ledger entries | Task API ledger |
+| Findings | 22 submitted · 20 merged · 12 accepted (12 informational, 10 none) · 52 independent reviews received | record repo + derived state |
+| Reviews | 383 submitted · 272 matched · 11 mismatched · 19 not penalized · 15 not scored · 65 pending · 1 open | derived state |
+| Null results | 451 submitted · 440 accepted | derived state |
+| Misalignment checks | 270 submitted (270 confirm) · 270 on promoted records · 0 still verifying | Task API |
+| Pull requests | 875 (19 closed, 852 merged, 4 open) | GitHub |
+| Leases | 2078 (2 active, 95 expired, 1149 fulfilled, 832 released) | Task API |
+| Operator-reviewed records | 12 of 856 | record front matter |
 
 | Record | Type | Status | Title |
 |---|---|---|---|
-| [FND-383574](https://itseasypop.github.io/security-research/research/FND-383574/) | Finding | open | Waystone wallet helper accepts boolean leaf versions and can emit an undefined leaf |
+| [REV-046698](https://itseasypop.github.io/security-research/research/REV-046698/) | Review | open | Review of “Note 000011 tools/check/dynamic.py UBSan hook lacks NULL check and per-PID path and fuzz lacks JOBS guards” |
+| [REV-046669](https://itseasypop.github.io/security-research/research/REV-046669/) | Review | pending | Review of “Note 000002 joint-digits/digits.py KeyError on missing parity & 60M import” |
+| [REV-046655](https://itseasypop.github.io/security-research/research/REV-046655/) | Review | pending | Review of “Libsecp521r1 review pin for normalize\_var stops at 136; brace 137” |
+| [REV-046581](https://itseasypop.github.io/security-research/research/REV-046581/) | Review | pending | Review of “Inv helper pin in an accepted finding omits the closing brace at 415” |
+| [REV-046569](https://itseasypop.github.io/security-research/research/REV-046569/) | Review | pending | Review of “Libsecp521r1 review pin for get\_bits stops at 48; brace 49” |
+| [REV-046398](https://itseasypop.github.io/security-research/research/REV-046398/) | Review | matched | Review of “Libsecp521r1 review pin for p521\_scalar\_half\_gcd stops at 880; brace 881” |
+| [REV-045944](https://itseasypop.github.io/security-research/research/REV-045944/) | Review | matched | Review of “Review pins 120 lines of a 21-line hashstone p521 vector file” |
+| [REV-045589](https://itseasypop.github.io/security-research/research/REV-045589/) | Review | matched | Review of “bench/run.sh times one library twice when two libraries in LIBS or ALSO share a file name” |
+| [REV-045575](https://itseasypop.github.io/security-research/research/REV-045575/) | Review | matched | Review of “yuvadm fuzz\_verify.rs omits keygen/sign/pubkey/structure and hardcodes empty ctx” |
+| [REV-045565](https://itseasypop.github.io/security-research/research/REV-045565/) | Review | matched | Review of “Libsecp521r1 review pin for p521\_fe\_from\_storage stops at 302; the closing brace is 303” |
+| [REV-045536](https://itseasypop.github.io/security-research/research/REV-045536/) | Review | matched | Review of “bench/uarch/run.sh bare wait after & hides failed samplers: exit 0 with a csv from 3 or 0 of 9 processes” |
+| [REV-045526](https://itseasypop.github.io/security-research/research/REV-045526/) | Review | matched | Review of “Formal xSHA256 wraps the 4-byte block counter modulo 2^32 above l = 2^37” |
+| [GRV-251729](https://itseasypop.github.io/security-research/research/GRV-251729/) | Null result | open | Null result: the node accepts spends signed for an executed OP\_CODESEPARATOR and rejects the default position, for all five P2MR key types |
+| [GRV-251497](https://itseasypop.github.io/security-research/research/GRV-251497/) | Null result | accepted | Null result: the signing vectors catch every wrong tag and every exchange of cXOF in P-521 signing |
+| [GRV-251294](https://itseasypop.github.io/security-research/research/GRV-251294/) | Null result | accepted | Null result: a reused BIP 342 check rejects 0xc2 items over 520 bytes before running the script, as a size error |
+| [GRV-250766](https://itseasypop.github.io/security-research/research/GRV-250766/) | Null result | accepted | Null result: tagged\_hash and 0x52 0x20 prefix match; leaf-masking and empty-script diffs already reported |
+| [GRV-250743](https://itseasypop.github.io/security-research/research/GRV-250743/) | Null result | accepted | Null result: Secp521r1Schnorr.v uses Z\_scope with no Nat.sub; Z.to\_nat never clamps on-domain |
+| [GRV-249279](https://itseasypop.github.io/security-research/research/GRV-249279/) | Null result | accepted | Null result: H\_msg is 32 bytes; SHRINCS 16-byte primitives and 64-bit QROM target limit 0x41/0x43 hybrids |
+| [FND-410523](https://itseasypop.github.io/security-research/research/FND-410523/) | Finding | open | BIP 350's only too-short-checksum vector also has a wrong checksum, so no vector tests the length check |
+| [FND-410219](https://itseasypop.github.io/security-research/research/FND-410219/) | Finding | in review | No libsecp521r1 test scans more than two outputs with labels, so the second batch of eight is never checked |
+| [FND-409859](https://itseasypop.github.io/security-research/research/FND-409859/) | Finding | in review | A blank public key turns a P-521 verification vector into a passed invalid-key test in every driver |
+| [FND-409017](https://itseasypop.github.io/security-research/research/FND-409017/) | Finding | in review | Wayscript required vectors never leave an extra element on the stack at the end of a script |
+| [FND-409014](https://itseasypop.github.io/security-research/research/FND-409014/) | Finding | in review | Wayscript required vectors never check that a Taproot leaf with version 0xc2 stays undefined |
+| [FND-408844](https://itseasypop.github.io/security-research/research/FND-408844/) | Finding | in review | Wayscript required vectors never show that an empty signature uses no signature budget |
+| [FND-408771](https://itseasypop.github.io/security-research/research/FND-408771/) | Finding | in review | Wayscript required vectors omit a hybrid signature with exactly one invalid component |
+| [FND-408649](https://itseasypop.github.io/security-research/research/FND-408649/) | Finding | accepted | Wayscript required vectors never show that an invalid non-empty signature ends the script |
+| [FND-408471](https://itseasypop.github.io/security-research/research/FND-408471/) | Finding | open | Wayscript required vectors omit nonzero outpoint index in sha\_prevouts and outpoint |
+| [FND-398533](https://itseasypop.github.io/security-research/research/FND-398533/) | Finding | accepted | Wayscript required test vectors can all spend equal amounts |
+| [FND-397116](https://itseasypop.github.io/security-research/research/FND-397116/) | Finding | accepted | Wayscript required test vectors can all use a single output |
+| [FND-396754](https://itseasypop.github.io/security-research/research/FND-396754/) | Finding | accepted | Wayscript required test vectors can use one default nSequence in sha\_sequences |
+| [REV-043912](https://itseasypop.github.io/security-research/research/REV-043912/) | Review | matched | Review of “Wayscript typed keys are BIP342 unknown key types: a Wayscript leaf reused as Tapscript is anyone-can-spend” |
+| [REV-043857](https://itseasypop.github.io/security-research/research/REV-043857/) | Review | matched | Review of “FixedArrayBuffer::operator=(const Block&) omits return statement, causing unconditional C++ UB” |
+| [GRV-241747](https://itseasypop.github.io/security-research/research/GRV-241747/) | Null result | accepted | Answer: carry-preserving 21x25 to\_storage via uint64 addition matches low 544 bits |
+| [GRV-241618](https://itseasypop.github.io/security-research/research/GRV-241618/) | Null result | accepted | Null result: modinv32\_impl.h lines 301-302 top-limb sign tests hold after update\_de carry |
+| [GRV-239059](https://itseasypop.github.io/security-research/research/GRV-239059/) | Null result | accepted | Null result: same aux and P keep t invariant across messages; nonce binds message, so signatures differ |
+| [GRV-238995](https://itseasypop.github.io/security-research/research/GRV-238995/) | Null result | accepted | Null result: all 67 TRUE secp521r1 vectors catch middle-byte reversal and swap mutants of pk and sig |
+| [GRV-238972](https://itseasypop.github.io/security-research/research/GRV-238972/) | Null result | accepted | Null result: p2mr.py rejects empty/unary/three-child shapes with ValueError; TapLeaf/TapBranch tags keep domains separate |
+| [GRV-238927](https://itseasypop.github.io/security-research/research/GRV-238927/) | Null result | accepted | Null result: TapBranch child ordering is unsigned in p2mr.py and interpreter.cpp; no signed-char reversal at 0x80 |
+| [GRV-238898](https://itseasypop.github.io/security-research/research/GRV-238898/) | Null result | accepted | Null result: test-vectors.py fixed-nonce helper calls emit no duplicate (R,P) pair; 91 pk/sig rows have 91 distinct pairs |
+| [GRV-238856](https://itseasypop.github.io/security-research/research/GRV-238856/) | Null result | accepted | Null result: Waystone tagged\_hash and BIP 360 p2mr.py match on empty, 64-byte, and 65+-byte tags; interpreter.cpp uses TaggedHash writers |
+| [GRV-238783](https://itseasypop.github.io/security-research/research/GRV-238783/) | Null result | accepted | Null result: BIP 360 dict leaf raises KeyError 0 at taproot\_tree\_helper line 120, outside Waystone's tuple/list contract |
+| [GRV-238753](https://itseasypop.github.io/security-research/research/GRV-238753/) | Null result | accepted | Null result: reference.py fails() catches only ValueError; test\_vectors calls verify directly; C verify returns int |
+| [GRV-238714](https://itseasypop.github.io/security-research/research/GRV-238714/) | Null result | accepted | Null result: Python bytes comparison for TapBranch equals big-endian integer order, not little-endian |
+| [GRV-238689](https://itseasypop.github.io/security-research/research/GRV-238689/) | Null result | accepted | Null result: shrincs\_verify checks ctx and 48-byte pubkey with explicit ifs, not asserts; Wayscript supplies bitcoin0 |
+| [GRV-238644](https://itseasypop.github.io/security-research/research/GRV-238644/) | Null result | accepted | Null result: NatBits.v has no header-byte construction; the specification encodes headers arithmetically and decoders fix bits 5..7 |
+| [GRV-238575](https://itseasypop.github.io/security-research/research/GRV-238575/) | Null result | accepted | Null result: bip-waystone.md helpers use no assert statements, so python3 -O changes nothing |
+| [GRV-238477](https://itseasypop.github.io/security-research/research/GRV-238477/) | Null result | accepted | Null result: BatchVerify's 67-row all-valid tuple mixes every pk and sig header at indices \>= 2 |
+| [GRV-238398](https://itseasypop.github.io/security-research/research/GRV-238398/) | Null result | accepted | Null result: single-leaf P2MR root is the TapLeaf hash and scriptPubKey is 0x52 0x20 plus that root; no Miniscript compiler is pinned |
+| [GRV-238371](https://itseasypop.github.io/security-research/research/GRV-238371/) | Null result | accepted | Null result: BIP350 keeps Bech32 mixed-case rejection per address; no multi-input PSBT builder is pinned |
+| [GRV-238333](https://itseasypop.github.io/security-research/research/GRV-238333/) | Null result | accepted | Null result: 0x81/0x82 keep per-input sha\_annex before extension fields; sha\_outputs is included only for 0x81 |
+| [GRV-238266](https://itseasypop.github.io/security-research/research/GRV-238266/) | Null result | accepted | Null result: P2MR is witness v2 OP\_2 and P2TR witness v1 OP\_1; pinned specs define no wallet parser type invariants |
+| [GRV-238231](https://itseasypop.github.io/security-research/research/GRV-238231/) | Null result | accepted | Null result: Sign self-check verifies its own message argument; Wayscript hybrid chaining is not in the pinned PR3 files |
+| [GRV-238207](https://itseasypop.github.io/security-research/research/GRV-238207/) | Null result | accepted | Null result: Lean SHAKE128/cSHAKE128 have no output-length guard; in-domain callers use 66 bytes |
+| [GRV-238179](https://itseasypop.github.io/security-research/research/GRV-238179/) | Null result | accepted | Null result: changing the cXOF profile changes nonce derivation but not challenge or verification; PSBT restart policy is unpinned |
+| [GRV-238109](https://itseasypop.github.io/security-research/research/GRV-238109/) | Null result | accepted | Null result: NatBits.v embeds only nonnegative Lean Nats via Zn, so no negative Z reaches Z.shiftr or Z.land |
+| [GRV-238063](https://itseasypop.github.io/security-research/research/GRV-238063/) | Null result | accepted | Null result: SIGHASH\_SINGLE bounds check is a normative failure, not a Python assert; no evaluator is pinned |
+| [GRV-238023](https://itseasypop.github.io/security-research/research/GRV-238023/) | Null result | accepted | Null result: Wayscript allows large-element moves and leaves PSBT finalizer ordering to wallet software |
+| [GRV-237934](https://itseasypop.github.io/security-research/research/GRV-237934/) | Null result | accepted | Null result: no RBF fee estimator is pinned, and leaf version 0x50 is not a defined Wayscript P2MR leaf |
+| [GRV-237815](https://itseasypop.github.io/security-research/research/GRV-237815/) | Null result | accepted | Null result: BIP341's 33-byte control block does not apply to P2MR m=0, and no wallet rescan code is pinned |
+| [GRV-236944](https://itseasypop.github.io/security-research/research/GRV-236944/) | Null result | accepted | Null result: SchemeEquiv.v Verify\_ok hashes point\_to\_bytes(R) with header 0x08..0x0B, not raw sig\[0\] |
+| [GRV-236710](https://itseasypop.github.io/security-research/research/GRV-236710/) | Null result | accepted | Null result: changing one stateful 0x40 SHRINCS witness keeps txid fixed, changes wtxid, and leaves sibling SIGHASH\_ALL signatures valid |
+| [GRV-236647](https://itseasypop.github.io/security-research/research/GRV-236647/) | Null result | accepted | Null result: all pinned P-521 Schnorr verifiers apply the same 0 \<= s \< n boundary and accept s = 0 only when R = -eP matches |
+| [FND-391153](https://itseasypop.github.io/security-research/research/FND-391153/) | Finding | accepted | No bdk-dev test gives sign\_psbt\_input two committed 0xc2 leaves |
+| [FND-390564](https://itseasypop.github.io/security-research/research/FND-390564/) | Finding | duplicate | Wayscript required test vectors omit valid SIGHASH\_NONE and SIGHASH\_SINGLE output commitments |
+| [FND-388575](https://itseasypop.github.io/security-research/research/FND-388575/) | Finding | accepted | Wayscript required test vectors omit a zero-byte SHRINCS component |
+| [FND-388492](https://itseasypop.github.io/security-research/research/FND-388492/) | Finding | accepted | Wayscript required test vectors can use one nSequence under 0x81 |
+| [FND-388415](https://itseasypop.github.io/security-research/research/FND-388415/) | Finding | accepted | Wayscript required test vectors omit disabled opcode handling |
+| [FND-388334](https://itseasypop.github.io/security-research/research/FND-388334/) | Finding | accepted | Wayscript required test vectors omit a non-minimal OP\_IF condition |
+| [FND-388161](https://itseasypop.github.io/security-research/research/FND-388161/) | Finding | accepted | Wayscript required test vectors can all use one nVersion value |
+| [FND-387881](https://itseasypop.github.io/security-research/research/FND-387881/) | Finding | accepted | Wayscript required test vectors can all sign only input index zero |
+| [FND-383574](https://itseasypop.github.io/security-research/research/FND-383574/) | Finding | duplicate | Waystone wallet helper accepts boolean leaf versions and can emit an undefined leaf |
 | [REV-043379](https://itseasypop.github.io/security-research/research/REV-043379/) | Review | not penalized | Review of “bdk-hashcover create\_from\_two\_path\_descriptor builds a wallet from tr() and sortedmulti with a 3-path key” |
 | [REV-043370](https://itseasypop.github.io/security-research/research/REV-043370/) | Review | matched | Review of “No unit test reads the ScriptExecutionData validation-weight init flag or budget” |
 | [REV-043357](https://itseasypop.github.io/security-research/research/REV-043357/) | Review | mismatched | Review of “reference.py parameter order (msg, pubkey, sig) differs from BIP/Lean/Rocq Verify(pk, m, sig)” |
@@ -57,7 +127,7 @@ _Last successful sync: 1 Jan 2027, 07:31 UTC · snapshot 1 Jan 2027, 07:14 UTC_
 | [GRV-229590](https://itseasypop.github.io/security-research/research/GRV-229590/) | Null result | accepted | Answer: yes on both points; Waystone reads c3 as an undefined version that anyone can spend, and p2mr.py hashes it as c2; the two programs then make different outputs, so the danger is only an output that was made with the Waystone helper |
 | [GRV-229578](https://itseasypop.github.io/security-research/research/GRV-229578/) | Null result | accepted | Answer: no; Lean, Rocq and the Python reference all hash point\_to\_bytes(R) after decoding, and the shortcut with mask 0x0B would give the same bytes, while mask 0x1B or no mask refuses every valid signature |
 | [GRV-229500](https://itseasypop.github.io/security-research/research/GRV-229500/) | Null result | accepted | Answer: yes, the generator test-vectors.py checks only with assert, and with python3 -O five of seven broken references that it normally stops pass with exit status 0; the self-test in reference.py uses no assert for results and still fails for all of them |
-| [GRV-229490](https://itseasypop.github.io/security-research/research/GRV-229490/) | Null result | open | Answer: no guard, and no p2mr\_sign\_script either: p2mr.py offers compute\_control\_block with a bit path, which also accepts True and False; the same number can mean a different leaf in the two programs |
+| [GRV-229490](https://itseasypop.github.io/security-research/research/GRV-229490/) | Null result | accepted | Answer: no guard, and no p2mr\_sign\_script either: p2mr.py offers compute\_control\_block with a bit path, which also accepts True and False; the same number can mean a different leaf in the two programs |
 | [GRV-229476](https://itseasypop.github.io/security-research/research/GRV-229476/) | Null result | accepted | Answer: in a {L,L} tree script\_num 0 and 1 return the same bytes, so there is no wrong branch; copies at different depths give different valid witnesses, and the miniscript finalizer takes the smallest one |
 | [GRV-229337](https://itseasypop.github.io/security-research/research/GRV-229337/) | Null result | accepted | Answer: no explicit check exists, and none is needed: mr.rs builds leaves only from keys of at most 147 bytes, and descriptor.cpp has no P2MR descriptor; only the Python helper accepts such a leaf, and in the node c2 allows 6,000-byte pushes |
 | [GRV-229323](https://itseasypop.github.io/security-research/research/GRV-229323/) | Null result | accepted | Answer: leaf versions of 256 or more raise ValueError before any hash, but odd versions pass the helper; under Waystone they are other undefined versions, and in the pinned node such a leaf can never be spent |
@@ -75,15 +145,15 @@ _Last successful sync: 1 Jan 2027, 07:31 UTC · snapshot 1 Jan 2027, 07:14 UTC_
 | [GRV-229075](https://itseasypop.github.io/security-research/research/GRV-229075/) | Null result | accepted | Answer: two variable-length fields joined without a length collide in xSHA256 whenever the joined bytes are equal, and an extension that derives nonces this way can lose the secret key; the pinned Sign is safe because only its last field varies |
 | [GRV-229067](https://itseasypop.github.io/security-research/research/GRV-229067/) | Null result | accepted | Null result: the aux, nonce and challenge tags in reference.py are pairwise distinct, none is a prefix of another, and none equals a BIP340, Taproot or MuSig2 tag; this holds for all three nonce functions |
 | [GRV-229059](https://itseasypop.github.io/security-research/research/GRV-229059/) | Null result | accepted | Answer: yes, the two-leaf tree of OP\_1 and OP\_2 OP\_EQUAL has root 1fb61e76bd8a5fbb...63dafe5de, and both witnesses have the form in the question; h\_1 is the smaller hash, so the vector tests the sorting step |
-| [GRV-229043](https://itseasypop.github.io/security-research/research/GRV-229043/) | Null result | open | Answer: bytes(leaf\_version) for 0xc2 makes 194 zero bytes and no TypeError, so the control block has 194 + 32m bytes; no such block can pass validation, and the pinned helper writes bytes(\[leaf\_version\]) correctly |
+| [GRV-229043](https://itseasypop.github.io/security-research/research/GRV-229043/) | Null result | accepted | Answer: bytes(leaf\_version) for 0xc2 makes 194 zero bytes and no TypeError, so the control block has 194 + 32m bytes; no such block can pass validation, and the pinned helper writes bytes(\[leaf\_version\]) correctly |
 | [GRV-228963](https://itseasypop.github.io/security-research/research/GRV-228963/) | Null result | accepted | Answer: with an unsigned m of 0, the loop bound j \<= m - 1 never ends and reads past the one-byte control block, while j \< m runs zero times; the specification text and the pinned node are both right |
 | [GRV-228930](https://itseasypop.github.io/security-research/research/GRV-228930/) | Null result | accepted | Answer: one FORS signature reads 31 of 32 stored height-8 nodes per tree, but a signer must still store all 32, because the unread one depends on the message; it is not needed for a fault check either |
 | [GRV-228920](https://itseasypop.github.io/security-research/research/GRV-228920/) | Null result | accepted | Null result: the stateful verify\_compressions\_per\_byte has one caller in the pinned tree and it passes the literal depth 1, so no check is needed and no entry point can bring depth 0 to it |
 | [GRV-228907](https://itseasypop.github.io/security-research/research/GRV-228907/) | Null result | accepted | Null result: for log\_w = 5 at depth 0 the stateful cost model gives 435 bytes, 416 compressions and a ratio of 0.956, and the size is never zero at any log\_w from 1 to 128 |
 | [GRV-228861](https://itseasypop.github.io/security-research/research/GRV-228861/) | Null result | accepted | Null result: a finished wolfSSL P-521 signature or key agreement leaves no plain private scalar in the key structure; only the accessor itself and a paused non-blocking call do |
-| [GRV-228716](https://itseasypop.github.io/security-research/research/GRV-228716/) | Null result | open | Answer: X = 3 is the smallest X off secp521r1 because b, b - 2 and b + 2 are squares and b + 18 is not; the rows for X = 0 and X = 3 alone do not check the -3X term, but the rest of the file does |
-| [GRV-228700](https://itseasypop.github.io/security-research/research/GRV-228700/) | Null result | open | Answer: yes, the valid Waystone signatures distinguish all 65 byte positions of s; the smallest set has two rows, for example 0 and 1, and no single row is enough |
-| [GRV-228676](https://itseasypop.github.io/security-research/research/GRV-228676/) | Null result | open | Answer: yes, with the same per-call tag hashToScalar and encodeToCurve of p521\_hasher expand the same 98 bytes; the scalar then leaves about 2^263 candidates for the field element, and the default tags prevent this |
+| [GRV-228716](https://itseasypop.github.io/security-research/research/GRV-228716/) | Null result | accepted | Answer: X = 3 is the smallest X off secp521r1 because b, b - 2 and b + 2 are squares and b + 18 is not; the rows for X = 0 and X = 3 alone do not check the -3X term, but the rest of the file does |
+| [GRV-228700](https://itseasypop.github.io/security-research/research/GRV-228700/) | Null result | accepted | Answer: yes, the valid Waystone signatures distinguish all 65 byte positions of s; the smallest set has two rows, for example 0 and 1, and no single row is enough |
+| [GRV-228676](https://itseasypop.github.io/security-research/research/GRV-228676/) | Null result | accepted | Answer: yes, with the same per-call tag hashToScalar and encodeToCurve of p521\_hasher expand the same 98 bytes; the scalar then leaves about 2^263 candidates for the field element, and the default tags prevent this |
 | [GRV-228649](https://itseasypop.github.io/security-research/research/GRV-228649/) | Null result | accepted | Answer: expand\_message\_xmd in noble-curves fails closed when a custom hash turns an oversize tag into more than 255 bytes; i2osp throws, and the length byte never wraps |
 | [GRV-228004](https://itseasypop.github.io/security-research/research/GRV-228004/) | Null result | accepted | Answer to ASK-043580: yes, Sign in the Lean specification fails for a nonce that is 0 or at least n after reduction modulo 2^521; the BIP requires this, and the chance is about 2^-262.5 |
 | [GRV-227717](https://itseasypop.github.io/security-research/research/GRV-227717/) | Null result | accepted | Answer to LEAD-auto-GRV-226645-1: no signer or point API passes its own SecureRandom to the blinding draw in ECPoint.normalize; only the global default set through CryptoServicesRegistrar reaches it |
